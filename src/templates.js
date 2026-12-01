@@ -208,6 +208,13 @@ ${S.featured.length ? `<section class="band band-dark">
   </div>
 </section>` : ''}
 
+${(() => { const g = guides(S).find(x => x.slug === 'jul-och-nyar-pa-slott'); return g ? `<section class="band band-tight jul-band">
+  <div class="wrap jul-band-in">
+    <div><p class="kicker">Säsong</p><h2><a href="${g.path}">${esc(g.h1)}</a></h2><p>${esc(g.description)}</p></div>
+    <p><a class="btn btn-gold" href="${g.path}" data-ev="Klick: jul och nyår (startsidan)">Se julbord, julmarknader och nyår</a></p>
+  </div>
+</section>` : ''; })()}
+
 <section class="band">
   <div class="wrap">
     <div class="sec-head"><div><p class="kicker">Upptäck</p><h2>Vad vill du göra?</h2></div><p>Bo en natt på ett slott, gift dig i en slottssal eller gå på upptäcktsfärd i en borgruin.</p></div>
@@ -491,6 +498,18 @@ function moreLinks(S, c, co) {
   return `<nav class="more-links" aria-labelledby="mer-h"><h3 id="mer-h">Hitta fler</h3><ul>${links.slice(0, 7).map(([u, t, n]) => `<li><a href="${u}" data-ev="Klick: hitta fler (slottssidan)">${esc(t)}${n ? ` <small>${nf(n)}</small>` : ''}</a></li>`).join('')}</ul></nav>`;
 }
 
+// Jul och nyår på slottet (data/jul.json), bara det som inte redan har varit. Visas i texten om slottet.
+function julBox(S, c) {
+  const g = guides(S).find(x => x.slug === 'jul-och-nyar-pa-slott');
+  if (!g) return '';
+  const { julItems, JUL_TYPES } = require('./guider');
+  const list = julItems(S).filter(x => x.c.id === c.id);
+  if (!list.length) return '';
+  const order = t => JUL_TYPES.findIndex(x => x[0] === t);
+  return `<div class="jul-box"><h3>Jul och nyår 2026</h3><ul>${list.sort((a, b) => order(a.type) - order(b.type)).map(x => `<li><b>${esc(x.title)}</b>${[x.dates, x.price].filter(Boolean).length ? `: ${esc([x.dates, x.price].filter(Boolean).join(' · '))}` : ''}${x.year_certain === false ? ' <small>(året står inte på slottets sida)</small>' : ''} <small><a href="${esc(x.source)}" target="_blank" rel="noopener nofollow" data-ev="Klick: jul hos slottet">Läs mer</a></small></li>`).join('')}</ul>
+<p class="small">Enligt slottets egen webbplats ${svDate(S.jul.checked || '2026-12-01')}. <a href="${g.path}">Fler slott med julbord, julmarknad och nyår</a></p></div>`;
+}
+
 function castle(S, c) {
   const img = commonsImage(c.image, 1280), imgSm = commonsImage(c.image, 960);
   const imgXl = c.image && c.image.w > 1920 ? commonsImage(c.image, 1920) : null;
@@ -583,6 +602,7 @@ ${tourBlock}
       ${c.wiki && !c.text ? `<p class="source">Text från <a href="https://sv.wikipedia.org/wiki/${encodeURIComponent(c.wiki.title.replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0).</p>` : ''}`}
       ${c.article ? '' : nearStrip(S, c, near, km)}
       ${c.profile && (c.profile.text || c.profile.open) ? profileHtml(c) : ''}
+      ${julBox(S, c)}
       ${offerCats.length ? `<h3>Här kan du</h3><ul class="offer-list">${offerCats.map(o => `<li><a href="${catURL(o)}">${icon(o.slug)}<span>${esc(o.short)}</span></a></li>`).join('')}</ul>
       ${c.website ? `<p class="small checked">${c.checked ? `Vad du kan göra här kontrollerade vi mot slottets egen webbplats den ${svDate(c.checked)}. ` : ''}Kontrollera alltid öppettider, priser och bokning på <a href="${esc(c.website)}" target="_blank" rel="noopener" data-ev="Klick: slottets webbplats">slottets egen webbplats</a>.</p>` : ''}` : ''}
     </div>
@@ -791,7 +811,7 @@ function guide(S, g) {
   const others = guides(S).filter(o => o.slug !== g.slug);
   const items = [['/', 'Start'], ['/guider/', 'Guider'], [g.path, g.h1]];
   return layout(S, { title: g.title, path: g.path, description: g.description,
-    jsonld: [crumbLd(S, items), { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description, inLanguage: 'sv', url: S.config.domain + g.path, dateModified: g.updated || '2026-11-10', author: EDITOR(S), publisher: { '@type': 'Organization', name: S.config.name, url: S.config.domain } }],
+    jsonld: [crumbLd(S, items), ...(g.jsonld ? g.jsonld() : []), { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description, inLanguage: 'sv', url: S.config.domain + g.path, dateModified: g.updated || '2026-11-10', author: EDITOR(S), publisher: { '@type': 'Organization', name: S.config.name, url: S.config.domain } }],
     body: `<div class="wrap">${crumbs(items)}</div><article class="prose wrap"><p class="kicker kicker-gold"><span>Guide</span></p>
 <h1>${esc(g.h1)}</h1>
 <p class="byline"><img src="${S.asset('/assets/img/daniel.png')}" alt="" width="36" height="36"><span>Av <a href="/om/#redaktor">Daniel Andersson</a>, redaktör · Uppdaterad ${svDate(g.updated || '2026-11-10')}</span></p>

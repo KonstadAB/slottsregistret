@@ -551,3 +551,16 @@ body .leaflet-tooltip { font: 600 .85rem var(--sans); color: var(--ink); border:
 .editor { display: flex; gap: 18px; align-items: flex-start; }
 .editor img { width: 96px; height: 96px; border-radius: 50%; flex: none; }
 .editor p { margin-top: 0; }
+/* Jul och nyår (säsong) */
+.jul-box { margin: 26px 0; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid #9E2B25; border-radius: 12px; }
+.jul-box h3 { margin: 0 0 8px; }
+.jul-box ul { margin: 0 0 8px; padding-left: 1.1em; }
+.jul-box li { margin: 4px 0; }
+.jul-band { background: linear-gradient(100deg, #3A1714, #5A231E); color: #F6EADB; }
+.jul-band .kicker { color: var(--gold-2); }
+.jul-band h2 { margin: 0 0 6px; } .jul-band h2 a { color: #fff; text-decoration: none; }
+.jul-band p { color: #EBDCC8; margin: 0; max-width: 44em; }
+.jul-band-in { display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.jul-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.jul-nav a { padding: .4em .9em; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); background: var(--card); font-size: .95rem; }
+.jul-nav small { color: var(--ink-2); }

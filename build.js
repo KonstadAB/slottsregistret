@@ -77,8 +77,10 @@ const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site-data.json'), 
   for (const c of data.castles) if (c.image) c.image.artist = cleanArtist(c.image.artist);
 }
 
+// Jul och nyår på slott (data/jul.json, från slottens egna webbplatser 1 dec 2026). Dagens datum styr vad som har varit.
+const jul = fs.existsSync(path.join(ROOT, 'data/jul.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'data/jul.json'), 'utf8')) : null;
 const S = {
-  config, data,
+  config, data, jul, today: new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' }),
   catBySlug: new Map(data.categories.map(c => [c.slug, c])),
   countyBySlug: new Map(data.counties.map(c => [c.slug, c])),
 };

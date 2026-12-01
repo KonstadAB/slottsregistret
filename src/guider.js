@@ -47,6 +47,72 @@ const CITY = {
 const mil = km => `${km / 10} mil`;
 const count = (S, offer, also, center, km) => S.data.castles.filter(c => c.offers.includes(offer) && (!also || c.offers.includes(also)) && (!center || (c.lat != null && haversine(center, c) <= km))).length;
 
+// Jul och nyår på slott (1 dec 2026): det slotten själva skriver om julbord, julmarknader, julboende, nyår och presentkort,
+// hämtat från slottens egna webbplatser (data/jul.json, med källa och ordagrant citat). Det som redan har varit tas bort
+// vid varje bygge (sajten byggs om varje natt), och guiden försvinner helt efter trettonhelgen.
+const JUL_TYPES = [
+  ['julmarknad', 'Julmarknader på slott', 'Julmarknader'],
+  ['evenemang', 'Lucia, julkonserter och julvisningar', 'Lucia och konserter'],
+  ['julbord', 'Julbord på slott', 'Julbord'],
+  ['julboende', 'Jul med övernattning och julfirande', 'Jul med övernattning'],
+  ['nyar', 'Nyår på slott', 'Nyår'],
+  ['presentkort', 'Presentkort på slott', 'Presentkort'],
+];
+function julItems(S) {
+  const J = S.jul || {}, today = S.today || new Date().toISOString().slice(0, 10);
+  const bySlug = new Map(S.data.castles.map(c => [c.id, c]));
+  const out = [];
+  for (const [id, list] of Object.entries(J.items || {})) {
+    const c = bySlug.get(id); if (!c) continue;
+    for (const it of list) {
+      const last = it.end || it.start;
+      if (last && last < today) continue;
+      out.push({ ...it, c });
+    }
+  }
+  return out;
+}
+function julGuide(S, L) {
+  const today = S.today || new Date().toISOString().slice(0, 10);
+  if (!S.jul || today > '2027-01-07') return null;
+  const items = julItems(S);
+  if (!items.length) return null;
+  const n = new Set(items.map(x => x.c.id)).size;
+  const esc = t => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const li = x => {
+    const bits = [x.dates, x.price].filter(Boolean).map(esc).join(' · ');
+    return `<li>${L(x.c.slug)} <small>(${esc(x.c.kommun)})</small>: ${esc(x.title)}${bits ? ` – ${bits}` : ''}.${x.note ? ` ${esc(x.note.replace(/\.$/, ''))}.` : ''}${x.year_certain === false ? ' <small>Året står inte på sidan, kontrollera hos slottet.</small>' : ''} <small><a href="${esc(x.source)}" target="_blank" rel="noopener nofollow">Slottets sida</a></small></li>`;
+  };
+  const byLan = list => {
+    const m = new Map();
+    for (const x of list) { if (!m.has(x.c.lan)) m.set(x.c.lan, []); m.get(x.c.lan).push(x); }
+    return [...m].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'sv'))
+      .map(([lan, l]) => `<h3>${esc(lan)}</h3><ul>${l.sort((a, b) => (a.start || '9').localeCompare(b.start || '9') || a.c.name.localeCompare(b.c.name, 'sv')).map(li).join('')}</ul>`).join('\n');
+  };
+  const secs = JUL_TYPES.map(([t, h]) => [t, h, items.filter(x => x.type === t)]).filter(x => x[2].length);
+  const checked = S.jul.checked || '2026-12-01';
+  return {
+    slug: 'jul-och-nyar-pa-slott', updated: checked, seasonal: true,
+    title: `Jul och nyår på slott 2026 – julbord, julmarknader och nyårsfirande`,
+    h1: 'Jul och nyår på slott 2026',
+    description: `Julbord, julmarknader, julboende, nyårsfirande och presentkort på ${n} slott och herrgårdar i Sverige, med datum och priser från slottens egna webbplatser.`,
+    lead: `Vi har läst webbplatserna för alla ${S.jul.sites || 175} slott i registret som har en, och samlat det som ${n} av dem själva skriver om jul och nyår: julbord, julmarknader, julboende, nyårsfirande och presentkort.`,
+    body: () => `
+<p>Uppgifterna kommer från slottens egna webbplatser och kontrollerades ${checked.slice(8, 10).replace(/^0/, '')} december 2026. Det som redan har varit tas bort från sidan. Många julbord blir fullbokade, så kontrollera alltid datum, pris och lediga platser hos slottet innan ni åker.</p>
+<p class="jul-nav">${secs.map(([t, , l]) => `<a href="#${t}">${JUL_TYPES.find(x => x[0] === t)[2]} <small>${l.length}</small></a>`).join('')}</p>
+${secs.map(([t, h, l]) => `<h2 id="${t}">${h}</h2>
+${t === 'julbord' ? '<p>Julbord på slott serveras ofta i gamla salar, stall eller orangerier. Fråga om det finns julbord med övernattning om ni vill stanna kvar.</p>' : ''}${t === 'presentkort' ? '<p>Presentkort på en övernattning, ett spa eller en middag på slott är en julklapp som går att ge i sista minuten.</p>' : ''}${t === 'julmarknad' ? `<ul>${l.sort((a, b) => (a.start || '9').localeCompare(b.start || '9')).map(li).join('')}</ul>` : byLan(l)}`).join('\n')}
+<h2>Planerar ni julfest eller kickoff med företaget?</h2>
+<p>Många av slotten tar emot julfester och konferenser med julbord för grupper. Berätta vad ni planerar i formuläret nedan, så föreslår vi slott som passar.</p>`,
+    jsonld: () => items.filter(x => x.start && ['julmarknad', 'evenemang', 'nyar'].includes(x.type)).slice(0, 60).map(x => ({
+      '@context': 'https://schema.org', '@type': 'Event', name: `${x.title} – ${x.c.name}`, startDate: x.start, ...(x.end ? { endDate: x.end } : {}),
+      eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', url: x.source,
+      location: { '@type': 'Place', name: x.c.name, address: { '@type': 'PostalAddress', addressLocality: x.c.kommun, addressCountry: 'SE' }, ...(x.c.lat != null ? { geo: { '@type': 'GeoCoordinates', latitude: x.c.lat, longitude: x.c.lon } } : {}) },
+      organizer: { '@type': 'Organization', name: x.c.name, url: x.c.website || x.source },
+    })),
+  };
+}
+
 // Nischguider (23 nov): bröllop och konferens nära storstäderna, och med övernattning i hela landet.
 const niche = (S, L) => [
   ...Object.entries(CITY).map(([slug, C]) => ({
@@ -117,6 +183,7 @@ ${offerList(S, L, { offer: 'konferens', also: 'bo-pa-slott', capKey: 'konferensT
 ];
 
 module.exports = (S, L, list) => [
+  julGuide(S, L),
   {
     slug: 'gifta-sig-pa-slott',
     cat: 'brollop-och-fest',
@@ -356,4 +423,7 @@ ${nearCity(S, L, { lat: 57.7089, lon: 11.9746 }, 70)}`,
 ${nearCity(S, L, { lat: 55.605, lon: 13.0038 }, 60)}`,
   },
   ...niche(S, L),
-];
+].filter(Boolean);
+
+module.exports.julItems = julItems;
+module.exports.JUL_TYPES = JUL_TYPES;
