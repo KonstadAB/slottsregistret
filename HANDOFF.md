@@ -318,3 +318,31 @@ Kvar att besluta:
 - Antal gäster (från data/kapacitet.json) visas nu också i en ruta "Så många får plats" vid förfrågan, eftersom faktarutan hamnar långt ner på mobilen (Daniel hittade inte siffran, 10 nov).
 
 Länkarbetet: listan över sajter som kan länka till oss, mejlmallar och en plan finns i Claude-dokumentet "Länkplan Slottsregistret". Ingen är kontaktad än.
+
+## 23 nov: konkurrentanalys och förfrågan överallt (grenen claude/project-thread-wtnj7g, inte publicerad)
+- Konkurrentanalys (Claude Doc "Slottsregistret – konkurrentanalys november 2026"): Venuu största hotet, ingen annan använder 360-turer.
+- Integritet (Daniel 23 nov): inget löfte om att inte lämna ut uppgifter. I stället en obligatorisk kryssruta `samtycke`: besökaren godkänner att vi
+  vidarebefordrar uppgifterna till slott och arrangörer. Daniels interna regel gäller ändå (till slottet först när avtal finns).
+- Nytt formulär `forslag` ("Få förslag på slott", `suggestForm` i templates.js): startsidan, kategorisidorna bröllop/konferens/bo/spa
+  (även per län), alla länssidor, guiderna (utom barnguiden) och slottssidor där slottet inte själv tar bröllop/konferens
+  (`nearSuggest`, antal slott inom 5 mil, länet förvalt). Fält: vad, område, datum, flexibelt, gäster, övernattning, budget.
+- Slottssidan: "Skicka förfrågan" är huvudknappen; "Slottets webbplats" ligger i faktarutan när slottet tar förfrågningar.
+  Privata hem: "Privat bostad" i rubriken och ingen "Hitta hit". Fast knapp längst ner på mobilen (`.sticky-cta`).
+  Kryssruta "Tipsa mig om liknande slott i närheten" i förfrågan.
+- Bekräftelsemejl till besökaren (forfragan och forslag) via bindningen EMAIL från kontakt@slottsregistret.se, bara fasta texter.
+- Fathom-händelser: klick på `data-ev` (förfrågan, slottets webbplats, boka, rundtur), "Ser formulär", "Börjar fylla i", "Skickat".
+- 23 nov, andra omgången (publiceras när Daniel säger till):
+  - `data/praktiskt.json`: rum, bäddar och "från"-priser (bröllop, konferens, boende) för 52 slott, med källa och ordagrant citat från
+    slottens egna sajter (kontrollerat 23 nov). Visas i faktarutan och i rutan "Bra att veta" vid förfrågan (`practicalRows`).
+    Osäkra/motsägelsefulla uppgifter utelämnade (Hässelby, Häringe, Ekolsund, Ericsberg m.fl.; Johannesbergs rum kom från en jobbannons).
+  - Förfrågan: kryssa i upp till fyra närliggande slott som tar samma sak (`alsoAsk`, fältet `fler`).
+  - Åtta nya guider (src/guider.js `niche`): bröllop/konferens på slott nära Stockholm, Göteborg, Malmö, bröllop med övernattning,
+    kickoff och konferens med övernattning. Listorna räknas fram ur erbjudanden och kapacitet.
+  - Bröllops-, konferens-, bo- och spasidorna: rutan "Titta in innan du frågar" om hur många som har rundtur.
+
+## 23 nov: kvalitetsgranskning av rundturerna
+- Alla 41 slott med rundtur öppnades och bedömdes (typ av 360, fotograf, rum, inne/ute, betyg). Listan: projektfilen
+  `rundturer-23-nov/rundturer-granskning.xlsx`.
+- Daniel valde att ta bort sex turer (satta till `look` i rundturer.json, bara turerna lappade i site-data.json): Trollenäs (visade Näs kyrka),
+  Helliden, Hovdala, Stegeborg, Nynäs och Mårbacka. Nu 35 slott med rundtur.
+- Kungliga slottens Gustav III:s antikmuseum visade svart bild vid två försök 23 nov – kontrollera.
