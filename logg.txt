@@ -1,0 +1,150 @@
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+ ⛅️ wrangler 4.169.1
+────────────────────
+🌀 Building list of assets...
+✨ Read 968 files from the assets directory /home/runner/work/slottsregistret/slottsregistret/dist
+🌀 Starting asset upload...
+🌀 Found 462 new or modified static assets to upload. Proceeding with upload...
++ /.well-known/security.txt
++ /konto/granska/index.html
++ /404.html
++ /karta/index.html
++ /fastningar/vasternorrland/index.html
++ /fastningar/skane/index.html
++ /kungliga-slott/skane/index.html
++ /besok/gavleborg/index.html
++ /borgar-och-ruiner/halland/index.html
++ /borgar-och-ruiner/stockholm/index.html
++ /restaurang-och-kafe/vasternorrland/index.html
++ /restaurang-och-kafe/jamtland/index.html
++ /borgar-och-ruiner/jonkoping/index.html
++ /besok/orebro/index.html
++ /park-och-tradgard/halland/index.html
++ /besok/kronoberg/index.html
++ /besok/jonkoping/index.html
++ /borgar-och-ruiner/ostergotland/index.html
++ /borgar-och-ruiner/kalmar/index.html
++ /restaurang-och-kafe/vastmanland/index.html
++ /besok/vastmanland/index.html
++ /restaurang-och-kafe/kronoberg/index.html
++ /park-och-tradgard/uppsala/index.html
++ /restaurang-och-kafe/kalmar/index.html
++ /lan/dalarna/index.html
++ /spa/jamtland/index.html
++ /borgar-och-ruiner/skane/index.html
++ /bo-pa-slott/orebro/index.html
++ /spa/kronoberg/index.html
++ /spa/jonkoping/index.html
++ /bo-pa-slott/gavleborg/index.html
++ /bo-pa-slott/gotland/index.html
++ /brollop-och-fest/jamtland/index.html
++ /besok/ostergotland/index.html
++ /brollop-och-fest/dalarna/index.html
++ /brollop-och-fest/gavleborg/index.html
++ /spa/uppsala/index.html
++ /konferens/blekinge/index.html
++ /lan/vastmanland/index.html
++ /lan/blekinge/index.html
++ /guider/konferens-pa-slott-nara-malmo/index.html
++ /lan/orebro/index.html
++ /konferens/orebro/index.html
++ /konferens/vastmanland/index.html
++ /lan/kronoberg/index.html
++ /slott/ulfshyttans-herrgard/index.html
++ /besok/vastra-gotaland/index.html
++ /brollop-och-fest/jonkoping/index.html
++ /konferens/kalmar/index.html
++ /lan/jonkoping/index.html
++ /guider/konferens-pa-slott-nara-stockholm/index.html
++ /slott/alsters-herrgard/index.html
++ /brollop-och-fest/kalmar/index.html
++ /restaurang-och-kafe/skane/index.html
++ /konferens/ostergotland/index.html
++ /slott/halmstads-slott/index.html
++ /besok/stockholm/index.html
++ /slott/ismantorps-borg/index.html
++ /slott/marbacka/index.html
++ /slott/vibyholms-slott/index.html
++ /slott/baldersnas-herrgard/index.html
++ /spa/index.html
++ /slott/rinkesta/index.html
++ /slott/bergkvara-slottsruin/index.html
++ /slott/elghammar/index.html
++ /slott/gyllebo-slott/index.html
++ /slott/granhammars-slott/index.html
++ /slott/smedstorps-slott/index.html
++ /slott/gavle-slott/index.html
++ /slott/lyckas-slott/index.html
++ /slott/svenstorps-slott/index.html
++ /slott/palsjo-slott/index.html
++ /slott/borgholms-slottsruin/index.html
++ /slott/bjarsjoholms-slott/index.html
++ /slott/gripenbergs-slott/index.html
++ /guider/brollop-med-overnattning-pa-slott/index.html
++ /slott/fiholms-slott/index.html
++ /slott/nasbyholms-slott/index.html
++ /slott/hanaskogs-slott/index.html
++ /slott/goksholms-slott/index.html
++ /slott/sovdeborgs-slott/index.html
++ /slott/salnecke-slott/index.html
++ /slott/tokeryds-herrgard/index.html
++ /slott/kronobergs-slottsruin/index.html
++ /slott/kungsholms-fort/index.html
++ /slott/barsebacks-slott/index.html
++ /slott/kobergs-slott/index.html
++ /slott/hjularods-slott/index.html
++ /slott/gasevadholms-slott/index.html
++ /slott/yxtaholms-slott/index.html
++ /guider/gifta-sig-pa-slott/index.html
++ /slott/brahehus/index.html
++ /slott/vittskovle-slott/index.html
++ /slott/sandemar/index.html
++ /slott/trolleholms-slott/index.html
++ /slott/kronovalls-slott/index.html
++ /slott/charlottenborgs-slott/index.html
++ /slott/hojentorps-slott/index.html
++ /slott/skanelaholms-slott/index.html
++ /slott/landskrona-citadell/index.html
+   (truncating changed assets log, set `WRANGLER_LOG=debug` environment variable to see full diff)
+Uploaded 154 of 462 assets
+Uploaded 308 of 462 assets
+Uploaded 462 of 462 assets
+✨ Success! Uploaded 462 files (42 already uploaded) (2.56 sec)
+
+Total Upload: 25.01 KiB / gzip: 7.64 KiB
+Worker Startup Time: 0 ms
+Your Worker has access to the following bindings:
+Binding                                                  Resource                  
+env.FORMS (24b726539b4e40cda5dd28eeec38eac2)             KV Namespace              
+env.MAIL (daniel@konstad.se)                             Send Email                
+env.EMAIL (unrestricted)                                 Send Email                
+env.DB (slottsregistret)                                 D1 Database               
+env.FORM_LIMIT (5 requests/60s)                          Rate Limit                
+env.ASSETS                                               Assets                    
+env.MAIL_TO ("daniel@konstad.se")                        Environment Variable      
+env.ADMIN_EMAILS ("daniel@konstad.se")                   Environment Variable      
+
+Uploaded slottsregistret (5.39 sec)
+Worker Version ID: 8f3cfff3-6cdf-45d6-98e7-9ca5756a7713
+Version Preview URL: https://8f3cfff3-slottsregistret.konstadab.workers.dev
+Version Preview Alias URL: https://granska-slottsregistret.konstadab.workers.dev
+
+To deploy this version to production traffic use the command wrangler versions deploy
+
+Changes to non-versioned settings (config properties 'logpush' or 'tail_consumers') take effect after your next deployment using the command wrangler versions deploy
+
+Changes to triggers (routes, custom domains, cron schedules, etc) must be applied with the command wrangler triggers deploy
+
+ok dator /
+ok dator /guider/jul-och-nyar-pa-slott/
+ok dator /slott/tosterups-slott/
+ok dator /slott/fredensborgs-herrgard/
+ok dator /lan/skane/
+ok dator /om/
+ok mobil /
+ok mobil /guider/jul-och-nyar-pa-slott/
+ok mobil /slott/tosterups-slott/
+ok mobil /slott/fredensborgs-herrgard/
+ok mobil /lan/skane/
+ok mobil /om/
