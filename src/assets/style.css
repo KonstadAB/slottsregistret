@@ -537,7 +537,7 @@ body .leaflet-tooltip { font: 600 .85rem var(--sans); color: var(--ink); border:
 .form-steps.steps-on .step-next { display: inline-flex; }
 .form-steps.steps-on:not(.on-2) .step-2 { display: none; }
 .form-steps.steps-on.on-2 .step-1 { display: none; }
-.step-sum { margin: 0 0 4px; padding: 10px 14px; background: var(--paper); border-radius: 10px; font-size: .95rem; }
+.step-sum { color: var(--ink); margin: 0 0 4px; padding: 10px 14px; background: var(--paper); border-radius: 10px; font-size: .95rem; }
 .step-sum button { border: 0; background: none; color: var(--gold-ink); text-decoration: underline; font: inherit; cursor: pointer; padding: 0 0 0 6px; }
 .more-fields { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
 .more-fields summary { cursor: pointer; font-weight: 500; color: var(--gold-ink); padding: 6px 0; }
