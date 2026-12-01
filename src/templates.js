@@ -132,8 +132,8 @@ function card(S, c, opts = {}) {
   const offers = c.offers.map(o => S.catBySlug.get(o)).filter(x => x && x.kind === 'offer' && x.slug !== 'besok').slice(0, 3);
   const kind = c.tours.length ? (KIND[c.tours[0].kind] || KIND.view).label : '';
   return `<li class="card${c.tours.length ? ' has-tour' : ''}">
-  <a href="${castleURL(c)}">
-    <span class="card-img">${img ? `<img src="${esc(img)}" alt="" loading="lazy" decoding="async" width="500" height="375">` : '<span class="ph" aria-hidden="true"></span>'}${c.tours.length ? `<span class="lit" title="${esc(kind)}">${TOUR_ICON}Kliv in<span class="visually-hidden">: ${esc(kind)}</span></span>` : ''}</span>
+  <a href="${castleURL(c)}"${opts.ev ? ` data-ev="${esc(opts.ev)}"` : ''}>
+    <span class="card-img">${img ? `<img src="${esc(img)}" alt="${esc(c.name)}" loading="lazy" decoding="async" width="500" height="375">` : '<span class="ph" aria-hidden="true"></span>'}${c.tours.length ? `<span class="lit" title="${esc(kind)}">${TOUR_ICON}Kliv in<span class="visually-hidden">: ${esc(kind)}</span></span>` : ''}</span>
     <span class="card-body">
       <small class="card-loc">${esc(c.kommun)}${opts.dist ? ` · ca ${opts.dist(c)} km` : opts.noCounty || c.kommun === c.lan ? '' : ` · ${esc(c.lan)}`}</small>
       <strong>${esc(c.name)}</strong>
@@ -203,7 +203,7 @@ ${S.featured.length ? `<section class="band band-dark">
       <div><p class="kicker kicker-gold"><span>Virtuella rundturer</span></p><h2>Kliv in i slottet</h2></div>
       <p>Virtuella rundturer där du går runt i salarna själv, i din egen takt – var du än är.</p>
     </div>
-    ${cards(S, S.featured)}
+    ${cards(S, S.featured, { ev: 'Klick: slottskort (startsidan)' })}
     <p class="more"><a class="btn btn-light" href="/virtuella-rundturer/">Alla ${nf(st.withTour)} slott med rundtur</a></p>
   </div>
 </section>` : ''}
@@ -400,11 +400,11 @@ ${PRIVACY}
 }
 
 // Vår egen text om slottet (data/texter.json, skriven från källorna som listas under texten).
-function articleHtml(c) {
+function articleHtml(c, after1 = '') {
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
   const label = u => /wikipedia\.org/.test(u) ? 'Wikipedia' + (/\/\/en\./.test(u) ? ' (engelska)' : '') : host(u);
   const src = [...new Map((c.articleSources || []).filter(u => /^https?:\/\//.test(u)).map(u => [label(u), u])).entries()].slice(0, 6);
-  return c.article.map(sec => `${sec.h ? `<h3>${esc(sec.h)}</h3>` : ''}${sec.p.map(p => `<p>${esc(p)}</p>`).join('')}`).join('') +
+  return c.article.map((sec, i) => `${sec.h ? `<h3>${esc(sec.h)}</h3>` : ''}${sec.p.map(p => `<p>${esc(p)}</p>`).join('')}${i === 0 ? after1 : ''}`).join('') +
     (src.length ? `<p class="source">Källor: ${src.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join(', ')}.</p>` : '');
 }
 // Det slottet själv har skrivit (via kontot, granskat innan det syns).
@@ -433,6 +433,49 @@ function nearSuggest(S, c, co) {
   return suggestForm(S, { heading: `Vill ni gifta er eller ha fest nära ${c.name}?`, lead, kind: wed ? 'Bröllop' : null, lan: c.lanSlug, near: c.slug, page: castleURL(c) });
 }
 
+// En kort rad med de närmaste slotten högt upp på slottssidan (efter första stycket), så att besökaren har ett nästa
+// steg innan texten tar slut. Hela listan finns kvar längst ner (Fler slott i närheten). Tillväxtplanen 1 dec 2026.
+function nearStrip(S, c, near, km) {
+  const list = near.slice(0, 4);
+  if (!list.length) return '';
+  return `<aside class="near-strip" id="nara" aria-labelledby="nara-h">
+  <h3 id="nara-h">Slott i närheten</h3>
+  <ul>${list.map(o => { const im = commonsImage(o.image, 330); return `<li><a href="${castleURL(o)}" data-ev="Klick: slott i närheten (överst)"><span class="ns-img">${im ? `<img src="${esc(im)}" alt="${esc(o.name)}" loading="lazy" decoding="async" width="330" height="248">` : '<span class="ph" aria-hidden="true"></span>'}${o.tours.length ? `<span class="lit">${TOUR_ICON}Kliv in</span>` : ''}</span><strong>${esc(o.name)}</strong><small>ca ${km(o)} km${o.offers.includes('brollop-och-fest') ? ' · Bröllop' : o.offers.includes('bo-pa-slott') ? ' · Bo' : o.offers.includes('besok') ? ' · Besök' : ''}</small></a></li>`; }).join('')}</ul>
+  ${near.length > list.length ? `<p class="small"><a href="#fler-nara">Fler slott i närheten</a></p>` : ''}
+</aside>`;
+}
+
+// Län: "på Gotland", och länets fulla namn där länet heter som en stad (i Stockholms län, inte i Stockholm).
+const CITY_COUNTY = new Set(['stockholm', 'uppsala', 'jonkoping', 'kalmar', 'orebro']);
+const inCounty = co => co.slug === 'gotland' ? 'på Gotland' : `i ${CITY_COUNTY.has(co.slug) ? co.full : co.name}`;
+
+// Länkar från slottssidan till länets kategorisidor och till guiderna "… nära Stockholm/Göteborg/Malmö", så att de sidorna
+// får länkar inifrån sajten och besökaren hittar fler slott av samma slag.
+const CITIES = [['stockholm', { lat: 59.3293, lon: 18.0686 }, 60], ['goteborg', { lat: 57.7089, lon: 11.9746 }, 70], ['malmo', { lat: 55.605, lon: 13.0038 }, 60]];
+function moreLinks(S, c, co) {
+  if (!co) return '';
+  const links = [];
+  for (const slug of ['brollop-och-fest', 'konferens', 'bo-pa-slott', 'spa', 'besok']) {
+    const cat = S.catBySlug.get(slug);
+    if (!cat || !c.offers.includes(slug)) continue;
+    const n = S.data.castles.filter(o => o.offers.includes(slug) && o.lanSlug === co.slug).length;
+    if (n > 1) links.push([catURL(cat, co), `${cat.name.replace(/ på slott$/, '')} på slott ${inCounty(co)}`.replace(/^Slott att besöka på slott/, 'Slott att besöka'), n]);
+  }
+  if (c.lat != null) {
+    const gs = guides(S);
+    for (const [city, p, km] of CITIES) {
+      if (haversine(c, p) > km) continue;
+      const pick = [[`brollop-pa-slott-nara-${city}`, 'brollop-och-fest'], [`konferens-pa-slott-nara-${city}`, 'konferens'], [`slott-nara-${city}`, null]];
+      for (const [slug, need] of pick) {
+        const g = gs.find(x => x.slug === slug);
+        if (g && (!need || c.offers.includes(need))) links.push([g.path, g.h1]);
+      }
+    }
+  }
+  links.push([countyURL(co), `Alla slott ${inCounty(co)}`, co.total]);
+  return `<nav class="more-links" aria-labelledby="mer-h"><h3 id="mer-h">Hitta fler</h3><ul>${links.slice(0, 7).map(([u, t, n]) => `<li><a href="${u}" data-ev="Klick: hitta fler (slottssidan)">${esc(t)}${n ? ` <small>${nf(n)}</small>` : ''}</a></li>`).join('')}</ul></nav>`;
+}
+
 function castle(S, c) {
   const img = commonsImage(c.image, 1280), imgSm = commonsImage(c.image, 960);
   const imgXl = c.image && c.image.w > 1920 ? commonsImage(c.image, 1920) : null;
@@ -457,7 +500,7 @@ function castle(S, c) {
   const titleBlock = `<p class="kicker${big ? ' kicker-gold' : ''}"><span>${esc(c.type)} · ${esc(kommunLabel(c.kommun))}${priv ? ' · Privat bostad' : ''}</span></p>
     <h1>${esc(c.name)}</h1>
     ${offerCats.length ? `<p class="c-offers">${offerCats.map(o => `<a href="${catURL(o)}">${icon(o.slug)}${esc(o.short)}</a>`).join('')}</p>` : ''}
-    <p class="actions">${lead ? `<a class="btn btn-gold" href="#forfragan" data-ev="Klick: förfrågan (överst)">Skicka förfrågan</a>` : ''}${t ? `<a class="btn ${lead ? (big ? 'btn-light' : 'btn-ghost') : 'btn-gold'}" href="#rundtur">${TOUR_ICON}Kliv in i slottet</a>` : ''}${c.profile && c.profile.booking ? `<a class="btn ${big ? 'btn-light' : 'btn-ghost'}" href="${esc(c.profile.booking)}" target="_blank" rel="noopener" data-ev="Klick: boka">Boka</a>` : ''}${c.website && !lead ? `<a class="btn ${big ? 'btn-light' : 'btn-ghost'}" href="${esc(c.website)}" target="_blank" rel="noopener" data-ev="Klick: slottets webbplats">Slottets webbplats</a>` : ''}${directions && !priv ? `<a class="btn ${big ? 'btn-light' : 'btn-ghost'}" href="${esc(directions)}" target="_blank" rel="noopener">Hitta hit</a>` : ''}</p>`;
+    <p class="actions">${lead ? `<a class="btn btn-gold" href="#forfragan" data-ev="Klick: förfrågan (överst)">Skicka förfrågan</a>` : ''}${t ? `<a class="btn ${lead ? (big ? 'btn-light' : 'btn-ghost') : 'btn-gold'}" href="#rundtur">${TOUR_ICON}Kliv in i slottet</a>` : ''}${c.profile && c.profile.booking ? `<a class="btn ${big ? 'btn-light' : 'btn-ghost'}" href="${esc(c.profile.booking)}" target="_blank" rel="noopener" data-ev="Klick: boka">Boka</a>` : ''}${!lead && near.length ? `<a class="btn ${t ? (big ? 'btn-light' : 'btn-ghost') : 'btn-gold'}" href="#nara" data-ev="Klick: slott i närheten (knapp)">Slott i närheten</a>` : ''}${c.website && !lead ? `<a class="btn ${big ? 'btn-light' : 'btn-ghost'}" href="${esc(c.website)}" target="_blank" rel="noopener" data-ev="Klick: slottets webbplats">Slottets webbplats</a>` : ''}${directions && !priv ? `<a class="btn ${big ? 'btn-light' : 'btn-ghost'}" href="${esc(directions)}" target="_blank" rel="noopener" data-ev="Klick: hitta hit">Hitta hit</a>` : ''}</p>`;
   const desc = castleDesc(c, co, offerCats);
   const tk = t ? (KIND[t.kind] || KIND.view) : null;
   const tourBlock = t ? `
@@ -521,8 +564,9 @@ ${tourBlock}
   <div class="wrap c-grid">
     <div class="c-text">
       <h2>Om ${esc(c.name)}</h2>
-      ${c.article ? articleHtml(c) : `${wiki.length ? wiki.map(p => `<p>${esc(p)}</p>`).join('') : `<p>${esc(c.name)} är ${esc(c.type.toLowerCase())} i ${esc(kommunLabel(c.kommun))}.</p>`}
+      ${c.article ? articleHtml(c, nearStrip(S, c, near, km)) : `${wiki.length ? wiki.map(p => `<p>${esc(p)}</p>`).join('') : `<p>${esc(c.name)} är ${esc(c.type.toLowerCase())} i ${esc(kommunLabel(c.kommun))}.</p>`}
       ${c.wiki && !c.text ? `<p class="source">Text från <a href="https://sv.wikipedia.org/wiki/${encodeURIComponent(c.wiki.title.replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0).</p>` : ''}`}
+      ${c.article ? '' : nearStrip(S, c, near, km)}
       ${c.profile && (c.profile.text || c.profile.open) ? profileHtml(c) : ''}
       ${offerCats.length ? `<h3>Här kan du</h3><ul class="offer-list">${offerCats.map(o => `<li><a href="${catURL(o)}">${icon(o.slug)}<span>${esc(o.short)}</span></a></li>`).join('')}</ul>
       ${c.website ? `<p class="small">Kontrollera alltid öppettider, priser och bokning på <a href="${esc(c.website)}" target="_blank" rel="noopener" data-ev="Klick: slottets webbplats">slottets egen webbplats</a>.</p>` : ''}` : ''}
@@ -530,6 +574,7 @@ ${tourBlock}
     <aside class="c-side">
       <dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}${c.website && lead ? `<div><dt>Webbplats</dt><dd><a href="${esc(c.website)}" target="_blank" rel="noopener" data-ev="Klick: slottets webbplats">${esc(hostOf(c.website))}</a></dd></div>` : ''}</dl>
       ${c.lat != null ? `<link rel="stylesheet" href="${S.asset('/assets/vendor/leaflet.css')}"><div class="mini-map" id="minikarta" data-lat="${c.lat}" data-lon="${c.lon}" data-name="${esc(c.name)}" role="img" aria-label="Karta över läget för ${esc(c.name)}"></div>` : ''}
+      ${moreLinks(S, c, co)}
       <p class="small">Stämmer något inte? <a href="/tipsa/?slott=${esc(c.slug)}" rel="nofollow">Tipsa oss</a> · Är det ditt slott? <a href="/konto/ansok/?slott=${esc(c.slug)}" rel="nofollow">Sköt sidan själva</a></p>
     </aside>
   </div>
@@ -539,8 +584,8 @@ ${noTour}
 ${lead ? stickyCta('#forfragan', 'Skicka förfrågan') : stickyCta('#forslag', 'Få förslag på slott')}
 ${near.length ? `<section class="band band-paper2">
   <div class="wrap">
-    <h2>Fler slott i närheten</h2>
-    ${cards(S, near, { dist: km })}
+    <h2 id="fler-nara">Fler slott i närheten</h2>
+    ${cards(S, near, { dist: km, ev: 'Klick: slottskort (i närheten, nederst)' })}
   </div>
 </section>` : ''}`,
   });
@@ -582,7 +627,7 @@ ${hero ? `<header class="page-hero">
     ${ingTop ? `<div class="ingress">${ingTop}</div>` : ''}
     ${extra ? `<div class="list-extra">${extra}</div>` : ''}
     ${countyFilter || ''}
-    ${sorted.length ? `<p class="count">${nf(sorted.length)} slott${tours ? ` · <span class="lit-text">${nf(tours)} med virtuell rundtur</span>` : ''}</p>${cards(S, sorted, { noCounty })}` : '<p>Inga slott här ännu.</p>'}
+    ${sorted.length ? `<p class="count">${nf(sorted.length)} slott${tours ? ` · <span class="lit-text">${nf(tours)} med virtuell rundtur</span>` : ''}</p>${cards(S, sorted, { noCounty, ev: 'Klick: slottskort (lista)' })}` : '<p>Inga slott här ännu.</p>'}
     ${ingMore ? `<div class="ingress ingress-more">${ingMore}</div>` : ''}
   </div>
 </section>
