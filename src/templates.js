@@ -302,7 +302,14 @@ function capacityBox(c) {
 // först när han har en överenskommelse med det.
 const PRIVACY = `<p class="small">Det är vi på Slottsregistret som läser och svarar. Vi sparar uppgifterna i högst två år. Se <a href="/integritet/">integritet</a>.</p>`;
 const CONSENT = `<label class="check consent"><input type="checkbox" name="samtycke" value="Ja" required> Jag godkänner att Slottsregistret vidarebefordrar mina uppgifter till slott och arrangörer, så att ni kan hjälpa mig på bästa sätt.</label>`;
-const WHO = `<p class="inquiry-who">Daniel Andersson på Slottsregistret läser och svarar på varje förfrågan själv.</p>`;
+// Vem som svarar, med namn och foto (Daniel 1 dec 2026: "Absolut, det går bra").
+const WHO = S => `<p class="inquiry-who"><img src="${S.asset('/assets/img/daniel.png')}" alt="" width="48" height="48" loading="lazy"><span>Daniel Andersson, redaktör för Slottsregistret, läser och svarar på varje förfrågan själv. <a href="/om/#redaktor">Om oss</a></span></p>`;
+// Datum som "3 november 2026".
+const MONTHS = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
+const svDate = iso => { const [y, m, d] = String(iso).split('-').map(Number); return d ? `${d} ${MONTHS[m - 1]} ${y}` : iso; };
+// Redaktören som person i den strukturerade datan (guider, Om-sidan).
+const EDITOR = S => ({ '@type': 'Person', name: S.config.owner, jobTitle: 'Redaktör', url: S.config.domain + '/om/#redaktor', image: S.config.domain + S.asset('/assets/img/daniel.png'),
+  worksFor: { '@type': 'Organization', name: S.config.company } });
 
 // "Få förslag på slott": en kort förfrågan utan bestämt slott, för start-, kategori-, läns- och guidesidorna och för
 // slottssidor där slottet självt inte tar emot bröllop eller konferens. Går till Daniel som vanligt (formuläret forslag).
@@ -317,32 +324,40 @@ function suggestForm(S, { heading = 'Få förslag på slott – gratis', lead, k
       <h2>${esc(heading)}</h2>
       <p>${esc(lead || 'Berätta vad ni planerar, så letar vi fram slott som passar och svarar med förslag. Det kostar ingenting och ni binder er inte till något.')}</p>
       <ul class="inquiry-points"><li>Svar från oss inom ett par vardagar</li><li>Kostnadsfritt och utan förpliktelser</li><li>Vi känner ${nf(S.data.stats.total)} slott i hela Sverige</li></ul>
-      ${WHO}
+      ${WHO(S)}
     </div>
-    <form class="form" method="post" action="/api/skicka" data-form>
+    <form class="form form-steps" method="post" action="/api/skicka" data-form>
 ${formFields(S, 'forslag')}
 ${near ? `<input type="hidden" name="slott" value="${esc(near)}">` : ''}
 <input type="hidden" name="sida" value="${esc(page)}">
+<div class="step step-1">
 <fieldset><legend>Vad planerar ni?</legend>
 ${kinds.map((k, i) => `  <label><input type="radio" name="vad" value="${k}"${kind === k ? ' checked' : ''}${i ? '' : ' required'}> ${k}</label>`).join('\n')}
 </fieldset>
 <label for="f-omrade">Var någonstans?</label><select id="f-omrade" name="omrade"><option value="">Var som helst i Sverige</option>${counties.map(co => `<option value="${esc(co.full)}"${lan === co.slug ? ' selected' : ''}>${esc(co.full)}</option>`).join('')}</select>
-<label for="f-datum">När ungefär? (frivilligt)</label><input id="f-datum" name="datum" placeholder="t.ex. juni 2027">
-<label class="check"><input type="checkbox" name="flexibelt" value="Ja"> Datumet är flexibelt</label>
 <label for="f-gaster">Hur många gäster? (frivilligt)</label><input id="f-gaster" name="gaster" inputmode="numeric" placeholder="t.ex. 80">
-<fieldset><legend>Behöver ni övernatta? (frivilligt)</legend>
+<button class="btn btn-gold step-next" type="button" data-next>Nästa</button>
+</div>
+<div class="step step-2">
+<p class="step-sum" data-sum hidden></p>
+<label for="f-namn">Ditt namn</label><input id="f-namn" name="namn" required autocomplete="name">
+<label for="f-epost">E-post</label><input id="f-epost" name="epost" type="email" required autocomplete="email">
+<label for="f-telefon">Telefon (frivilligt)</label><input id="f-telefon" name="telefon" type="tel" autocomplete="tel">
+<details class="more-fields"><summary>Fler detaljer (frivilligt)</summary>
+<label for="f-datum">När ungefär?</label><input id="f-datum" name="datum" placeholder="t.ex. juni 2027">
+<label class="check"><input type="checkbox" name="flexibelt" value="Ja"> Datumet är flexibelt</label>
+<fieldset><legend>Behöver ni övernatta?</legend>
   <label><input type="radio" name="overnattning" value="Ja"> Ja</label>
   <label><input type="radio" name="overnattning" value="Nej"> Nej</label>
   <label><input type="radio" name="overnattning" value="Vet inte än"> Vet inte än</label>
 </fieldset>
-<label for="f-budget">Ungefärlig budget (frivilligt)</label><input id="f-budget" name="budget" placeholder="t.ex. 100 000 kr">
-<label for="f-namn">Ditt namn</label><input id="f-namn" name="namn" required autocomplete="name">
-<label for="f-epost">E-post</label><input id="f-epost" name="epost" type="email" required autocomplete="email">
-<label for="f-telefon">Telefon (frivilligt)</label><input id="f-telefon" name="telefon" type="tel" autocomplete="tel">
-<label for="f-meddelande">Berätta gärna mer (frivilligt)</label><textarea id="f-meddelande" name="meddelande" rows="3"></textarea>
+<label for="f-budget">Ungefärlig budget</label><input id="f-budget" name="budget" placeholder="t.ex. 100 000 kr">
+<label for="f-meddelande">Berätta gärna mer</label><textarea id="f-meddelande" name="meddelande" rows="3"></textarea>
+</details>
 ${CONSENT}
 <button class="btn btn-gold" type="submit">Skicka och få förslag</button>
 ${PRIVACY}
+</div>
 </form>
   </div>
 </section>`;
@@ -374,7 +389,7 @@ function leadForm(S, c) {
       <p>Berätta vad du har i tankarna, så hör vi på Slottsregistret av oss. Det kostar ingenting och du binder dig inte till något.</p>
       <ul class="inquiry-points"><li>Svar från oss inom ett par vardagar</li><li>Kostnadsfritt och utan förpliktelser</li><li>Passar inte slottet tipsar vi om andra</li></ul>
 ${capacityBox(c)}
-${WHO}
+${WHO(S)}
     </div>
     <form class="form" method="post" action="/api/skicka" data-form>
 ${formFields(S, 'forfragan')}
@@ -569,7 +584,7 @@ ${tourBlock}
       ${c.article ? '' : nearStrip(S, c, near, km)}
       ${c.profile && (c.profile.text || c.profile.open) ? profileHtml(c) : ''}
       ${offerCats.length ? `<h3>Här kan du</h3><ul class="offer-list">${offerCats.map(o => `<li><a href="${catURL(o)}">${icon(o.slug)}<span>${esc(o.short)}</span></a></li>`).join('')}</ul>
-      ${c.website ? `<p class="small">Kontrollera alltid öppettider, priser och bokning på <a href="${esc(c.website)}" target="_blank" rel="noopener" data-ev="Klick: slottets webbplats">slottets egen webbplats</a>.</p>` : ''}` : ''}
+      ${c.website ? `<p class="small checked">${c.checked ? `Vad du kan göra här kontrollerade vi mot slottets egen webbplats den ${svDate(c.checked)}. ` : ''}Kontrollera alltid öppettider, priser och bokning på <a href="${esc(c.website)}" target="_blank" rel="noopener" data-ev="Klick: slottets webbplats">slottets egen webbplats</a>.</p>` : ''}` : ''}
     </div>
     <aside class="c-side">
       <dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}${c.website && lead ? `<div><dt>Webbplats</dt><dd><a href="${esc(c.website)}" target="_blank" rel="noopener" data-ev="Klick: slottets webbplats">${esc(hostOf(c.website))}</a></dd></div>` : ''}</dl>
@@ -647,12 +662,16 @@ function category(S, cat, co) {
   const list = S.data.castles.filter(c => c.offers.includes(cat.slug) && (!co || c.lanSlug === co.slug));
   const counties = S.data.counties.map(x => [x, S.data.castles.filter(c => c.offers.includes(cat.slug) && c.lanSlug === x.slug).length]).filter(x => x[1]);
   const filter = `<nav class="chips" aria-label="Välj län"><a href="${catURL(cat)}"${!co ? ' aria-current="page"' : ''}>Hela Sverige</a>${counties.map(([x, n]) => `<a href="${catURL(cat, x)}"${co && co.slug === x.slug ? ' aria-current="page"' : ''}>${esc(x.name)} <small>${n}</small></a>`).join('')}</nav>`;
-  const h1 = co ? `${cat.name} i ${co.name}` : cat.name;
+  const h1 = co ? `${cat.name} ${inCounty(co)}` : cat.name;
+  // Titeln i Googles träfflista: antal slott, och att vi visar antal gäster och priser där vi har dem (tillväxtplanen 1 dec 2026).
+  const withCap = list.filter(c => c.capacity || (c.practical && Object.keys(c.practical).length)).length;
+  const extraT = ['brollop-och-fest', 'konferens', 'bo-pa-slott', 'spa'].includes(cat.slug) && withCap >= 2 ? (cat.slug === 'bo-pa-slott' || cat.slug === 'spa' ? ', rum och priser' : ', antal gäster och priser') : '';
+  const titleC = list.length > 1 ? `${h1}: ${nf(list.length)} slott${(h1 + extraT).length < 52 ? extraT : ''}` : h1;
   return listPage(S, {
-    title: h1, h1, kicker: co ? co.full : `${nf(list.length)} slott i hela Sverige`, intro: co ? `${cat.intro.replace(/\.$/, '')} i ${co.full}.` : cat.intro, path: catURL(cat, co), list, countyFilter: filter,
+    title: titleC, h1, kicker: co ? co.full : `${nf(list.length)} slott i hela Sverige`, intro: co ? `${cat.intro.replace(/\.$/, '')} i ${co.full}.` : cat.intro, path: catURL(cat, co), list, countyFilter: filter,
     ingress: categoryIngress(S, cat, co, list),
     form: CAT_FORM[cat.slug] ? suggestForm(S, { ...CAT_FORM[cat.slug], lan: co && co.slug, page: catURL(cat, co),
-      heading: CAT_FORM[cat.slug].heading + (co ? ` i ${co.name}` : '') }) + stickyCta('#forslag', 'Få förslag på slott') : '',
+      heading: CAT_FORM[cat.slug].heading + (co ? ` ${inCounty(co)}` : '') }) + stickyCta('#forslag', 'Få förslag på slott') : '',
     extra: guideLinks(S, guides(S).filter(g => g.cat === cat.slug || (co && (g.near || []).includes(co.slug)))) +
       (CAT_FORM[cat.slug] && list.some(c => c.tours.length) ? `<p class="tour-note">${TOUR_ICON}<span><b>Titta in innan du frågar.</b> ${nf(list.filter(c => c.tours.length).length)} av slotten här har en virtuell rundtur, så att du kan gå runt i salarna hemifrån. De visas först i listan.</span></p>` : ''),
     crumbsList: co ? [['/', 'Start'], [catURL(cat), cat.name], [catURL(cat, co), co.name]] : [['/', 'Start'], [catURL(cat), cat.name]],
@@ -680,9 +699,9 @@ function county(S, co) {
   const list = S.data.castles.filter(c => c.lanSlug === co.slug);
   const cats = S.data.categories.map(cat => [cat, list.filter(c => c.offers.includes(cat.slug)).length]).filter(x => x[1]);
   return listPage(S, {
-    title: `Slott i ${co.full}`, h1: `Slott i ${co.name}`, path: countyURL(co), list, noCounty: true, kicker: list.length === 1 ? '1 slott i registret' : `${nf(list.length)} slott, borgar och fästningar`,
+    title: `Slott ${co.slug === 'gotland' ? 'på Gotland' : `i ${co.full}`}${list.length > 1 ? `: ${nf(list.length)} slott, borgar och herrgårdar` : ''}`, h1: `Slott ${inCounty(co)}`, path: countyURL(co), list, noCounty: true, kicker: list.length === 1 ? '1 slott i registret' : `${nf(list.length)} slott, borgar och fästningar`,
     intro: countyIntro(co, list), ingress: countyIngress(S, co, list),
-    form: suggestForm(S, { heading: `Planerar ni något på slott i ${co.name}?`, lan: co.slug, page: countyURL(co) }) + stickyCta('#forslag', 'Få förslag på slott'),
+    form: suggestForm(S, { heading: `Planerar ni något på slott ${inCounty(co)}?`, lan: co.slug, page: countyURL(co) }) + stickyCta('#forslag', 'Få förslag på slott'),
     crumbsList: [['/', 'Start'], ['/lan/', 'Län'], [countyURL(co), co.name]],
     extra: guideLinks(S, guides(S).filter(g => (g.near || []).includes(co.slug))) + coverage(co.withTour, co.total, 'slott i länet går att besöka digitalt') +
       `<nav class="chips" aria-label="Kategorier i länet">${cats.map(([cat, n]) => `<a href="${catURL(cat, co)}">${esc(cat.short)} <small>${n}</small></a>`).join('')}</nav>`,
@@ -772,9 +791,10 @@ function guide(S, g) {
   const others = guides(S).filter(o => o.slug !== g.slug);
   const items = [['/', 'Start'], ['/guider/', 'Guider'], [g.path, g.h1]];
   return layout(S, { title: g.title, path: g.path, description: g.description,
-    jsonld: [crumbLd(S, items), { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description, inLanguage: 'sv', url: S.config.domain + g.path, dateModified: g.updated || '2026-11-10', author: { '@type': 'Organization', name: S.config.name, url: S.config.domain }, publisher: { '@type': 'Organization', name: S.config.name, url: S.config.domain } }],
+    jsonld: [crumbLd(S, items), { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description, inLanguage: 'sv', url: S.config.domain + g.path, dateModified: g.updated || '2026-11-10', author: EDITOR(S), publisher: { '@type': 'Organization', name: S.config.name, url: S.config.domain } }],
     body: `<div class="wrap">${crumbs(items)}</div><article class="prose wrap"><p class="kicker kicker-gold"><span>Guide</span></p>
 <h1>${esc(g.h1)}</h1>
+<p class="byline"><img src="${S.asset('/assets/img/daniel.png')}" alt="" width="36" height="36"><span>Av <a href="/om/#redaktor">Daniel Andersson</a>, redaktör · Uppdaterad ${svDate(g.updated || '2026-11-10')}</span></p>
 <p class="lead">${esc(g.lead)}</p>
 ${g.html}
 ${chips}
@@ -795,13 +815,13 @@ ${guides(S).map(g => `<h2><a href="${g.path}">${esc(g.h1)}</a></h2><p>${esc(g.le
 </article>` });
 }
 
-function textPage(S, { title, path, body, description, scripts, crumb = title, noindex = false }) {
-  return layout(S, { title, path, description, scripts, noindex, body: `<div class="wrap">${crumbs([['/', 'Start'], [path, crumb]])}</div><article class="prose wrap"><p class="kicker kicker-gold"><span>Slottsregistret</span></p>${body}</article>` });
+function textPage(S, { title, path, body, description, scripts, crumb = title, noindex = false, jsonld }) {
+  return layout(S, { title, path, description, scripts, noindex, jsonld, body: `<div class="wrap">${crumbs([['/', 'Start'], [path, crumb]])}</div><article class="prose wrap"><p class="kicker kicker-gold"><span>Slottsregistret</span></p>${body}</article>` });
 }
 
 function about(S) {
   const st = S.data.stats;
-  return textPage(S, { title: 'Om Slottsregistret', path: '/om/',
+  return textPage(S, { title: 'Om Slottsregistret', path: '/om/', jsonld: [{ '@context': 'https://schema.org', '@type': 'AboutPage', url: S.config.domain + '/om/', mainEntity: { '@type': 'Organization', name: S.config.name, url: S.config.domain + '/', email: S.config.contactEmail, parentOrganization: { '@type': 'Organization', name: S.config.company }, employee: EDITOR(S) } }],
     description: `Om Slottsregistret: ${nf(st.total)} svenska slott, borgar och fästningar på ett ställe. Så tar vi fram uppgifterna och vem som står bakom registret.`, body: `
 <h1>Om Slottsregistret</h1>
 <p class="lead">Slottsregistret samlar Sveriges slott, borgar, fästningar och slottsmiljöer på ett ställe – med vad du kan göra där, och vägen in.</p>
@@ -809,8 +829,16 @@ function about(S) {
 <h2>Varifrån kommer uppgifterna?</h2>
 <p>Grunduppgifterna – läge, byggår och bilder – kommer från öppna källor: Wikidata och Wikimedia Commons. Texterna om slotten skriver vi själva, utifrån slottens egna webbplatser, Wikipedia, länsstyrelserna och andra källor som vi anger under varje text. Vad du kan göra på varje slott har vi kontrollerat slott för slott på slottens egna webbplatser. Rundturerna kommer från slotten själva och från fotografer som har publicerat dem. Upphov och licens står vid varje bild och text.</p>
 <p>Öppettider och priser ändras. Kontrollera alltid hos slottet innan du åker.</p>
-<h2>Vem står bakom?</h2>
-<p>Slottsregistret drivs av ${esc(S.config.company)} och är en del av samma familj som <a href="https://svenskakyrkor.se">Svenskakyrkor.se</a>.</p>
+<h2 id="kontroll">Så kontrollerar vi uppgifterna</h2>
+<ul>
+<li>Vad man kan göra på ett slott (bo, bröllop, konferens, spa, besök med mera) räknas bara när slottet själv skriver det på sin egen webbplats. Vi sparar adressen och citatet för varje uppgift.</li>
+<li>Antal gäster, rum och priser hämtar vi ordagrant från slottens egna sidor, och vi skriver när vi kontrollerade dem. Är uppgifterna osäkra eller säger emot varandra lämnar vi dem hellre bort.</li>
+<li>Rundturerna går vi igenom en och en. Bara rundturer där man kan röra sig mellan rum räknas, inte enstaka 360-bilder.</li>
+<li>Slott som vill rätta eller lägga till något kan <a href="/konto/ansok/">sköta sin sida själva</a>. Det de skickar granskas innan det syns.</li>
+</ul>
+<h2 id="redaktor">Vem står bakom?</h2>
+<div class="editor"><img src="${S.asset('/assets/img/daniel.png')}" alt="Daniel Andersson" width="96" height="96"><div><p><b>Daniel Andersson</b>, redaktör. Daniel driver Slottsregistret och läser och svarar själv på alla förfrågningar som kommer in via sajten.</p>
+<p>Slottsregistret drivs av ${esc(S.config.company)} och är en del av samma familj som <a href="https://svenskakyrkor.se">Svenskakyrkor.se</a>. Du når oss på <a href="mailto:${esc(S.config.contactEmail)}">${esc(S.config.contactEmail)}</a>.</p></div></div>
 <p>Hittar du ett fel, eller känner du till en rundtur som saknas? <a href="/tipsa/">Tipsa oss</a>.</p>` });
 }
 

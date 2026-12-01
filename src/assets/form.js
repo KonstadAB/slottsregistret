@@ -26,6 +26,13 @@
       email: 'Kontrollera e-postadressen och försök igen.',
       limit: 'Du har skickat flera gånger på kort tid. Vänta en minut och försök igen.',
     };
+    // Statistik: försök att skicka som stoppas av ett tomt eller felaktigt fält (en gång per försök).
+    var flagged = false;
+    if (btn) btn.addEventListener('click', function () { flagged = false; });
+    form.addEventListener('invalid', function (e) {
+      if (flagged) return; flagged = true;
+      window.srEvent && window.srEvent('Stoppat av fält: ' + kind + ' (' + (e.target.name || '?') + ')');
+    }, true);
     form.addEventListener('submit', function (e) {
       if (!window.fetch || !window.FormData) return;
       e.preventDefault();
@@ -43,6 +50,36 @@
           if (btn) btn.disabled = false;
         });
     });
+  });
+})();
+
+// "Få förslag på slott" i två steg: först vad, var och hur många, sedan namn och e-post (tillväxtplanen 1 dec 2026).
+// Utan JavaScript visas hela formuläret på en gång.
+(function () {
+  [].forEach.call(document.querySelectorAll('form.form-steps'), function (form) {
+    var next = form.querySelector('[data-next]'), sum = form.querySelector('[data-sum]');
+    if (!next) return;
+    form.classList.add('steps-on');
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    function go(n) {
+      form.classList.toggle('on-2', n === 2);
+      var f = form.querySelector(n === 2 ? '.step-2 input[name=namn]' : '.step-1 input[name=vad]');
+      if (f) f.focus({ preventScroll: true });
+      var top = form.getBoundingClientRect().top;
+      if (top < 0) window.scrollBy(0, top - 90);
+    }
+    next.addEventListener('click', function () {
+      var vad = form.querySelector('input[name=vad]:checked');
+      if (!vad) { var r = form.querySelector('input[name=vad]'); if (r && r.reportValidity) r.reportValidity(); return; }
+      var omr = form.querySelector('[name=omrade]'), g = form.querySelector('[name=gaster]');
+      var parts = [vad.value, omr && omr.value ? 'i ' + omr.value : 'var som helst i Sverige'];
+      if (g && g.value.trim()) parts.push('ca ' + g.value.trim() + ' gäster');
+      if (sum) { sum.innerHTML = esc(parts.join(', ')) + '<button type="button">Ändra</button>'; sum.hidden = false; sum.querySelector('button').onclick = function () { go(1); }; }
+      window.srEvent && window.srEvent('Förslag: steg 1 klart');
+      go(2);
+    });
+    // Enter i steg 1 går vidare i stället för att skicka.
+    form.querySelector('.step-1').addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); next.click(); } });
   });
 })();
 

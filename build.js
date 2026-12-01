@@ -37,6 +37,12 @@ const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site-data.json'), 
   for (const c of data.castles) if (pr[c.id]) c.practical = pr[c.id];
 }
 
+// När erbjudandena senast kontrollerades mot slottets egen webbplats (data/erbjudanden.json). Visas på slottssidan.
+{
+  const f = path.join(ROOT, 'data/erbjudanden.json');
+  const erb = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
+  for (const c of data.castles) if (erb[c.id] && erb[c.id].checked) c.checked = erb[c.id].checked;
+}
 // Faktarutan: "Öppet för besök" och "Används i dag" kommer från Wikidata och kan vara gamla. De verifierade erbjudandena
 // (data/erbjudanden.json) vinner: ett slott som är hotell i dag ska inte stå som "Privat" (slottsägargranskningen 10 nov).
 {

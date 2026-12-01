@@ -531,3 +531,23 @@ body .leaflet-tooltip { font: 600 .85rem var(--sans); color: var(--ink); border:
 .more-links a { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; color: var(--ink); text-decoration: none; font-weight: 500; }
 .more-links a:hover { color: var(--gold-ink); }
 .more-links small { color: var(--ink-2); font-weight: 400; }
+/* Förslagsformuläret i två steg (med JavaScript; utan syns allt på en gång) */
+.step { display: grid; gap: 8px; }
+.step-next { display: none; }
+.form-steps.steps-on .step-next { display: inline-flex; }
+.form-steps.steps-on:not(.on-2) .step-2 { display: none; }
+.form-steps.steps-on.on-2 .step-1 { display: none; }
+.step-sum { margin: 0 0 4px; padding: 10px 14px; background: var(--paper); border-radius: 10px; font-size: .95rem; }
+.step-sum button { border: 0; background: none; color: var(--gold-ink); text-decoration: underline; font: inherit; cursor: pointer; padding: 0 0 0 6px; }
+.more-fields { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.more-fields summary { cursor: pointer; font-weight: 500; color: var(--gold-ink); padding: 6px 0; }
+.more-fields[open] { display: grid; gap: 8px; }
+.inquiry-who { display: flex; gap: 12px; align-items: center; }
+.inquiry-who img { width: 48px; height: 48px; border-radius: 50%; flex: none; font-style: normal; }
+.inquiry-who a { color: inherit; }
+.byline { display: flex; gap: 10px; align-items: center; font-size: .92rem; color: var(--ink-2); margin: -4px 0 18px; }
+.byline img { width: 36px; height: 36px; border-radius: 50%; }
+.byline a { color: var(--ink); }
+.editor { display: flex; gap: 18px; align-items: flex-start; }
+.editor img { width: 96px; height: 96px; border-radius: 50%; flex: none; }
+.editor p { margin-top: 0; }

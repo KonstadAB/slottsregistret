@@ -185,3 +185,21 @@ document.addEventListener('click', function (e) {
   var el = e.target.closest && e.target.closest('[data-ev]');
   if (el) window.srEvent(el.getAttribute('data-ev'));
 }, true);
+
+// Hur långt ner besökarna läser, per sidtyp (25, 50, 75 och 100 %), en gång per sidvisning. Visar om formulären och
+// "Fler slott i närheten" ens blir sedda (tillväxtplanen 1 dec 2026).
+(function () {
+  var p = location.pathname, seg = p.split('/')[1] || '';
+  var type = p === '/' ? 'startsidan' : seg === 'slott' ? 'slottssida' : seg === 'guider' ? 'guide' : seg === 'lan' ? 'länssida'
+    : /^(bo-pa-slott|spa|konferens|brollop-och-fest|restaurang-och-kafe|besok|park-och-tradgard|kungliga-slott|borgar-och-ruiner|fastningar)$/.test(seg) ? 'kategorisida' : null;
+  if (!type) return;
+  var marks = [25, 50, 75, 100], done = {}, ticking = false;
+  function check() {
+    ticking = false;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (h < 200) return;
+    var pc = Math.round(window.scrollY / h * 100);
+    marks.forEach(function (m) { if (pc >= m - 2 && !done[m]) { done[m] = 1; window.srEvent('Läser ' + m + ' %: ' + type); } });
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; setTimeout(check, 300); } }, { passive: true });
+})();
