@@ -345,3 +345,16 @@ Länkarbetet: listan över sajter som kan länka till oss, mejlmallar och en pla
 - Daniel valde att ta bort sex turer (satta till `look` i rundturer.json, bara turerna lappade i site-data.json): Trollenäs (visade Näs kyrka),
   Helliden, Hovdala, Stegeborg, Nynäs och Mårbacka. Nu 35 slott med rundtur.
 - Kungliga slottens Gustav III:s antikmuseum visade svart bild vid två försök 23 nov – kontrollera.
+
+## 1 dec: tillväxtplanen steg 1 (grenen claude/project-thread-0d6e23, inte publicerad)
+Plan (Claude Doc "Slottsregistret – plan för fler besökare som stannar", https://claude.ai/artifact/NTog9k9N7ftTN1WXPa4D2Y). Daniel 1 dec: ja till steg 1, och ja till namn och foto som redaktör.
+- Slottssidan: "Slott i närheten" (4 kort, `nearStrip`) efter första textstycket; knappen "Slott i närheten" överst på slott som inte tar förfrågningar;
+  rutan "Hitta fler" (`moreLinks`) med länets kategorisidor, "… nära Stockholm/Göteborg/Malmö"-guider och länet; raden "kontrollerade vi … den 3 november 2026" (erbjudanden.json `checked`).
+- Förslagsformuläret i två steg (`form-steps`, form.js): vad/var/gäster → namn/e-post; resten under "Fler detaljer (frivilligt)". Utan JS syns allt.
+- Titlar: kategori- och länssidor med antal slott ("Bröllop och fest på slott i Skåne: 16 slott"); `inCounty` ger "på Gotland" och "i Stockholms län" (län som heter som en stad).
+- Redaktör: src/assets/daniel.png (från konstad.se/signatur), Daniel med foto vid formulären, byline på guiderna, /om/ med "Så kontrollerar vi uppgifterna" och Person/Organization-data.
+- Bilder: alt = slottets namn på korten.
+- Fathom-händelser: "Läser 25/50/75/100 %: <sidtyp>", "Klick: slottskort (…)", "Klick: slott i närheten (…)", "Klick: hitta fler", "Klick: hitta hit", "Förslag: steg 1 klart", "Stoppat av fält: …".
+- Jul och nyår: data/jul.json (204 erbjudanden från 68 slott, källa + ordagrant citat; alla 175 webbplatser lästa 1 dec via hamta: startsidor + jul-/nyårssidor, utdrag av fyra agenter).
+  Guiden /guider/jul-och-nyar-pa-slott/ (julGuide i src/guider.js, Event-data), ruta "Jul och nyår 2026" på slottssidan, säsongsband på startsidan.
+  Det som har varit faller bort vid varje bygge (S.today), och allt försvinner efter 7 jan 2027. Utan år på sidan visas bara julbord och presentkort, med en notis.
