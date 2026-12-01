@@ -85,7 +85,7 @@ function julGuide(S, L) {
   };
   const byLan = list => {
     const m = new Map();
-    for (const x of list) { if (!m.has(x.c.lan)) m.set(x.c.lan, []); m.get(x.c.lan).push(x); }
+    for (const x of list) { const co = S.countyBySlug.get(x.c.lanSlug), k = co ? co.full : x.c.lan; if (!m.has(k)) m.set(k, []); m.get(k).push(x); }
     return [...m].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'sv'))
       .map(([lan, l]) => `<h3>${esc(lan)}</h3><ul>${l.sort((a, b) => (a.start || '9').localeCompare(b.start || '9') || a.c.name.localeCompare(b.c.name, 'sv')).map(li).join('')}</ul>`).join('\n');
   };

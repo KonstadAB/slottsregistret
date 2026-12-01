@@ -1,3 +1,6 @@
+/
+/guider/jul-och-nyar-pa-slott/
+/slott/tosterups-slott/
 /slott/fredensborgs-herrgard/
-/guider/brollop-pa-slott-nara-stockholm/
-/konferens/
+/lan/skane/
+/om/
