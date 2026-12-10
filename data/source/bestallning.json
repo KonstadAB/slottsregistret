@@ -1,1 +1,1 @@
-{"sparql": [{"key": "tatorter", "query": "SELECT ?item ?itemLabel ?pop ?coord ?kommunLabel WHERE {\n  ?item wdt:P31 wd:Q12813115; wdt:P1082 ?pop; wdt:P625 ?coord.\n  OPTIONAL { ?item wdt:P131 ?kommun. }\n  FILTER(?pop >= 1000)\n  SERVICE wikibase:label { bd:serviceParam wikibase:language \"sv\". }\n}"}]}
+{"jsonUrls": [{"url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A180%5D%3Barea%5B%22ISO3166-1%22%3D%22SE%22%5D%5Badmin_level%3D2%5D-%3E.se%3Bnode%28area.se%29%5B%22place%22~%22%5E%28city%7Ctown%7Cvillage%29%24%22%5D%3Bout%3B"}]}
