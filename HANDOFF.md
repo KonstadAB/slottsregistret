@@ -347,7 +347,7 @@ Länkarbetet: listan över sajter som kan länka till oss, mejlmallar och en pla
   Helliden, Hovdala, Stegeborg, Nynäs och Mårbacka. Nu 35 slott med rundtur.
 - Kungliga slottens Gustav III:s antikmuseum visade svart bild vid två försök 23 nov – kontrollera.
 
-## 1 dec: tillväxtplanen steg 1 (grenen claude/project-thread-0d6e23, inte publicerad)
+## 1 dec: tillväxtplanen steg 1 (grenen claude/project-thread-0d6e23, publicerad 10 dec)
 Plan (Claude Doc "Slottsregistret – plan för fler besökare som stannar", https://claude.ai/artifact/NTog9k9N7ftTN1WXPa4D2Y). Daniel 1 dec: ja till steg 1, och ja till namn och foto som redaktör.
 - Slottssidan: "Slott i närheten" (4 kort, `nearStrip`) efter första textstycket; knappen "Slott i närheten" överst på slott som inte tar förfrågningar;
   rutan "Hitta fler" (`moreLinks`) med länets kategorisidor, "… nära Stockholm/Göteborg/Malmö"-guider och länet; raden "kontrollerade vi … den 3 november 2026" (erbjudanden.json `checked`).
@@ -359,3 +359,18 @@ Plan (Claude Doc "Slottsregistret – plan för fler besökare som stannar", htt
 - Jul och nyår: data/jul.json (204 erbjudanden från 68 slott, källa + ordagrant citat; alla 175 webbplatser lästa 1 dec via hamta: startsidor + jul-/nyårssidor, utdrag av fyra agenter).
   Guiden /guider/jul-och-nyar-pa-slott/ (julGuide i src/guider.js, Event-data), ruta "Jul och nyår 2026" på slottssidan, säsongsband på startsidan.
   Det som har varit faller bort vid varje bygge (S.today), och allt försvinner efter 7 jan 2027. Utan år på sidan visas bara julbord och presentkort, med en notis.
+
+## 10 dec: läge och ägare i slottssidornas rubriker (grenen claude/project-thread-a4pzrq, väntar på Daniels ja)
+Search Console 8 nov–5 dec: 32 700 visningar, 180 klick (0,6 %). Slottsnamn ligger på plats 7–12 men får nästan inga klick;
+många söker "var ligger X", "vem äger X", "X öppettider" och korsord ("slott 9 km sydväst om Norrköping", Löfstad, ~500 visningar/mån).
+- data/orter.json: kommunernas centralorter (mittpunkt från OpenStreetMap place=city/town via Overpass-servern maps.mail.ru,
+  invånare från Wikidata, se data/tatorter.json). Undantag där centralorten inte heter som kommunen (Haninge → Handen, Håbo → Bålsta,
+  Gotland → Visby m.fl.). Järfälla saknas (Jakobsberg finns inte som ort i OSM) och får bara kommunen.
+- `placeOf` (src/lib.js): "9 km sydväst om Norrköping", eller "i Kalmar" inom 2,5 km (i Stockholm/Göteborg/Malmö: hela kommunen). Över 35 km: bara kommunen.
+- data/fakta.json: `owner` (92 slott, "ägs av …"/"förvaltas av …" ur våra egna texter; enskilda personer utelämnade utom kungen)
+  och `place` (handplockade lägen: Löfstad 9 km enligt Wikipedia, Gripsholm i Mariefred, Carlsten i Marstrand).
+- Rubrik: namn + läge + upp till två erbjudanden (privata slott: "historia och ägare"), högst 65 tecken.
+  Beskrivning: läget, rundturen, högst tre saker att göra eller "Privat bostad, inte öppet för besök", ägaren. Faktarutan: Ägare och Läge.
+- Förhandsgranskat på granska-slottsregistret.konstadab.workers.dev 10 dec (Löfstad, Vegeholm, Gripsholm, Kärnan).
+- Öppettider har vi inte (de ändras per säsong) – nästa steg vore att läsa dem från slottens webbplatser.
+
