@@ -360,7 +360,7 @@ Plan (Claude Doc "Slottsregistret – plan för fler besökare som stannar", htt
   Guiden /guider/jul-och-nyar-pa-slott/ (julGuide i src/guider.js, Event-data), ruta "Jul och nyår 2026" på slottssidan, säsongsband på startsidan.
   Det som har varit faller bort vid varje bygge (S.today), och allt försvinner efter 7 jan 2027. Utan år på sidan visas bara julbord och presentkort, med en notis.
 
-## 10 dec: läge och ägare i slottssidornas rubriker (grenen claude/project-thread-a4pzrq, väntar på Daniels ja)
+## 10 dec: läge och ägare i slottssidornas rubriker (grenen claude/project-thread-a4pzrq, publicerad 10 dec efter Daniels ja)
 Search Console 8 nov–5 dec: 32 700 visningar, 180 klick (0,6 %). Slottsnamn ligger på plats 7–12 men får nästan inga klick;
 många söker "var ligger X", "vem äger X", "X öppettider" och korsord ("slott 9 km sydväst om Norrköping", Löfstad, ~500 visningar/mån).
 - data/orter.json: kommunernas centralorter (mittpunkt från OpenStreetMap place=city/town via Overpass-servern maps.mail.ru,
