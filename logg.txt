@@ -1,0 +1,146 @@
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+ ⛅️ wrangler 4.172.1
+────────────────────
+🌀 Building list of assets...
+✨ Read 968 files from the assets directory /home/runner/work/slottsregistret/slottsregistret/dist
+🌀 Starting asset upload...
+🌀 Found 265 new or modified static assets to upload. Proceeding with upload...
++ /.well-known/security.txt
++ /slott/bodens-fastning-rodbergsfortet/index.html
++ /slott/stora-hastnas/index.html
++ /slott/sperlingsholms-slott/index.html
++ /slott/visby-ringmur/index.html
++ /slott/baldersnas-herrgard/index.html
++ /slott/vibyholms-slott/index.html
++ /slott/rinkesta/index.html
++ /slott/garsnas-slott/index.html
++ /slott/loberods-slott/index.html
++ /slott/gavle-slott/index.html
++ /slott/varbergs-fastning/index.html
++ /slott/ronneholms-slott/index.html
++ /slott/charlottenlunds-slott/index.html
++ /slott/graborg/index.html
++ /slott/gyllebo-slott/index.html
++ /slott/haddebo/index.html
++ /slott/osbyholms-slott/index.html
++ /slott/roma-kungsgard/index.html
++ /slott/palsjo-slott/index.html
++ /slott/hanaskogs-slott/index.html
++ /slott/dybacks-slott/index.html
++ /slott/vallens-slott/index.html
++ /slott/goksholms-slott/index.html
++ /slott/stenhammars-slott/index.html
++ /slott/nasbyholms-slott/index.html
++ /slott/salnecke-slott/index.html
++ /slott/sovdeborgs-slott/index.html
++ /slott/tokeryds-herrgard/index.html
++ /slott/harpsund/index.html
++ /slott/barsebacks-slott/index.html
++ /slott/kronobergs-slottsruin/index.html
++ /slott/ostana-slott/index.html
++ /slott/brokinds-slott/index.html
++ /slott/tunbyholms-slott/index.html
++ /slott/kobergs-slott/index.html
++ /slott/mems-slott/index.html
++ /slott/trolleholms-slott/index.html
++ /slott/visingsborgs-slottsruin/index.html
++ /slott/gysinge-herrgard/index.html
++ /slott/sandemar/index.html
++ /slott/charlottenborgs-slott/index.html
++ /slott/wapno-slott/index.html
++ /slott/skanelaholms-slott/index.html
++ /slott/hagaslottet/index.html
++ /slott/kulla-gunnarstorps-slott/index.html
++ /slott/kristinebergs-slott/index.html
++ /slott/erstavik/index.html
++ /slott/karsholms-slott/index.html
++ /slott/fredensborgs-herrgard/index.html
++ /slott/falsterbohus/index.html
++ /slott/alnarps-slott/index.html
++ /slott/johannisborgs-slottsruin/index.html
++ /slott/lovstabruk/index.html
++ /slott/granso-slott/index.html
++ /slott/orebro-slott/index.html
++ /slott/karlslunds-herrgard/index.html
++ /slott/sparreholms-slott/index.html
++ /slott/rydboholms-slott/index.html
++ /slott/uppsala-slott/index.html
++ /slott/finspangs-slott/index.html
++ /slott/hofsnas-herrgard/index.html
++ /slott/stjarnorps-slottsruin/index.html
++ /slott/mauritzbergs-slott/index.html
++ /slott/bohus-fastning/index.html
++ /slott/malmohus/index.html
++ /slott/gripsholms-slott/index.html
++ /slott/djursholms-slott/index.html
++ /slott/hackeberga-slott/index.html
++ /slott/stegeborgs-slottsruin/index.html
++ /slott/lacko-slott/index.html
++ /slott/toftaholm/index.html
++ /slott/skansen-kronan/index.html
++ /slott/tyreso-slott/index.html
++ /slott/bosjokloster/index.html
++ /slott/vaxholms-kastell/index.html
++ /slott/orbyhus-slott/index.html
++ /slott/sundbyholms-slott/index.html
++ /slott/hasselby-slott/index.html
++ /slott/gorvalns-slott/index.html
++ /slott/lejondals-slott/index.html
++ /slott/ekolsunds-slott/index.html
++ /slott/bjarsjolagards-slott/index.html
++ /slott/osterbybruk-herrgard/index.html
++ /slott/svaneholms-slott/index.html
++ /slott/naas-slott/index.html
++ /slott/haringe-slott/index.html
++ /slott/skytteholm/index.html
++ /slott/siggesta-gard/index.html
++ /slott/hemso-fastning/index.html
++ /slott/fjallnas/index.html
++ /slott/alsters-herrgard/index.html
++ /slott/halmstads-slott/index.html
++ /slott/rottneros-herrgard/index.html
++ /slott/dalaborg/index.html
++ /slott/stegeholms-slottsruin/index.html
++ /slott/almnas-slott/index.html
++ /slott/marbacka/index.html
++ /slott/elghammar/index.html
++ /slott/bergkvara-slottsruin/index.html
+   (truncating changed assets log, set `WRANGLER_LOG=debug` environment variable to see full diff)
+Uploaded 89 of 265 assets
+Uploaded 177 of 265 assets
+Uploaded 265 of 265 assets
+✨ Success! Uploaded 265 files (239 already uploaded) (1.25 sec)
+
+Total Upload: 25.01 KiB / gzip: 7.64 KiB
+Worker Startup Time: 0 ms
+Your Worker has access to the following bindings:
+Binding                                                  Resource                  
+env.FORMS (24b726539b4e40cda5dd28eeec38eac2)             KV Namespace              
+env.MAIL (daniel@konstad.se)                             Send Email                
+env.EMAIL (unrestricted)                                 Send Email                
+env.DB (slottsregistret)                                 D1 Database               
+env.FORM_LIMIT (5 requests/60s)                          Rate Limit                
+env.ASSETS                                               Assets                    
+env.MAIL_TO ("daniel@konstad.se")                        Environment Variable      
+env.ADMIN_EMAILS ("daniel@konstad.se")                   Environment Variable      
+
+Uploaded slottsregistret (3.61 sec)
+Worker Version ID: 8c3e84f1-d402-4bda-a4c8-32dd0a96fd5b
+Version Preview URL: https://8c3e84f1-slottsregistret.konstadab.workers.dev
+Version Preview Alias URL: https://granska-slottsregistret.konstadab.workers.dev
+
+To deploy this version to production traffic use the command wrangler versions deploy
+
+Changes to non-versioned settings (config properties 'logpush' or 'tail_consumers') take effect after your next deployment using the command wrangler versions deploy
+
+Changes to triggers (routes, custom domains, cron schedules, etc) must be applied with the command wrangler triggers deploy
+
+ok dator /slott/lofstad-slott/
+ok dator /slott/vegeholms-slott/
+ok dator /slott/gripsholms-slott/
+ok dator /slott/karnan/
+ok mobil /slott/lofstad-slott/
+ok mobil /slott/vegeholms-slott/
+ok mobil /slott/gripsholms-slott/
+ok mobil /slott/karnan/
