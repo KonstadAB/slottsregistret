@@ -1,0 +1,2591 @@
+{
+ "checked": "2026-12-01",
+ "sites": 175,
+ "note": "Från slottens egna webbplatser, lästa 1 dec 2026 (startsidor + jul-/nyårssidor). Citat ordagrant.",
+ "items": {
+  "fredensborgs-herrgard": [
+   {
+    "type": "julbord",
+    "title": "Traditionellt småländskt julbord",
+    "dates": "27 nov–13 dec 2026 (utvalda dagar)",
+    "start": "2026-11-27",
+    "end": "2026-12-13",
+    "price": "725 kr (fre–lör kväll), 675 kr (ons/sön)",
+    "note": "Trubadur fre–lör. Barn 35 kr per år t.o.m. 12 år.",
+    "source": "https://www.fredensborg.com/restaurang/julbord/",
+    "quote": "Julbord kl. 18.00 fredagar och lördagar (med trubadurunderhållning) 725 kr.",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julbordslunch",
+    "dates": "9 dec kl. 12.00 och 18 dec kl. 13.00 2026",
+    "start": null,
+    "end": null,
+    "price": "495 kr",
+    "note": null,
+    "source": "https://www.fredensborg.com/restaurang/julbord/",
+    "quote": "Julbordslunch kl. 12.00 onsdagen den 9 december och kl. 13.00 fredagen den 18 december 495 kr.",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julbord med övernattning",
+    "dates": "5–6 december 2026",
+    "start": "2026-12-05",
+    "end": "2026-12-06",
+    "price": "1 475 kr per person",
+    "note": "Del i dubbelrum, frukost, glögg, julbord, trubadur.",
+    "source": "https://www.fredensborg.com/vara-paket/julbord-med-overnattning/",
+    "quote": "Paketpris 1 475 kr per person (inkl. moms, barn 0-2 år kostnadsfritt, barn 3-12 år halva priset).",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Möt profiler från Barnen i Bullerbyn-inspelningen",
+    "dates": "6 december 2026 kl. 11.30",
+    "start": "2026-12-06",
+    "end": "2026-12-06",
+    "price": "Fri entré",
+    "note": "40 år sedan filmpremiären; glögg och pepparkaka.",
+    "source": "https://www.fredensborg.com/restaurang/julbord/",
+    "quote": "Söndagen den 6 december är det exakt 40 år sedan Lasse Hallströms film om Barnen i Bullerbyn hade premiär på bio.",
+    "year_certain": true
+   },
+   {
+    "type": "julboende",
+    "title": "Julfirande i herrgårdsmiljö",
+    "dates": "23–26 december 2026 (dagen före julafton–annandag jul)",
+    "start": "2026-12-23",
+    "end": "2026-12-26",
+    "price": "7 450 kr per person",
+    "note": "Alla måltider, dans kring granen, tomte, julotta i Pelarne kyrka.",
+    "source": "https://www.fredensborg.com/vara-paket/julfirande-i-herrgardsmiljo/",
+    "quote": "Paketpris 7 450 kr per person (inkl. moms, barn 0-2 år kostnadsfritt, barn 3-12 år halva priset).",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Nyårsafton på Fredensborg",
+    "dates": "31 december 2026",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "price": "995 kr per person",
+    "note": "Nyårssupé, dans, bubbel och fyrverkeri.",
+    "source": "https://www.fredensborg.com/vara-paket/nyarsfirande-2026/",
+    "quote": "Pris nyårsafton: 995 kr per person inklusive nyårssupé, dans och tolvslag med bubbel och fyrverkeri.",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Nyårshelg",
+    "dates": "Nyår 2026–27",
+    "start": null,
+    "end": null,
+    "price": "2 990 kr per person",
+    "note": "Extra natt 750 kr per person.",
+    "source": "https://www.fredensborg.com/vara-paket/nyarsfirande-2026/",
+    "quote": "Pris nyårshelg: 2 990 kr per person. I priset ingår – läs mer här .",
+    "year_certain": true
+   }
+  ],
+  "skytteholm": [
+   {
+    "type": "julbord",
+    "title": "Julbord i Skyttegården",
+    "dates": "27 nov–24 dec 2026, tor–lör kväll, lör även lunch",
+    "start": "2026-11-27",
+    "end": "2026-12-24",
+    "price": "895 kr/person (kväll), 695 kr/person (lunch)",
+    "note": "Sittningar kl. 17.00 och 19.30.",
+    "source": "https://www.skytteholm.se/hander-hos-oss/jul/",
+    "quote": "Julbord på Ekerö, 27 november till 24 december 2026",
+    "year_certain": true
+   },
+   {
+    "type": "julboende",
+    "title": "Julafton med spa och julbord",
+    "dates": "24 december 2026",
+    "start": "2026-12-24",
+    "end": "2026-12-25",
+    "price": null,
+    "note": "Lunch, två timmar Nordic Spa, julbord, övernattning, frukost.",
+    "source": "https://www.skytteholm.se/hotell/hotellerbjudanden/julafton-med-spa/",
+    "quote": "Kommande datum dec 2026 24",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Årets julklapp – staycation 40 % rabatt",
+    "dates": "Bokas mån–tor jan–mars 2027",
+    "start": null,
+    "end": null,
+    "price": "1 094 kr/person (ord. 1 823 kr)",
+    "note": "Spa, middag, hotellnatt och frukost.",
+    "source": "https://www.skytteholm.se/arets-julklapp/",
+    "quote": "Julklappen kan bokas måndag-torsdag under januari-mars 2027.",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort valfritt belopp",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "Valfritt belopp (200–10 000 kr)",
+    "note": "Gäller hela Skytteholm.",
+    "source": "https://boka.skytteholm.se/voucher?channelid=cc39002e-9a1c-4347-928c-fd286ffaa804&langid=1&currency=SEK",
+    "quote": "Det här presentkortet gäller som betalning för weekends, spa, boende, brunch, lunch, middag och allt annat som vi erbjuder.",
+    "year_certain": false
+   }
+  ],
+  "sundbyholms-slott": [
+   {
+    "type": "julbord",
+    "title": "Julbord på slottet",
+    "dates": "27 nov–19 dec 2026 (utvalda dagar)",
+    "start": "2026-11-27",
+    "end": "2026-12-19",
+    "price": "795–995 kr per person",
+    "note": "Pris beror på datum och sittning.",
+    "source": "https://sundbyholms-slott.se/mat-dryck/julbord/",
+    "quote": "795 kr till 995 kr ink moms per person beroende på datum och sittningstid.",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Öl- och vinmakarnas serverade julbord",
+    "dates": "Lördag 19 december 2026",
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "price": null,
+    "note": "Med och utan övernattning.",
+    "source": "https://sundbyholms-slott.se/weekendpaket/julbordsweekend/",
+    "quote": "Lördagen den 19 december har vi även ÖL- OCH VINMAKARNAS SERVERADE JULBORD på slottets festvåning.",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julbordspaket med övernattning",
+    "dates": "Utvalda dagar under julbordssäsongen",
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "Julbord, gottebord, övernattning, frukost.",
+    "source": "https://sundbyholms-slott.se/weekendpaket/julbordsweekend/",
+    "quote": "Detta hotellpaket erbjuder vi utvalda vardagar, fredagar, lördagar och söndagar.",
+    "year_certain": false
+   },
+   {
+    "type": "julbord",
+    "title": "Julmordsweekend – julbord med mordgåta",
+    "dates": "11 och 12 december 2026",
+    "start": "2026-12-11",
+    "end": "2026-12-12",
+    "price": null,
+    "note": "Mordpjäsen ”Den Sista Valsen”, med övernattning.",
+    "source": "https://sundbyholms-slott.se/weekendpaket/julbord-med-mordgata/",
+    "quote": "Datum 2026: 11/12 och 12/12.",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Nyårspaket två nätter",
+    "dates": "30 dec 2026–1 jan 2027",
+    "start": "2026-12-30",
+    "end": "2027-01-01",
+    "price": "Från 6630 kr/person",
+    "note": "Champagneprovning, nyårsbuffé, dans, fyrverkeri.",
+    "source": "https://sundbyholms-slott.se/weekendpaket/nyarspaket/",
+    "quote": "Från 6630 kr/person",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Nyårspaket en natt",
+    "dates": "31 dec 2026–1 jan 2027",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "price": "Från 4495 kr/person",
+    "note": "Afternoon tea, nyårsbuffé, dans, fyrverkeri.",
+    "source": "https://sundbyholms-slott.se/weekendpaket/nyarspaket/",
+    "quote": "Från 4495 kr/person",
+    "year_certain": true
+   }
+  ],
+  "haga-slott": [
+   {
+    "type": "julbord",
+    "title": "Julbord på Haga Slott 2026",
+    "dates": "27–28/11, 3–6/12, 9–13/12, 17–20/12 2026",
+    "start": "2026-11-27",
+    "end": "2026-12-20",
+    "price": "Vuxna 995 kr",
+    "note": "Ons–lör från 13 år; söndagar för hela familjen.",
+    "source": "https://hagaslott.se/julbord-pa-haga-slott/",
+    "quote": "Julbord på Haga Slott – 2026",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julbordsweekend",
+    "dates": "12/12 (5/12 och 19/12 fullbokade)",
+    "start": null,
+    "end": null,
+    "price": "Från 2 195 kr/pers",
+    "note": "Fikabuffé, glögg, julbord, logi och frukost.",
+    "source": "https://hagaslott.se/julbordsweekend/",
+    "quote": "28/11, 5/12 (fullbokat), 12/12, 19/12 (fullbokat)",
+    "year_certain": false
+   },
+   {
+    "type": "julbord",
+    "title": "Julavslutning med julbord (företag)",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "995 kr/person inkl. moms",
+    "note": "Konferensdag med julbord; övernattning tillval.",
+    "source": "https://hagaslott.se/julavslutning-med-julbord/",
+    "quote": "Pris: 995 kr/person inkl. moms",
+    "year_certain": false
+   }
+  ],
+  "naas-slott": [
+   {
+    "type": "julmarknad",
+    "title": "Gammaldags julmarknad och Advent på Nääs Slott",
+    "dates": "28–29 nov och 5–6 dec 2026, kl. 11–16",
+    "start": "2026-11-28",
+    "end": "2026-12-06",
+    "price": null,
+    "note": "Julvisningar, häst och vagn, dans kring granen.",
+    "source": "https://naas.se/evenemang-aktuellt/julmarknad-och-advent-pa-naas-slott/",
+    "quote": "Datum: 28–29 november och 5–6 december 2026, kl. 11–16.",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Kaffestugans lilla julbord",
+    "dates": "9–13 december 2026, kl. 12 och 14.15",
+    "start": "2026-12-09",
+    "end": "2026-12-13",
+    "price": "449 kr/person",
+    "note": "Lunchjulbord på Höloftet.",
+    "source": "https://naas.se/evenemang-aktuellt/lunchjulbord-i-kaffestugan/",
+    "quote": "Datum: 9–13 december 2026, två julbordssittningar kl 12 respektive kl 14.15",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort valfritt belopp",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "Valfritt belopp",
+    "note": "Gäller Slottsboden, Kaffestugan, boende och visningar.",
+    "source": "https://naas.se/se-gora/presentkort/",
+    "quote": "Här kan du köpa presentkort hos oss på valfritt belopp",
+    "year_certain": false
+   }
+  ],
+  "akeshovs-slott": [
+   {
+    "type": "julbord",
+    "title": "Julmiddag i Råkoko",
+    "dates": "20 november–19 december, fre–lör",
+    "start": null,
+    "end": "2026-12-19",
+    "price": "875 kr/person",
+    "note": null,
+    "source": "https://www.akeshofsslott.se/rakoko/jul-pa-akeshofs-slott/",
+    "quote": "Mellan 20 november och 19 december dukar vi upp för julmiddag i restaurang Råkoko.",
+    "year_certain": false
+   },
+   {
+    "type": "julbord",
+    "title": "Jullunch på slottet",
+    "dates": "Lördagar",
+    "start": null,
+    "end": null,
+    "price": "595 kr/person",
+    "note": null,
+    "source": "https://www.akeshofsslott.se/rakoko/jul-pa-akeshofs-slott/",
+    "quote": "På lördagar serveras jullunch för 595 kr/person.",
+    "year_certain": false
+   },
+   {
+    "type": "presentkort",
+    "title": "Årets julklapp – staycation 40 % rabatt",
+    "dates": "Bokas mån–tor jan–mars 2027",
+    "start": null,
+    "end": null,
+    "price": "899 kr/person (ord. 1 498 kr)",
+    "note": "Trerättersmiddag, övernattning för två, frukost.",
+    "source": "https://www.akeshofsslott.se/erbjudanden/julklapp/",
+    "quote": "Julklappen kan bokas måndag-torsdag under januari-mars 2027.",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort valfritt belopp",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "Valfritt belopp",
+    "note": "Hotell och restaurang Råkoko.",
+    "source": "https://www.akeshofsslott.se/presentkort/",
+    "quote": "Välj belopp – du bestämmer summan, mottagaren bestämmer upplevelsen.",
+    "year_certain": false
+   }
+  ],
+  "stora-nyckelviken": [
+   {
+    "type": "julbord",
+    "title": "Julbord 2026 med Bellman och 1700-talsvärdinnor",
+    "dates": "3–5, 10–12 och 17–19 december 2026, tor–lör",
+    "start": "2026-12-03",
+    "end": "2026-12-19",
+    "price": "895 kr (tor–fre kväll), 865 kr (lör kväll), 725 kr (lör lunch)",
+    "note": "Lunch endast lördagar.",
+    "source": "https://nyckelvikensherrgard.se/fest-hogtider/arrangemang-priser/julbord-julfest-paket/",
+    "quote": "Torsdag–fredag kväll 895 kr (inkl. moms)",
+    "year_certain": true
+   }
+  ],
+  "friiberghs-herrgard": [
+   {
+    "type": "julbord",
+    "title": "Julbord med havets läckerheter",
+    "dates": "20 november–19 december 2026, tis–lör",
+    "start": "2026-11-20",
+    "end": "2026-12-19",
+    "price": "1 645 kr/person (tis–tor), 1 745 kr/person (fre–lör)",
+    "note": "Ostron, hummer, krabba m.m.",
+    "source": "https://friibergh.se/julbord/",
+    "quote": "Vårt julbord serveras tisdag till lördag mellan 20 november – 19 december 2026.",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julbord med övernattning",
+    "dates": "20 november–19 december 2026, tis–lör",
+    "start": "2026-11-20",
+    "end": "2026-12-19",
+    "price": "2 695 kr/person (tis–tor), 2 995 kr/person (fre–lör)",
+    "note": "Julbord, julfika, dubbelrum och frukost.",
+    "source": "https://friibergh.se/julbord/",
+    "quote": "Tisdag – torsdag: 2 695 kr/person",
+    "year_certain": true
+   }
+  ],
+  "oster-malma": [
+   {
+    "type": "julbord",
+    "title": "Det vilda julbordet",
+    "dates": "26 nov–20 dec 2026",
+    "start": null,
+    "end": "2026-12-20",
+    "price": "Från 595 kr",
+    "note": "Pris varierar med datum.",
+    "source": "https://www.ostermalma.se/jul/",
+    "quote": "Boka ditt Julbord från 595 kr. Pris varierar beroende på datum och efterfrågan.",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Jullunch",
+    "dates": "26 nov–20 dec 2026",
+    "start": null,
+    "end": "2026-12-20",
+    "price": "Från 495 kr",
+    "note": null,
+    "source": "https://www.ostermalma.se/",
+    "quote": "Jullunch från 495 kr, julbord från 595 kr",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Cateringjulbord att hämta",
+    "dates": "Avhämtning 23 december, beställ senast 18 december kl. 15",
+    "start": "2026-12-23",
+    "end": "2026-12-23",
+    "price": "595 kr per person (minst 2 personer)",
+    "note": null,
+    "source": "https://www.ostermalma.se/jul/",
+    "quote": "Pris: 595 kr per person (minimum 2 personer) Sista beställningsdag:  18:e december kl. 15:00 Avhämtning: 23:de december",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julbordsweekend och julbordspaket",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "Julbord med övernattning, helg eller vardag.",
+    "source": "https://www.ostermalma.se/jul/",
+    "quote": "Kombinera ett traditionellt julbord med en övernattning i våra natursköna omgivningar.",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort valfritt belopp",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "Valfritt belopp (100–10 000 kr)",
+    "note": "Gäller restaurang, hotell, wildlife park m.m.",
+    "source": "https://boka.ostermalma.se/se/voucher",
+    "quote": "Köp ett presentkort hos oss och använd på valfritt ställe här på Öster Malma!",
+    "year_certain": false
+   }
+  ],
+  "skoklosters-slott": [
+   {
+    "type": "evenemang",
+    "title": "Digitalt föredrag: Vinter och jul med familjen Wrangel",
+    "dates": "Torsdag 3 december kl. 18.00",
+    "start": "2026-12-03",
+    "end": "2026-12-03",
+    "price": "100 kr (Skovän 50 kr)",
+    "note": "Direktsänt via Zoom.",
+    "source": "https://skoklostersslott.se/kalender/digitalt-foredrag-vinter-och-jul-med-familjen-wrangel/",
+    "quote": "torsdag 3 december 18.00",
+    "year_certain": true
+   }
+  ],
+  "ekolsunds-slott": [
+   {
+    "type": "julbord",
+    "title": "Julmiddag på Wärdshuset",
+    "dates": "5 och 12 december 2026 kl. 17.30 (28 nov passerat)",
+    "start": "2026-12-05",
+    "end": "2026-12-12",
+    "price": "895 kr per person (dryck tillkommer)",
+    "note": "Övriga datum på förfrågan.",
+    "source": "https://www.ekolsundsslott.se/aktiviteter/julmiddag/",
+    "quote": "Datum: 28 november, 5 december och 12 december 2026, klockan 17:30.",
+    "year_certain": true
+   }
+  ],
+  "stockholms-slott": [
+   {
+    "type": "evenemang",
+    "title": "Jul i Slottsboden",
+    "dates": "Dagligen kl. 10.00–16.00",
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "Julklappar och juldekorationer i butiken.",
+    "source": "https://www.kungligaslotten.se/artiklar-film-360/nyheter/2026-11-04-jul-i-slottsboden.html",
+    "quote": "Nu är det jul i butiken Kungliga Slottsboden.",
+    "year_certain": true
+   }
+  ],
+  "huseby-bruk": [
+   {
+    "type": "julbord",
+    "title": "Julkväll med småländskt julbord",
+    "dates": "Lördagar 28 november–19 december 2026",
+    "start": "2026-11-28",
+    "end": "2026-12-19",
+    "price": "795 kr inkl. slottsvisning, 635 kr endast julbord",
+    "note": "Glögg på slottstrappan kl. 17.00.",
+    "source": "https://www.husebybruk.se/event/julkvall-pa-huseby-bruk/",
+    "quote": "Datum: Lördagar 28 november-19 december 2026.",
+    "year_certain": true
+   }
+  ],
+  "backaskog-slott": [
+   {
+    "type": "julbord",
+    "title": "Julbord i slottsstallet",
+    "dates": "27 nov–18 dec; lediga: 3 och 18 december",
+    "start": null,
+    "end": "2026-12-18",
+    "price": "Vuxen 895 kr",
+    "note": "Flera datum fullbokade.",
+    "source": "https://backaskogslott.se/Julbord/julbord",
+    "quote": "Vuxen: 895 kr",
+    "year_certain": false
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "Valfri summa",
+    "note": "Övernattning, hotellpaket eller valfri summa.",
+    "source": "https://backaskogslott.se/Present/presentkort",
+    "quote": "Välj mellan presenkort på övernattning, hotellpaket eller en valfri summa.",
+    "year_certain": false
+   }
+  ],
+  "nya-alvsborgs-fastning": [
+   {
+    "type": "julbord",
+    "title": "Julbord på Nya Älvsborgs fästning",
+    "dates": "12 nov–19 dec 2026, tor–lör",
+    "start": "2026-11-12",
+    "end": "2026-12-19",
+    "price": "995 kr vuxen, 795 kr barn",
+    "note": "Båt t/r Stenpiren, guidning och kanonsalut.",
+    "source": "https://www.xn--lvsborgsfstning-zkbj.se/julbord-goteborg/",
+    "quote": "Julbordet serveras torsdagar, fredagar och lördagar från den 12 november till den 19 december.",
+    "year_certain": true
+   }
+  ],
+  "bjarsjolagards-slott": [
+   {
+    "type": "julbord",
+    "title": "Julbord på slottet",
+    "dates": "27 november–19 december 2026",
+    "start": "2026-11-27",
+    "end": "2026-12-19",
+    "price": "895 kr/person",
+    "note": "Glögg och kaffe ingår; även avhämtning.",
+    "source": "https://bjarsjolagardsslott.se/2026/11/06/julbord-8/",
+    "quote": "Julbord med glögg och kaffe: 895 kr/person",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julbord med logi och frukost",
+    "dates": "27 november–19 december 2026",
+    "start": "2026-11-27",
+    "end": "2026-12-19",
+    "price": "Från 1995 kr/person/del i dubbelrum",
+    "note": null,
+    "source": "https://bjarsjolagardsslott.se/2026/11/06/julbord-8/",
+    "quote": "Julbord med logi och frukost: Från 1995 kr/person/del i dubbelrum",
+    "year_certain": true
+   }
+  ],
+  "svartsjo-slott": [
+   {
+    "type": "julbord",
+    "title": "Lovisa Ulrikas Slottsjul",
+    "dates": "Till 23 december; jullunch tor–sön, julmiddag tor–lör",
+    "start": null,
+    "end": "2026-12-23",
+    "price": null,
+    "note": "Jullunch 12.30–15.00, julmiddag 18.30–21.00.",
+    "source": "https://lustslottetab.wordpress.com/",
+    "quote": "Varmt välkommen till Lovisa Ulrikas Slottsjul på Svartsjö Slott, som pågår fram till den 23 december.",
+    "year_certain": true
+   },
+   {
+    "type": "julmarknad",
+    "title": "Julmarknad på Svartsjö Slott",
+    "dates": "Lördag 5 december kl. 11–16",
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "price": null,
+    "note": "Hantverk, pepparkakshus, tomten.",
+    "source": "https://lustslottetab.wordpress.com/",
+    "quote": "5 december kl. 11-16 – Julmarknad",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Föreläsning: julens historia på Svartsjö med Anna Carlstedt",
+    "dates": "5 december kl. 14.30",
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "price": null,
+    "note": "Biljett via Historiska Bokhandeln.",
+    "source": "https://lustslottetab.wordpress.com/",
+    "quote": "5 december kl. 14.30 – Föreläsning och boksignering med Anna Carlstedt",
+    "year_certain": true
+   }
+  ],
+  "vastana-slott": [
+   {
+    "type": "julbord",
+    "title": "Jul på Västanås vis – julbord",
+    "dates": "Fredagar och lördagar",
+    "start": null,
+    "end": null,
+    "price": "895 kr per person",
+    "note": null,
+    "source": "https://www.vastanaslott.se/",
+    "quote": "Julbordet serveras på fredagar och lördagar samt övriga dagar för sällskap över 20 personer.",
+    "year_certain": false
+   }
+  ],
+  "granso-slott": [
+   {
+    "type": "julbord",
+    "title": "Julbord på Slottet",
+    "dates": "säsongen 2026, datum ej angivna",
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "Glöggmingel + julbord i sju stationer; även julbordspaket med boende och spa.",
+    "source": "https://www.granso.se/jul-nyar/",
+    "quote": "Julbordspaket: Julbord + övernattning i slottsmiljö + slottsfrukost + fri tillgång till spa.",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julshow med julbord",
+    "dates": "4 december 2026",
+    "start": "2026-12-04",
+    "end": "2026-12-04",
+    "price": null,
+    "note": "Julfest med julbord och julshow med La Sonic.",
+    "source": "https://www.granso.se/jul-nyar/",
+    "quote": "Julshow på Gränsö Slott 4 december",
+    "year_certain": true
+   },
+   {
+    "type": "julboende",
+    "title": "Stämningsfull jul på Slottet",
+    "dates": "24 december 2026, 1–3 nätter",
+    "start": "2026-12-24",
+    "end": null,
+    "price": null,
+    "note": "Julafton med lunch, tomtebesök, spa, julbord och övernattning.",
+    "source": "https://www.granso.se/jul-nyar/",
+    "quote": "Stämningsfull jul på Slottet, 24 december",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Nyårsfesten 2026",
+    "dates": "nyårsafton 2026",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "price": null,
+    "note": "Femrätters supé, livemusik, fyrverkerier; med eller utan boende.",
+    "source": "https://www.granso.se/",
+    "quote": "Nyårsfesten 2026",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Julcafé – advents- och mellandagsöppet",
+    "dates": "6 och 13 december samt 26–30 december 2026, kl. 11–16",
+    "start": "2026-12-06",
+    "end": "2026-12-30",
+    "price": null,
+    "note": "Julcafé i Slottscaféet",
+    "source": "https://www.granso.se/slottscafe-jul/",
+    "quote": "✨ Adventsöppet 29 november, 6 december och 13 december",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Julklappen 2026",
+    "dates": "säljs 2 nov–24 dec 2026; inlöses t.o.m. 31 mars 2027",
+    "start": "2026-11-02",
+    "end": "2026-12-24",
+    "price": "från 1295 kr per person",
+    "note": "Spa, middag och övernattning för två.",
+    "source": "https://www.granso.se/julklappen/",
+    "quote": "försäljning sker mellan 2 november & 24 december 2026",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort valfritt belopp",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "valfritt belopp",
+    "note": "Giltigt ett år från köpdagen.",
+    "source": "https://www.granso.se/presentkort/",
+    "quote": "Valfritt belopp och giltigt i ett helt år från köpdagen.",
+    "year_certain": true
+   }
+  ],
+  "tjoloholms-slott": [
+   {
+    "type": "julmarknad",
+    "title": "Julmarknad på Tjolöholm 2026",
+    "dates": "20–22 nov, 27–29 nov och 4–6 dec 2026; fre 12–18, lör–sön 10–18",
+    "start": "2026-11-20",
+    "end": "2026-12-06",
+    "price": null,
+    "note": "Sista helgen 4–6 december återstår.",
+    "source": "https://www.tjoloholm.se/julmarknad-pa-tjoloholm-2026",
+    "quote": "20–22 november, 27–29 november och 4–6 december 2026",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "En strålande jul – julkonsert i Slottskyrkan",
+    "dates": "5 och 6 december, kl. 18.00",
+    "start": "2026-12-05",
+    "end": "2026-12-06",
+    "price": null,
+    "note": "Entré till julmarknaden ingår ej.",
+    "source": "https://www.tjoloholm.se/en-stralande-jul",
+    "quote": "Konserterna framförs under våra julmarknadshelger kl. 18.00",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Jamladies – Winter Songs",
+    "dates": "13 december",
+    "start": "2026-12-13",
+    "end": "2026-12-13",
+    "price": null,
+    "note": "Konsert i Slottskyrkan",
+    "source": "https://www.tjoloholm.se/",
+    "quote": "Jamladies – Winter Songs",
+    "year_certain": true
+   }
+  ],
+  "sodertuna-slott": [
+   {
+    "type": "julbord",
+    "title": "Traditionellt julbord",
+    "dates": "från 27 november 2026; tors–lör kväll, lör lunch, julafton 24 dec kl. 13",
+    "start": "2026-11-27",
+    "end": "2026-12-24",
+    "price": "695–1 095 SEK; julafton 1 495 SEK",
+    "note": "Julbordslunch lör 695, kväll tors–fre 895, lör 1 095 SEK.",
+    "source": "https://www.sodertuna.se/restaurang/julbord/",
+    "quote": "Sittningstider och priser 2026",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julbordspaket med övernattning",
+    "dates": "bokningsperiod 28 november – 23 december 2026",
+    "start": "2026-11-28",
+    "end": "2026-12-23",
+    "price": "från 2 140 SEK per person",
+    "note": "Torsdag 2 140 SEK, fredag–lördag 2 465 SEK.",
+    "source": "https://www.sodertuna.se/hotell/hotellerbjudanden/julbordspaket/",
+    "quote": "Fredag–lördag: 2 465 SEK",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julbordscatering",
+    "dates": "28 november – 24 december",
+    "start": "2026-11-28",
+    "end": "2026-12-24",
+    "price": "695 kr/person (23–24 dec 795 kr)",
+    "note": "Avhämtning; julafton beställs senast 22 dec kl. 12.",
+    "source": "https://www.sodertuna.se/restaurang/julbord/",
+    "quote": "Vår julbordscatering finns tillgänglig 28 november–24 december.",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julfest med övernattning (företag)",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "2 595 SEK exkl. moms per person i delat dubbelrum",
+    "note": "Konferenspaket med julbord",
+    "source": "https://www.sodertuna.se/konferens/konferenspaket/julfest/",
+    "quote": "2 595 SEK exkl. moms",
+    "year_certain": false
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort Svenska Kulturpärlor",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "Gäller Södertuna, Gripsholms Värdshus och Dufweholm; ett år.",
+    "source": "https://www.kulturparlor.se/presentkort/",
+    "quote": "Presentkortet är giltigt ett år från inköpsdatum.",
+    "year_certain": true
+   }
+  ],
+  "siggesta-gard": [
+   {
+    "type": "julbord",
+    "title": "Julbord i Restaurang Ladugården",
+    "dates": "26 november – 20 december samt julafton",
+    "start": "2026-11-26",
+    "end": "2026-12-24",
+    "price": "från 595 kr/person; julafton 1050 kr",
+    "note": "Pris varierar per dag; barn 2–12 år 295 kr.",
+    "source": "https://www.siggestagard.se/mat-dryck/mat-dryck-paket/julbord",
+    "quote": "Serveras 26 november - 20 december & samt julafton",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Allsång & julbord med Evelina Olsén",
+    "dates": "fredag 4 december 2026",
+    "start": "2026-12-04",
+    "end": "2026-12-04",
+    "price": "från 995 kr per person",
+    "note": "Bordstid 18:00 eller 18:30, allsång ca 19:00.",
+    "source": "https://www.siggestagard.se/mat-dryck/mat-dryck-paket/allsang-julbord",
+    "quote": "F redag 4 december 2026. Bordstid kl. 18:00 eller 18:30",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Adventspaket – julbord med övernattning",
+    "dates": "27 november – 20 december, fre–lör",
+    "start": "2026-11-27",
+    "end": "2026-12-20",
+    "price": "från 1 545 kr/person",
+    "note": null,
+    "source": "https://www.siggestagard.se/hotell/hotellpaket/julbord-med-overnattning",
+    "quote": "Vårt paket med julbord och övernattning börjar från 1 545 kr /person inklusive frukostbuffé.",
+    "year_certain": true
+   },
+   {
+    "type": "julboende",
+    "title": "Julhelg på gården",
+    "dates": "23–25 december",
+    "start": "2026-12-23",
+    "end": "2026-12-25",
+    "price": "4 190 kr",
+    "note": "Julafton på hotell med julbord och övernattning.",
+    "source": "https://www.siggestagard.se/jul-och-nyar",
+    "quote": "Julhelg",
+    "year_certain": true
+   },
+   {
+    "type": "julmarknad",
+    "title": "Julmarknad på Siggesta",
+    "dates": "12–13 december 2026, kl. 11–16",
+    "start": "2026-12-12",
+    "end": "2026-12-13",
+    "price": "Fri entré",
+    "note": null,
+    "source": "https://www.siggestagard.se/aktiviteter/julmarknad",
+    "quote": "12 – 13 december 2026 kl. 11 – 16.",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Nyårslunch",
+    "dates": "nyårsafton 31 december, kl. 12–15",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "price": "795 kr (tre rätter)",
+    "note": null,
+    "source": "https://www.siggestagard.se/mat-dryck/mat-dryck-paket/nyarslunch-pa-siggesta-gard",
+    "quote": "Tre rätter | 795 kr",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Nyårsfirande med femrättersmeny och övernattning",
+    "dates": "nyårsafton",
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "Fullbokat, väntelista finns.",
+    "source": "https://www.siggestagard.se/jul-och-nyar",
+    "quote": "Årets nyårsfirande är fullbokat.",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Jullov på gården",
+    "dates": "1–10 januari 2027",
+    "start": "2027-01-01",
+    "end": "2027-01-10",
+    "price": "Lovpaket: bo 3 nätter, betala för två",
+    "note": "Djurrunda och alpackamatning varje dag.",
+    "source": "https://www.siggestagard.se/aktiviteter/jullov",
+    "quote": "1 - 10 januari 2027",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "500 kr",
+    "note": "Kommer direkt via e-post.",
+    "source": "https://www.siggestagard.se/jul-och-nyar",
+    "quote": "Ge bort ett presentkort på Siggesta Gård",
+    "year_certain": true
+   }
+  ],
+  "lejondals-slott": [
+   {
+    "type": "julbord",
+    "title": "Jul på slottet – julbord",
+    "dates": "20/11–25/12 2026, tors–lör",
+    "start": "2026-11-20",
+    "end": "2026-12-25",
+    "price": "995 kr vuxen, barn 5–11 år 395 kr",
+    "note": "Även söndag 13/12 kl. 15.00 och 15.30.",
+    "source": "https://lejondalsslott.se/julen",
+    "quote": "Julbordet står uppdukat torsdag–lördag mellan 20/11–25/12 2026.",
+    "year_certain": true
+   },
+   {
+    "type": "julboende",
+    "title": "A Merry Christmas Eve – julafton i dagarna två",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "Julafton med övernattning; pris ej angivet.",
+    "source": "https://lejondalsslott.se/julen",
+    "quote": "Fira en minnesvärd och mysig julafton i dagarna två på slottet med tinnar och torn.",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Nyårsafton med fyrarättersmiddag",
+    "dates": "nyårsafton",
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "Pris ej angivet.",
+    "source": "https://lejondalsslott.se/julen",
+    "quote": "Vi bjuder in till en extraordinär nyårsafton med fyrarättersmiddag i fantastisk slottsmiljö.",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Årets julklapp – staycation 40 % rabatt",
+    "dates": "bokas mån–tors januari–mars 2027",
+    "start": null,
+    "end": null,
+    "price": "449 kr/person (1139 kr/person med spa och middag)",
+    "note": null,
+    "source": "https://lejondalsslott.se/arets-julklapp",
+    "quote": "Julklappen kan bokas måndag–torsdag under januari–mars 2027.",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort valfritt belopp",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "valfritt belopp",
+    "note": null,
+    "source": "https://lejondalsslott.se/presentkort",
+    "quote": "Köp ett presentkort laddat med valfritt belopp",
+    "year_certain": true
+   }
+  ],
+  "lacko-slott": [
+   {
+    "type": "evenemang",
+    "title": "Advent på Läckö",
+    "dates": "5 december 2026, kl. 10–16",
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "price": "gratis och från 120 kr",
+    "note": "Julvisning, julkonsert, tomten, julpyssel.",
+    "source": "https://www.lackoslott.se/evenemang/advent-pa-lacko/",
+    "quote": "5 december 2026",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Jullunch med slottsutsikt",
+    "dates": "28 nov–13 dec 2026, utvalda datum (5, 6, 12, 13 dec kvar)",
+    "start": "2026-11-28",
+    "end": "2026-12-13",
+    "price": "495 kr vuxen, barn 250 kr",
+    "note": "Julbord på Läckö Wärdshus.",
+    "source": "https://www.lackoslott.se/evenemang/jullunch-med-slottsutsikt/",
+    "quote": "Datum: 28 november–13 december 2026, utvalda datum",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Afton i Advent – julmiddag och musik",
+    "dates": "4 och 5 december 2026, kl. 19",
+    "start": "2026-12-04",
+    "end": "2026-12-05",
+    "price": "från 1190 kr; med övernattning 2125 kr",
+    "note": "Julmiddag i fem serveringar.",
+    "source": "https://www.lackoslott.se/evenemang/afton-i-advent-dec/",
+    "quote": "Datum: 4 och 5 december 2026",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Adventsfrukost",
+    "dates": "28 nov–13 dec 2026 (5, 6, 12, 13 dec kvar)",
+    "start": "2026-11-28",
+    "end": "2026-12-13",
+    "price": "225 kr vuxen, barn 95 kr",
+    "note": "Julfrukost på Läckö Wärdshus kl. 08.00/08.30.",
+    "source": "https://www.lackoslott.se/evenemang/adventsfrukost/",
+    "quote": "Adventsfrukosten på Läckö Wärdshus serveras vid utvalda datum under advent 2026.",
+    "year_certain": true
+   }
+  ],
+  "sundsby-sateri": [
+   {
+    "type": "julbord",
+    "title": "Julbord på Margaretas kök & skafferi",
+    "dates": "4/12, 5/12, 11/12, 12/12, 18/12, 19/12 kl. 17",
+    "start": "2026-12-04",
+    "end": "2026-12-19",
+    "price": "595:-/pers, barn 4–12 år 199:-",
+    "note": null,
+    "source": "https://www.tjorn.se/webbplatser/sundsby-sateri/cafe-mat-och-butiker/margaretas-kok--skafferi/boka-ert-julbord-2026",
+    "quote": "Pris: 595:-/pers. Barn, 4-12 år 199:-/pers.",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julbordsbrunch",
+    "dates": "söndagar 6/12, 13/12, 20/12 från kl. 12",
+    "start": "2026-12-06",
+    "end": "2026-12-20",
+    "price": "345:-/pers, barn 4–12 år 125:-",
+    "note": null,
+    "source": "https://www.tjorn.se/webbplatser/sundsby-sateri/cafe-mat-och-butiker/margaretas-kok--skafferi/boka-ert-julbord-2026",
+    "quote": "Pris: 345:-/pers. Barn, 4-12 år 125:-/pers.",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Kul julguidning",
+    "dates": "söndag 6 december och lördag 19 december, kl. 12–12.45",
+    "start": "2026-12-06",
+    "end": "2026-12-19",
+    "price": "Utan kostnad, bokning krävs",
+    "note": "Max 30 deltagare.",
+    "source": "https://www.tjorn.se/webbplatser/evenemang/detaljsida?eventId=671984",
+    "quote": "Utan kostnad, men du behöver boka din plats. Max 30 deltagare.",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Sagostund med jultomtens Post-Nisse",
+    "dates": "lördag 12 december kl. 14",
+    "start": "2026-12-12",
+    "end": "2026-12-12",
+    "price": "Ingen kostnad",
+    "note": null,
+    "source": "https://www.tjorn.se/webbplatser/evenemang/detaljsida?eventId=678431",
+    "quote": "När: 12 december kl 14.00",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Lucia med Ucklums förenade röster",
+    "dates": "söndag 13 december kl. 14.15",
+    "start": "2026-12-13",
+    "end": "2026-12-13",
+    "price": "Fri entré",
+    "note": null,
+    "source": "https://www.tjorn.se/webbplatser/evenemang/detaljsida?eventId=675100",
+    "quote": "Tid: 13 december kl 14.15",
+    "year_certain": true
+   }
+  ],
+  "riddersviks-herrgard": [
+   {
+    "type": "julbord",
+    "title": "Julbord på herrgården",
+    "dates": "december 2026 (lunch- och kvällssittningar)",
+    "start": null,
+    "end": null,
+    "price": "725–995 kr vuxen, barn 6–12 år 295 kr",
+    "note": "Julbordsplundring 20 december 495 kr.",
+    "source": "https://www.riddersviksherrgard.se/julbord/",
+    "quote": "Julbordet kostar från 725 kr per person och inkluderar även glögg, pepparkakor samt kaffe.",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julbord med övernattning",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "1 595:- per person",
+    "note": null,
+    "source": "https://www.riddersviksherrgard.se/julweekend/",
+    "quote": "1 595:- per person",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julfest inklusive allt",
+    "dates": "december",
+    "start": null,
+    "end": null,
+    "price": "från 1050 kr per person",
+    "note": "Exklusiv tillgång, julbord, transport, dryck, DJ.",
+    "source": "https://www.riddersviksherrgard.se/",
+    "quote": "Julfest inklusive precis allt! – från 1050 kr",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julmat Take-Away",
+    "dates": "upphämtning tisdag 22 december; beställ senast fredag 18 december",
+    "start": "2026-12-22",
+    "end": "2026-12-22",
+    "price": "795:- per paket (2 personer)",
+    "note": null,
+    "source": "https://www.riddersviksherrgard.se/julen2026/",
+    "quote": "Upphämtning den tisdag 22:a december och sista dag för beställning är fredag 18:e december .",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Nyårsmiddag Take-Away",
+    "dates": "nyårsafton 2026, hämtas 10.00–13.00",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "price": null,
+    "note": null,
+    "source": "https://www.riddersviksherrgard.se/",
+    "quote": "Nyårsafton 2026 kommer vi erbjuda en lyxig Take-Away-middag som ni hämtar hos oss.",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Nyårsmingel på Herrgården",
+    "dates": "nyårsafton kl. 13–15",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "price": null,
+    "note": "Snittar, ostron och bubbel utomhus.",
+    "source": "https://www.riddersviksherrgard.se/",
+    "quote": "Kom till vårt nyårs-mingel på årets sista dag!",
+    "year_certain": true
+   }
+  ],
+  "toftaholm": [
+   {
+    "type": "julbord",
+    "title": "Julbord",
+    "dates": "26 november – 20 december 2026; ons–lör kl. 19, lör–sön kl. 13",
+    "start": "2026-11-26",
+    "end": "2026-12-20",
+    "price": "695 kr dag, 795 kr kväll per person",
+    "note": null,
+    "source": "https://www.toftaholm.se/sv/handelsernas-herrgard/julbord/",
+    "quote": "fr o m torsdagen den 26 november t o m söndagen den 20 december.",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Jullunch",
+    "dates": "2/12–18/12, ons–fre kl. 12",
+    "start": "2026-12-02",
+    "end": "2026-12-18",
+    "price": "495 kr per person",
+    "note": null,
+    "source": "https://www.toftaholm.se/sv/menyer/jullunch/",
+    "quote": "Under perioden 2/12 till 18/12 onsdag - fredag serverar vi jullunch kl. 12.00",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julbordspaket med övernattning",
+    "dates": "kvällar ons–lör till lördag 19/12",
+    "start": null,
+    "end": "2026-12-19",
+    "price": "1 295 kr/person i dubbelrum",
+    "note": "Enkelrumstillägg 300 kr.",
+    "source": "https://www.toftaholm.se/sv/vara-paket/julbordspaket-med-overnattning/",
+    "quote": "Julbord med övernattning till specialpris 1 295kronor/ person, del i dubbelrum",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Nyårsfest 2026",
+    "dates": "31 december 2026 (1 eller 2 dygn)",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "price": "3 595 kr/person; två dygn 4 990 kr",
+    "note": "FULLBOKAT.",
+    "source": "https://www.toftaholm.se/sv/handelsernas-herrgard/nyarsfest-fullbokat/",
+    "quote": "Nyårspaket: 3 595 kr/person i dubbelrum.",
+    "year_certain": true
+   }
+  ],
+  "borgeby-slott": [
+   {
+    "type": "nyar",
+    "title": "Nyårsmeny för avhämtning",
+    "dates": "avhämtning 31/12 kl. 12.00–14.00",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "price": "535 kr",
+    "note": null,
+    "source": "https://borgebyslott.se/menyer/nyarsmeny-2025/",
+    "quote": "Nyårsmeny för 2026",
+    "year_certain": true
+   }
+  ],
+  "lovstabruk": [
+   {
+    "type": "evenemang",
+    "title": "Jul i Lövstabruk – öppen herrgård",
+    "dates": "5–6 december 2026, kl. 11–16",
+    "start": "2026-12-05",
+    "end": "2026-12-06",
+    "price": "150 kr vuxen, 0–18 år 100 kr",
+    "note": "Visningar kl. 13 och 14.30.",
+    "source": "https://lovstabruk.squarespace.com/jul",
+    "quote": "Jul i Lövstabruk 5-6 december 2026",
+    "year_certain": true
+   },
+   {
+    "type": "julmarknad",
+    "title": "Julmarknad i Hantverkets hus",
+    "dates": "5–6 december 2026, kl. 11–16",
+    "start": "2026-12-05",
+    "end": "2026-12-06",
+    "price": "Fri entré",
+    "note": null,
+    "source": "https://lovstabruk.squarespace.com/jul",
+    "quote": "Hantverkets hus håller öppet med julmarknad med gästutställare, hantverksbutik och öppen ateljé. Fri entré",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Julkonsert i Lövstabruks kyrka",
+    "dates": "5 december kl. 16.00",
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "price": "250 kr",
+    "note": "Kraja, Eva Lindal & Lukas Arvidsson.",
+    "source": "https://lovstabruk.squarespace.com/jul",
+    "quote": "Julkonsert med Kraja, Eva Lindal & Lukas Arvidsson Lövstabruks kyrka",
+    "year_certain": true
+   }
+  ],
+  "johannishus-slott": [
+   {
+    "type": "julmarknad",
+    "title": "Julrunda – utställning och julmarknad",
+    "dates": "lördag–söndag 5–6 december 2026, kl. 10–15",
+    "start": "2026-12-05",
+    "end": "2026-12-06",
+    "price": null,
+    "note": "Del av Julrundan i Ronneby; gårdsbutik och korvgrillning.",
+    "source": "https://johannishus.com/event/julrunda/2026-12-05/",
+    "quote": "Lördag & söndag, 5-6/12, kl. 10-15.",
+    "year_certain": true
+   }
+  ],
+  "baldersnas-herrgard": [
+   {
+    "type": "julbord",
+    "title": "Julbord 2026",
+    "dates": "4, 5 och 12 december kl. 18–22 (28 nov passerat)",
+    "start": "2026-12-04",
+    "end": "2026-12-12",
+    "price": null,
+    "note": "Förbokning krävs.",
+    "source": "https://baldersnas.com/julbord-pa-baldersnas-herrgard/",
+    "quote": "Julbord 2026: 28 november 4 december 5 december 12 december",
+    "year_certain": true
+   },
+   {
+    "type": "julmarknad",
+    "title": "Julmarknad på Baldersnäs",
+    "dates": "4–6 december 2026",
+    "start": "2026-12-04",
+    "end": "2026-12-06",
+    "price": "Fri entré",
+    "note": "Fre 13–17, lör 10–17, sön 11–15.",
+    "source": "https://baldersnas.com/julmarknad-pa-baldersnas/",
+    "quote": "Till våra besökare – Julmarknad på Baldersnäs 4–6 december 2026",
+    "year_certain": true
+   }
+  ],
+  "ekebyhovs-slott": [
+   {
+    "type": "julbord",
+    "title": "Julbord på Ekebyhovs slott",
+    "dates": "3–18 december; familjesittning med tomte 6 och 13 december",
+    "start": "2026-12-03",
+    "end": "2026-12-18",
+    "price": "795 kr tis–tors, 895 kr fredag och familjesittning",
+    "note": null,
+    "source": "https://www.ekebyhovsslott.se/se--gora/julbord",
+    "quote": "Julbordet serveras 3-18 december.",
+    "year_certain": true
+   }
+  ],
+  "cedergrenska-tornet": [
+   {
+    "type": "julbord",
+    "title": "Julbord på Cedergrenska Tornet",
+    "dates": "18 november – 19 december",
+    "start": null,
+    "end": null,
+    "price": "december 835 / 939 kr inkl. moms",
+    "note": null,
+    "source": "https://www.cedergrenskatornet.se/17/17/julbord/",
+    "quote": "Julmiddagen serveras från och med den 18 november till den 19 december.",
+    "year_certain": false
+   }
+  ],
+  "hovdala-slott": [
+   {
+    "type": "julbord",
+    "title": "Julbord 2026 på Hovdala slott",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "Bokas via Restaurang Farozons hemsida.",
+    "source": "https://hovdala.se/",
+    "quote": "Julbord 2026! Mer information och bokning finns via Restaurang Farozons hemsida.",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Vinterkonsert på Hovdala slott",
+    "dates": "5 och 6 december 2026",
+    "start": "2026-12-05",
+    "end": "2026-12-06",
+    "price": null,
+    "note": null,
+    "source": "https://hovdala.se/",
+    "quote": "Vinterkonsert på Hovdala slott 5 och 6 december 2026",
+    "year_certain": true
+   }
+  ],
+  "vasteras-slott": [
+   {
+    "type": "julbord",
+    "title": "Julbord på Västerås Slott",
+    "dates": "20 nov–19 dec 2026; lunch mån–fre 12–14, kväll mån–lör",
+    "start": "2026-11-20",
+    "end": "2026-12-19",
+    "price": "Lunchjulbord 425 kr, jultallrik 200 kr, kvällsjulbord från 550 kr (ex. moms)",
+    "note": "Priser exklusive 12 % moms per person.",
+    "source": "https://vasterasslottslottsrestaurangen.gastrogate.com/julbordet-2026/",
+    "quote": "Datum: 2026-11-20 -- 2026-12-19",
+    "year_certain": true
+   }
+  ],
+  "skansen-kronan": [
+   {
+    "type": "julbord",
+    "title": "Julbord på Skansen Kronan 2026",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "Lunch 595–695 kr, kväll 795–995 kr",
+    "note": "Privatpersoner kan boka luncher samt lördagskvällar och söndagseftermiddag.",
+    "source": "https://www.skansenkronan.se/julbord/",
+    "quote": "Julbord 2026 Varmt välkomna att boka årets julbord på Skansen Kronan.",
+    "year_certain": true
+   }
+  ],
+  "gunnebo-slott": [
+   {
+    "type": "julbord",
+    "title": "Julfrukost i restaurangen",
+    "dates": "ons–fre kl. 8–10",
+    "start": null,
+    "end": null,
+    "price": "225 kr per person",
+    "note": null,
+    "source": "https://gunneboslott.se/jul-pa-gunnebo-2/",
+    "quote": "Serveras onsdag – fredag kl. 8.00 – 10.00 225 kr per person",
+    "year_certain": false
+   },
+   {
+    "type": "julbord",
+    "title": "Jullunch i restaurangen",
+    "dates": "mån–fre kl. 11.30–14",
+    "start": null,
+    "end": null,
+    "price": "395 kr per person",
+    "note": "Förrätt, varmrätt och kaka.",
+    "source": "https://gunneboslott.se/jul-pa-gunnebo-2/",
+    "quote": "Serveras måndag – fredag kl. 11.30 – 14.00 395 kr per person",
+    "year_certain": false
+   },
+   {
+    "type": "julbord",
+    "title": "Julmiddag i restaurangen",
+    "dates": "ons–fre från kl. 18",
+    "start": null,
+    "end": null,
+    "price": "675 kr per person",
+    "note": "Förrätt, varmrätt och dessert.",
+    "source": "https://gunneboslott.se/jul-pa-gunnebo-2/",
+    "quote": "Serveras onsdag – fredag från kl. 18.00 675 kr per person",
+    "year_certain": false
+   }
+  ],
+  "carlstens-fastning": [
+   {
+    "type": "julbord",
+    "title": "Julbord på Carlstens Fästning 2026",
+    "dates": "27 nov–19 dec 2026, fre–lör samt sön 13 dec",
+    "start": "2026-11-27",
+    "end": "2026-12-19",
+    "price": "Vuxna 870 kr; familjesöndag 780 kr; barn 290–445 kr",
+    "note": "Fackeltåg från färjeläget, glögg och julbordsbuffé i Riddarsalen.",
+    "source": "https://carlsten.se/julbord/",
+    "quote": "Välj datum fredag 27 november 2026 lördag 28 november 2026 fredag 4 december 2026",
+    "year_certain": true
+   }
+  ],
+  "taxinge-slott": [
+   {
+    "type": "julbord",
+    "title": "Julbord på Taxinge slott 2026",
+    "dates": "27 nov–20 dec 2026",
+    "start": "2026-11-27",
+    "end": "2026-12-20",
+    "price": "725 kr lunch vardagar, 895 kr kvällar och helger; barn 50 kr/år upp till 12 år",
+    "note": null,
+    "source": "https://www.taxingeslott.se/julbord/",
+    "quote": "Vi serverar julbord från 27e november till den 20e december.",
+    "year_certain": true
+   }
+  ],
+  "hasselby-slott": [
+   {
+    "type": "julbord",
+    "title": "Klassiskt julbord i Orangeriet",
+    "dates": "26 nov–19 dec, ons–lör",
+    "start": "2026-11-26",
+    "end": "2026-12-19",
+    "price": "895 kr ons–fre kväll, 875 kr lör lunch, 995 kr lör kväll; barn 295 kr",
+    "note": null,
+    "source": "https://www.hesselbyslott.se/restaurang/julen-2026/",
+    "quote": "Mellan 26 november och 19 december serverar vi vårt klassiska julbord i Orangeriet onsdag till lördag.",
+    "year_certain": true
+   },
+   {
+    "type": "julboende",
+    "title": "Julweekend",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "Julbord, övernattning och hotellfrukost.",
+    "source": "https://www.hesselbyslott.se/restaurang/julen-2026/",
+    "quote": "Starta med ett julbord i Orangeriet följt av avslappnat häng, biljard och kanske en stund i Music Lounge.",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Årets julklapp – staycation med 40 % rabatt",
+    "dates": "Bokas mån–tor jan–mars 2027",
+    "start": null,
+    "end": null,
+    "price": "899 kr/person (ord. pris 1 498 kr)",
+    "note": "Trerättersmiddag, övernattning för två och frukost.",
+    "source": "https://www.hesselbyslott.se/erbjudanden/arets-julklapp/",
+    "quote": "Julklappen kan bokas måndag-torsdag under januari-mars 2027.",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort med valfritt belopp",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "Valfritt belopp",
+    "note": "Skickas digitalt direkt efter köp.",
+    "source": "https://www.hesselbyslott.se/presentkort/",
+    "quote": "Välj belopp – Du bestämmer summan, mottagaren bestämmer upplevelsen.",
+    "year_certain": true
+   }
+  ],
+  "thorskogs-slott": [
+   {
+    "type": "julboende",
+    "title": "Jul på slottet 2026",
+    "dates": "18 nov–20 dec 2026",
+    "start": "2026-11-18",
+    "end": "2026-12-20",
+    "price": "Mån–ons från 2595 kr, tor–sön från 2995 kr",
+    "note": "Fyrarätters julmiddag, övernattning och julfrukost.",
+    "source": "https://www.thorskogsslott.se/paket/jul-pa-slottet/",
+    "quote": "Mellan 18 november och 20 december bjuder vi in till vårt traditionella jularrangemang",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Nyår på slottet 2026",
+    "dates": "30 dec 2026–1 jan 2027",
+    "start": "2026-12-30",
+    "end": "2027-01-01",
+    "price": "Från 6995 kr/person",
+    "note": "Två övernattningar, fyrarätters nyårsmiddag, minimiålder 18 år.",
+    "source": "https://www.thorskogsslott.se/paket/nyar/",
+    "quote": "Vi firar nyår under två festliga dagar – från 30 december till 1 januari.",
+    "year_certain": true
+   }
+  ],
+  "gorvalns-slott": [
+   {
+    "type": "julbord",
+    "title": "Jullunch och julmiddag 2026",
+    "dates": "26 nov–22 dec, mån–lör",
+    "start": "2026-11-26",
+    "end": "2026-12-22",
+    "price": "Jullunch 695 kr, julmiddag 895 kr",
+    "note": "Serverad julmåltid vid bordet, ingen buffé. Kan kombineras med övernattning.",
+    "source": "https://www.gorvalnsslott.se/julbord",
+    "quote": "Julen på Görväln serveras: 26 november–22 december.",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Årets julklapp – presentkort med upp till 40 % rabatt",
+    "dates": "Vistelse 7 jan–31 mars 2027 (ej 13–14 feb)",
+    "start": null,
+    "end": null,
+    "price": "40 % rabatt mån–fre, 30 % lördagar",
+    "note": "Gäller Gourmetweekends.",
+    "source": "https://www.gorvalnsslott.se/",
+    "quote": "Erbjudandet gäller för hotellvistelser mellan 7 januari och 31 mars 2027, med undantag för 13–14 februari.",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "500, 1000, 2000 eller 5000 kr",
+    "note": null,
+    "source": "https://www.gorvalnsslott.se/presentkort",
+    "quote": "Presentkort 500 kr",
+    "year_certain": true
+   }
+  ],
+  "glimmingehus": [
+   {
+    "type": "evenemang",
+    "title": "S:t Nikolaiafton på Glimmingehus",
+    "dates": "5 december, kl 16–20",
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "price": null,
+    "note": "Med marknad.",
+    "source": "https://glimmingehus.se/",
+    "quote": "Vi har öppet nästa gång den 5/12! Då är det S:t Nikolai afton kl 16-20.",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Medeltida Lucia på Glimmingehus",
+    "dates": "11 december 2026, kl 18.00–19.45",
+    "start": "2026-12-11",
+    "end": "2026-12-11",
+    "price": "150 kr",
+    "note": "Bokas via glimmingehus@raa.se.",
+    "source": "https://glimmingehus.se/calendar/medeltida-lucia-pa-glimmingehus/",
+    "quote": "Start: 11 december 2026 18:00",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Mellandagar på Glimmingehus – Julens & vinterns kryddor",
+    "dates": "27–30 december 2026, kl 12–16",
+    "start": "2026-12-27",
+    "end": "2026-12-30",
+    "price": null,
+    "note": "Glögg och pepparkakor, kryddad visning kl 15.",
+    "source": "https://glimmingehus.se/calendar/mellandagar-pa-glimmingehus-julens-vinterns-kryddor/",
+    "quote": "Start: 27 december 2026 12:00",
+    "year_certain": true
+   }
+  ],
+  "hofsnas-herrgard": [
+   {
+    "type": "julbord",
+    "title": "Julbord på herrgården",
+    "dates": "28 nov–20 dec",
+    "start": "2026-11-28",
+    "end": "2026-12-20",
+    "price": "Helg/kväll 795 kr, lunch vardagar 595 kr; barn 6–12 år 345 kr",
+    "note": "Många sittningar fullbokade.",
+    "source": "https://www.hofsnas.se/bistro-kafe/julbord/",
+    "quote": "Lördag 28/11 kl. 13.00 (fullbokat) & kl. 19.00 (få bord kvar)",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "Valfri valör",
+    "note": "Gäller 2 år från betalning.",
+    "source": "https://www.hofsnas.se/om-oss/bestalla-presentkort/",
+    "quote": "Presentkortet gäller från den dag betalningen registrerats och 2 år framåt.",
+    "year_certain": true
+   }
+  ],
+  "kalmar-slott": [
+   {
+    "type": "julbord",
+    "title": "Julbord 2026",
+    "dates": "2–19 dec, ons–lör",
+    "start": "2026-12-02",
+    "end": "2026-12-19",
+    "price": "Ons–tor 770 kr, fre–lör 799 kr; barn 95–225 kr",
+    "note": null,
+    "source": "https://kalmarslott.se/julbord-och-jullunch/",
+    "quote": "Tider för julbord 2026 Onsdag – lördagar 2-19 december",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Jullunch 2026",
+    "dates": "mån–ons kl. 12–14",
+    "start": null,
+    "end": null,
+    "price": "475 kr",
+    "note": null,
+    "source": "https://kalmarslott.se/julbord-och-jullunch/",
+    "quote": "Vi dukar även upp för jullunch med utvalda favoriter från julbordet, måndag till onsdag kl. 12.00 – 14.00.",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Julkonsert med Romeo & Julia Kören",
+    "dates": "5 december",
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "price": null,
+    "note": null,
+    "source": "https://kalmarslott.se/se-gora/jul/",
+    "quote": "5 december Julkonsert med Romeo & Julia Kören",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Gyllenluvas julgåta (barnaktivitet)",
+    "dates": "öppnar 5 december",
+    "start": "2026-12-05",
+    "end": null,
+    "price": null,
+    "note": null,
+    "source": "https://kalmarslott.se/se-gora/jul/",
+    "quote": "Öppnar 5 december!",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Allsång på slottet – med julsånger",
+    "dates": "6 december",
+    "start": "2026-12-06",
+    "end": "2026-12-06",
+    "price": null,
+    "note": null,
+    "source": "https://kalmarslott.se/se-gora/jul/",
+    "quote": "6 december Allsång på slottet – med julsånger",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Julens traditioner genom tiderna",
+    "dates": "9 december",
+    "start": "2026-12-09",
+    "end": "2026-12-09",
+    "price": null,
+    "note": "Julguidning.",
+    "source": "https://kalmarslott.se/se-gora/jul/",
+    "quote": "9 december Julens traditioner genom tiderna",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Julstämning i Slottsbutiken",
+    "dates": "12–13 december",
+    "start": "2026-12-12",
+    "end": "2026-12-13",
+    "price": null,
+    "note": null,
+    "source": "https://kalmarslott.se/se-gora/jul/",
+    "quote": "12-13 december Julstämning i Slottsbutiken",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Öppet dagligen under jullovet",
+    "dates": "26 dec 2026–10 jan 2027",
+    "start": "2026-12-26",
+    "end": "2027-01-10",
+    "price": null,
+    "note": "Stängt nyårsdagen. Historiskt julbord och historiska granar visas.",
+    "source": "https://kalmarslott.se/se-gora/jul/",
+    "quote": "26 december – 10 januari 2027 Öppet dagligen",
+    "year_certain": true
+   }
+  ],
+  "borgholms-slottsruin": [
+   {
+    "type": "evenemang",
+    "title": "Julkonsert med Past Time Society",
+    "dates": "onsdag 9 december kl. 19",
+    "start": "2026-12-09",
+    "end": "2026-12-09",
+    "price": "195 kr (+ serviceavgift 15 kr)",
+    "note": "Drabantsalen.",
+    "source": "https://www.borgholmsslott.se/evenemang/julkonsert-med-past-time-society/",
+    "quote": "Onsdag 9 december kl. 19",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Julguidning i lyktornas sken",
+    "dates": "10 december kl. 18",
+    "start": "2026-12-10",
+    "end": "2026-12-10",
+    "price": "150 kr (+serviceavgift 15 kr)",
+    "note": null,
+    "source": "https://www.borgholmsslott.se/evenemang/julguidning-i-lyktornas-sken/",
+    "quote": "10 december k. 18",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Annandag jul: Familjedag med slottsgrill",
+    "dates": "26 december kl. 11–15",
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "price": "45 kr, barn under 5 år gratis",
+    "note": "Julguidning kl. 12.",
+    "source": "https://www.borgholmsslott.se/evenemang/annandag-jul-slottsgrill-familjeaventyr/",
+    "quote": "26 december kl. 11-15",
+    "year_certain": true
+   }
+  ],
+  "bjertorps-slott": [
+   {
+    "type": "julbord",
+    "title": "Julbord middag",
+    "dates": "26 nov–20 dec 2026, tor–lör 18.00–19.30",
+    "start": "2026-11-26",
+    "end": "2026-12-20",
+    "price": "Tor 775 kr, fre–lör 950 kr; barn 195–375 kr",
+    "note": "Tema vilt möter natur och skog.",
+    "source": "https://www.bjertorpslott.se/",
+    "quote": "Julbord Middag 26/11/2026 - 20/12/2026",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julbord lunch",
+    "dates": "26 nov–20 dec, tor–fre 12.00–13.30 samt sön 13.00–14.30",
+    "start": "2026-11-26",
+    "end": "2026-12-20",
+    "price": "Tor–fre 585 kr, sön 775 kr",
+    "note": null,
+    "source": "https://www.bjertorpslott.se/restaurang/julbord",
+    "quote": "Julbordet serveras mellan 26 november - 20 december.",
+    "year_certain": true
+   },
+   {
+    "type": "julboende",
+    "title": "Jul på slottet (julbord med övernattning)",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": null,
+    "source": "https://boka.bjertorpslott.se/package/package-details/jul-pa-slottet?channelid=60d4afed-3163-4799-baf9-d5e1647c6ef2&culture=sv-SE&packageid=4ea1751d-93e3-4a19-bd93-87b28c3cab63&_gl=1*sokubj*_gcl_au*MTc1MjAyNzI3Ni4xNzkyNTc5NzA3",
+    "quote": "I paketet ingår Julbord En god natts sömn",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Luciamorgon",
+    "dates": "13 december 2026",
+    "start": "2026-12-13",
+    "end": "2026-12-13",
+    "price": null,
+    "note": "Frukost med sång.",
+    "source": "https://www.bjertorpslott.se/",
+    "quote": "Luciamorgon 13/12/2026",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Nyårsmiddag",
+    "dates": "31 december 2026",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "price": null,
+    "note": "Femrättersmiddag, liveband, vickning och champagne.",
+    "source": "https://www.bjertorpslott.se/",
+    "quote": "Nyårsmiddag 31/12/2026 - 1/1/2027",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Nyårspaket",
+    "dates": "30 dec 2026–1 jan 2027",
+    "start": "2026-12-30",
+    "end": "2027-01-01",
+    "price": null,
+    "note": "Två nätter, femrätters nyårsmiddag, fyrverkerier. Förskottsbetalning.",
+    "source": "https://www.bjertorpslott.se/paket/nyarspaket",
+    "quote": "Onsdag 30/12",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "Valfritt värde eller paket",
+    "note": "Även Slottsdygnet, slottsmiddag m.fl.",
+    "source": "https://www.bjertorpslott.se/presentkort",
+    "quote": "Ge bort en valfri upplevelse på Bjertorp Slott.",
+    "year_certain": true
+   }
+  ],
+  "rosersbergs-slott": [
+   {
+    "type": "julbord",
+    "title": "Julbord med franska inslag",
+    "dates": "27 nov–19 dec; kväll ons–lör, lunch lör–sön",
+    "start": "2026-11-27",
+    "end": "2026-12-19",
+    "price": "Kväll 795–995 kr, lunch 895 kr",
+    "note": null,
+    "source": "https://www.rosersbergsslott.se/hander-hos-oss/jul/",
+    "quote": "Period: 27 november – 19 december",
+    "year_certain": true
+   },
+   {
+    "type": "julboende",
+    "title": "Julbordsweekend",
+    "dates": "27 nov–19 dec",
+    "start": "2026-11-27",
+    "end": "2026-12-19",
+    "price": null,
+    "note": "Julbord, övernattning och frukostbuffé.",
+    "source": "https://www.rosersbergsslott.se/",
+    "quote": "2 december 2026 Julbordsweekend",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Nyår på slottet (nyårsweekend)",
+    "dates": "31 december 2026",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "price": null,
+    "note": "Nyårsmiddag, champagne vid tolvslaget, övernattning. Utan smällare, hundvänligt.",
+    "source": "https://www.rosersbergsslott.se/hotell/hotellerbjudanden/nyaarsweekend/",
+    "quote": "Boka nyårsweekend 31 december 2026 Nyår på Rosersbergs Slottshotell",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Årets julklapp – staycation med 40 % rabatt",
+    "dates": "Bokas mån–tor jan–mars 2027",
+    "start": null,
+    "end": null,
+    "price": "929 kr/person (ord. pris 1 548 kr)",
+    "note": "Övernattning, trerättersmiddag och frukost.",
+    "source": "https://www.rosersbergsslott.se/arets-julklapp/",
+    "quote": "Julklappen kan bokas måndag-torsdag under januari-mars 2027.",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "Valfritt belopp",
+    "note": null,
+    "source": "https://www.rosersbergsslott.se/presentkort/",
+    "quote": "Med ett presentkort får mottagaren själv välja upplevelse",
+    "year_certain": true
+   }
+  ],
+  "nasby-slott": [
+   {
+    "type": "julbord",
+    "title": "Boutique-julbord i sju turer",
+    "dates": "20 nov–19 dec",
+    "start": "2026-11-20",
+    "end": "2026-12-19",
+    "price": "989 kr/person inkl. moms",
+    "note": null,
+    "source": "https://www.nasbyslott.se/hander-hos-oss/jul/",
+    "quote": "Pris julbord 2026 989 kr / person inkl. moms",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julbrunch på Lilla Slottskrogen",
+    "dates": "5, 6, 12, 13, 19, 20 dec 2026, kl 11.30–13",
+    "start": "2026-12-05",
+    "end": "2026-12-20",
+    "price": "Vuxen 549 kr, barn upp till 13 år 199 kr",
+    "note": null,
+    "source": "https://www.nasbyslott.se/hander-hos-oss/kalender/julbrunch/",
+    "quote": "Vuxen: 549 kr",
+    "year_certain": true
+   },
+   {
+    "type": "julboende",
+    "title": "The Great Christmas – julweekend",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "Boutique-julbord, övernattning och frukostbuffé.",
+    "source": "https://www.nasbyslott.se/hotell/hotellerbjudanden/julbordsweekend/",
+    "quote": "Boutique-julbord Övernattning i något av våra 53 hotellrum Frukostbuffé i Lilla Slottskrogen",
+    "year_certain": true
+   },
+   {
+    "type": "julmarknad",
+    "title": "Julmarknad i slottsparken",
+    "dates": "13 december",
+    "start": "2026-12-13",
+    "end": "2026-12-13",
+    "price": null,
+    "note": null,
+    "source": "https://www.nasbyslott.se/hander-hos-oss/jul/",
+    "quote": "Julmarknad 13 december",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Årets julklapp – staycation med 40 % rabatt",
+    "dates": "Bokas mån–tor jan–mars 2027",
+    "start": null,
+    "end": null,
+    "price": "1 094 kr/person (ord. pris 1 823 kr)",
+    "note": "Wellness, trerättersmiddag, övernattning och frukost.",
+    "source": "https://www.nasbyslott.se/arets-julklapp/",
+    "quote": "Julklappen kan bokas måndag-torsdag under januari-mars 2027.",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "Valfritt belopp",
+    "note": null,
+    "source": "https://www.nasbyslott.se/presentkort/",
+    "quote": "Du väljer beloppet. Mottagaren väljer upplevelsen.",
+    "year_certain": true
+   }
+  ],
+  "noors-slott": [
+   {
+    "type": "julbord",
+    "title": "Julbord 2026",
+    "dates": "27 nov–22 dec",
+    "start": "2026-11-27",
+    "end": "2026-12-22",
+    "price": null,
+    "note": "Stängt 23–26 december. Även julfest och julkonferens.",
+    "source": "https://noorsslott.se/slottsweekend/julpaket/",
+    "quote": "Julbordet serveras mellan 27 november – 22 december och är stängt under juldagarna 23 – 26 december.",
+    "year_certain": true
+   },
+   {
+    "type": "julboende",
+    "title": "Julweekend / julbord med övernattning",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "Julbord, relax, övernattning och frukost.",
+    "source": "https://noorsslott.se/slottsweekend/julpaket/",
+    "quote": "Julbord med övernattning",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Nyårspaket 2026",
+    "dates": "31 december 2026",
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "Femrätters nyårsmiddag, övernattning. Nyårsweekend 2026 är fullbokad.",
+    "source": "https://noorsslott.se/slottsweekend/nyarspaket/",
+    "quote": "Platserna till vårt nyårspaket 2026 är begränsade",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Julkrans – kransbindning med florist",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "995 kr per person",
+    "note": "Glögg och pepparkakor ingår. Bokas via mejl.",
+    "source": "https://noorsslott.se/hander-hos-oss/julkrans/",
+    "quote": "Pris: 995 kr per person",
+    "year_certain": true
+   }
+  ],
+  "hooks-herrgard": [
+   {
+    "type": "julbord",
+    "title": "En ny slags julbuffé (jullunch och julmiddag)",
+    "dates": "Kampanj 20 % rabatt 29 nov–5 dec 2026",
+    "start": "2026-11-29",
+    "end": "2026-12-05",
+    "price": null,
+    "note": "Första advent-lucka: 20 % rabatt på jullunch och julmiddag utvalda datum, endast online.",
+    "source": "https://www.hooksherrgard.se/paket/julgava/",
+    "quote": "Under första adventsveckan får du 20% rabatt på jullunch och julmiddag på utvalda datum, både på vardagar och helger.",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "En ny slags julbuffé",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "Förrätt och dessert som buffé, varmrätt till bords. Julmusik fre–lör.",
+    "source": "https://www.hooksherrgard.se/restaurang/julmat/",
+    "quote": "Även i år serveras herrgårdens variant av julbord - \" En ny slags julbuffé\", där varmrätten serveras till bords",
+    "year_certain": false
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort och värdebevis",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "valfritt värde",
+    "note": "Även färdiga paket, t.ex. Spapaket för två; skickas via e-post.",
+    "source": "https://www.hooksherrgard.se/presentkort/",
+    "quote": "Här kan du enkelt köpa presentkort i vår webbshop.",
+    "year_certain": true
+   }
+  ],
+  "ulvsunda-slott": [
+   {
+    "type": "julbord",
+    "title": "Julbord på Ulfsunda Slott",
+    "dates": "26 nov–20 dec; mån–fre 17.30, lör 12.30/16.00/19.00, sön 12.30/16.00",
+    "start": null,
+    "end": null,
+    "price": "Vuxna 955 kr, barn 5–12 år 395 kr, barn 0–4 år gratis",
+    "note": "Svenskt julbord med franska inslag i sju turer.",
+    "source": "https://www.ulfsundaslott.se/hander-hos-oss/jul/",
+    "quote": "Julbordet serveras mellan 26 nov-20 dec",
+    "year_certain": false
+   },
+   {
+    "type": "julboende",
+    "title": "Julbordsweekend",
+    "dates": "Datum i dec 2026: 1–5, 7–12, 14–19 dec",
+    "start": "2026-12-01",
+    "end": "2026-12-19",
+    "price": null,
+    "note": "Julbord, övernattning och frukostbuffé ingår.",
+    "source": "https://www.ulfsundaslott.se/hotell/hotellerbjudanden/julbordsweekend/",
+    "quote": "Detta ingår Julbord Övernattning i något av de 54 unikt designade rummen Frukostbuffé",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Sparkling New Year – nyårsafton på slottet",
+    "dates": "31 dec 2026",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "price": null,
+    "note": "Champagne på borggården, fyrarättersmeny, fyrverkerier över Ulvsundaviken.",
+    "source": "https://www.ulfsundaslott.se/hander-hos-oss/nyar/",
+    "quote": "Nyårsmeny 2026",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Årets julklapp – en natt på slott",
+    "dates": "Bokas mån–tors jan–mars 2027",
+    "start": null,
+    "end": null,
+    "price": "1 029 kr/person (ord. pris 1 715 kr/person)",
+    "note": "Övernattning, trerättersmiddag och frukost, 40 % rabatt.",
+    "source": "https://www.ulfsundaslott.se/arets-julklapp/",
+    "quote": "1 029 kr/person",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort med valfritt belopp",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "valfritt belopp",
+    "note": "Även presentkort för champagneprovning och slottsmiddag.",
+    "source": "https://www.ulfsundaslott.se/presentkort/",
+    "quote": "Presentkort med valfritt belopp gäller på hela Ulfsunda Slott",
+    "year_certain": true
+   }
+  ],
+  "gysinge-herrgard": [
+   {
+    "type": "julbord",
+    "title": "Herrgårdens lilla julbord",
+    "dates": "Torsdagar 3, 10 och 17 dec 2026, kl. 17:00 & 19:30",
+    "start": "2026-12-03",
+    "end": "2026-12-17",
+    "price": "495 kr/person, 195 kr/barn",
+    "note": null,
+    "source": "https://gysingeherrgard.se/event/nissejulbord-pa-gysinge-herrgard/",
+    "quote": "Pris: 495 kr/person | 195 kr/barn",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Klassiskt Julbord på Gysinge Herrgård",
+    "dates": "4/12, 5/12, 11/12, 12/12, 18/12 & 19/12, kl. 17:00 eller 20:00",
+    "start": "2026-12-04",
+    "end": "2026-12-19",
+    "price": "795 kr per person, barn 195 kr",
+    "note": "Serveras i Restaurang Orangeriet.",
+    "source": "https://gysingeherrgard.se/event/julbord-pa-herrgarden-2/",
+    "quote": "Datum: 4/12, 5/12, 11/12, 12/12, 18/12 & 19/12",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julbrunch",
+    "dates": "Söndagar 6 och 13 dec 2026, 09:30–14:00",
+    "start": "2026-12-06",
+    "end": "2026-12-13",
+    "price": null,
+    "note": null,
+    "source": "https://gysingeherrgard.se/julbord-2026/",
+    "quote": "Julbrunch är en perfekt kombination av klassiska julfavoriter och fräscha brunchrätter",
+    "year_certain": true
+   },
+   {
+    "type": "julboende",
+    "title": "Herrgårdens Julbords paket",
+    "dates": "4/12, 5/12, 11/12, 12/12, 18/12, 19/12",
+    "start": "2026-12-04",
+    "end": "2026-12-19",
+    "price": null,
+    "note": "Julbord, hotellövernattning, frukost och fri parkering.",
+    "source": "https://gysingeherrgard.se/jul-pa-herrgarden/",
+    "quote": "4/12, 5/12, 11/12, 12/12, 18/12, 19/12",
+    "year_certain": true
+   },
+   {
+    "type": "julmarknad",
+    "title": "Julmarknad i Gysinge Bruk",
+    "dates": "Lördag 5 december 2026",
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "price": null,
+    "note": "Jullunchbuffé i Orangeriet 295 kr, barn 95 kr.",
+    "source": "https://gysingeherrgard.se/event/julmarknad-i-gysinge/",
+    "quote": "Den 5/12 fylls Gysinge Bruk av doften av glögg, hantverk och julens alla smaker när vi bjuder in till vår traditionsenliga julmarknad.",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Nyårspaketet",
+    "dates": "31 december 2026",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "price": null,
+    "note": "5-rätters supé, vinpaket, övernattning och nyårsfrukost. Endast 18+.",
+    "source": "https://gysingeherrgard.se/nyarspaketet-2/",
+    "quote": "Nyår 2026",
+    "year_certain": true
+   }
+  ],
+  "bosjokloster": [
+   {
+    "type": "julbord",
+    "title": "Slottets julbord i Stallet",
+    "dates": "28/11–20/12 2026; ons lunch, tors kväll, fre–sön",
+    "start": "2026-11-28",
+    "end": "2026-12-20",
+    "price": "Ons lunch 695:-, tors 725:-, fre–sön 825:-; barn 1–12 år 45–50 kr per år",
+    "note": "Flera datum fullbokade. Luciasång 12/12. Glögg i slottet + 40:-.",
+    "source": "https://www.bosjokloster.se/news/julbord",
+    "quote": "Fredagar-söndagar 825:-",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Julkonsert – Hans & Greta",
+    "dates": "Måndag 21 december 2026 kl. 17.00",
+    "start": "2026-12-21",
+    "end": "2026-12-21",
+    "price": "Ordinarie 260 kr, under 19 år 150 kr, barn under 12 fritt",
+    "note": "I Stallet, med Elin Eriksson och Blåsarkvintetten.",
+    "source": "https://www.bosjokloster.se/kalendarium/2026-mbk-julkonsert",
+    "quote": "Tid: 21 december kl. 17.00 - ca 18:30",
+    "year_certain": true
+   }
+  ],
+  "haringe-slott": [
+   {
+    "type": "julbord",
+    "title": "Julbord signerat Häringe Slott",
+    "dates": "27 november–20 december, torsdag–söndag",
+    "start": null,
+    "end": "2026-12-20",
+    "price": "995 kr per person, 4–12 år 395 kr",
+    "note": "Slottsglögg 30 min före sittning.",
+    "source": "https://www.haringeslott.se/sv/julbord",
+    "quote": "Julbord, 995 kr per person",
+    "year_certain": true
+   },
+   {
+    "type": "julboende",
+    "title": "Julbordsvistelse",
+    "dates": "27 november–19 december (torsdag–lördag)",
+    "start": null,
+    "end": "2026-12-19",
+    "price": "Från 1.898 kr per person",
+    "note": "Julbord, gottebord, övernattning och slottsfrukost. Pris varierar.",
+    "source": "https://www.haringeslott.se/sv/kalendarium/julbordsvistelse",
+    "quote": "När: 27 november – 19 december (torsdag–lördag)",
+    "year_certain": true
+   },
+   {
+    "type": "julboende",
+    "title": "Luciavistelse",
+    "dates": "12 december",
+    "start": "2026-12-12",
+    "end": "2026-12-12",
+    "price": null,
+    "note": null,
+    "source": "https://www.haringeslott.se/sv/kalendarium/julbordsvistelse",
+    "quote": "Luciavistelse - 12 december",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Fyrverkerifri nyårsafton på slottet",
+    "dates": "31 dec 2026",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "price": "från 5.475:- / person",
+    "note": "Afternoon tea, nyårssupé, livejazz, champagne och nyårsdagsfrukost.",
+    "source": "https://www.haringeslott.se/sv/kalendarium/nyarsfirande",
+    "quote": "från 5.475:- / person",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "vistelse i deluxerum/svit eller eget belopp",
+    "note": null,
+    "source": "https://www.haringeslott.se/sv/vistelse/presentkort",
+    "quote": "Välj mellan en Häringevistelse i deluxerum , Häringevistelse i svit eller ange ett eget belopp.",
+    "year_certain": true
+   }
+  ],
+  "soderfors-herrgard": [
+   {
+    "type": "julbord",
+    "title": "Julbord på Söderfors Herrgård",
+    "dates": "26 november–18 december 2026, onsdag–söndag",
+    "start": "2026-11-26",
+    "end": "2026-12-18",
+    "price": "795 kr per person",
+    "note": null,
+    "source": "https://www.soderforsherrgard.se/evenemang/julbord-pa-soderfors-herrgard/",
+    "quote": "Julbordet serveras mellan 26 november och 18 december 2026 , onsdag till söndag.",
+    "year_certain": true
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "valfritt värde 100–10000 SEK",
+    "note": "Även 3-rättersmiddag och relaxvistelse.",
+    "source": "https://boka.soderforsherrgard.se/voucher?channelId=863814cd-1e79-4b81-b7d3-044dfa19ae96",
+    "quote": "Ett presentkort till Söderfors Herrgård är den perfekta gåvan för alla tillfällen.",
+    "year_certain": true
+   }
+  ],
+  "bohus-fastning": [
+   {
+    "type": "julmarknad",
+    "title": "Jul på Bohus Fästning – julmarknad",
+    "dates": "28–29 november och 5–6 december 2026, kl. 11.00–16.00",
+    "start": "2026-11-28",
+    "end": "2026-12-06",
+    "price": "Vuxen 120 kr, barn 3–12 år 60 kr, senior/student 100 kr",
+    "note": null,
+    "source": "https://bohusfastning.com/event/julmarknad/",
+    "quote": "Lördag 28 november, söndag 29 november, lördag 5 december och söndag 6 december. Öppet kl. 11.00–16.00 samtliga fyra dagar.",
+    "year_certain": true
+   }
+  ],
+  "johannesbergs-slott": [
+   {
+    "type": "julbord",
+    "title": "Klassiskt julbord",
+    "dates": "25 november–19 december, ons–lör från 17.30; julbordssöndag 29 nov, 6 dec, 13 dec kl. 13.00",
+    "start": null,
+    "end": "2026-12-19",
+    "price": "Ons, tors, sön 735 kr/person; fre–lör 835 kr/person",
+    "note": "Barn 25 kr/år upp till 12 år.",
+    "source": "https://www.johannesbergsslott.se/julbord.html",
+    "quote": "Julbordssöndag: 29 nov, 6 dec och 13 dec från kl. 13.00.",
+    "year_certain": true
+   }
+  ],
+  "fjallnas": [
+   {
+    "type": "julbord",
+    "title": "Julbord på Fjällnäs",
+    "dates": "4–5, 11–12 & 18–19 december",
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "Bokas utan övernattning.",
+    "source": "https://www.fjallnas.se/sv/arstider/juletid/",
+    "quote": "Under tre helger i december dukar vi upp för julbord på Fjällnäs. 4-5, 11-12 & 18-19 december.",
+    "year_certain": false
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": null,
+    "source": "https://www.fjallnas.se/sv/",
+    "quote": "Avkopplande gåva – presentkort",
+    "year_certain": true
+   }
+  ],
+  "salsta-slott": [
+   {
+    "type": "julbord",
+    "title": "Julaftonsmordet – mordgåta med julbord eller jul-afternoon tea",
+    "dates": "Lördag 5 december, kl. 13 eller 17",
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "price": null,
+    "note": "Mordgåta med jul-afternoon tea kl. 13 eller julbord kl. 17.",
+    "source": "https://salsta-slott.se/julaftonsmordet/",
+    "quote": "Mordgåtan kan lösas antingen ihop med vårt speciella jul-afternoon tea kl.13 eller med kvällens julbord kl.17.",
+    "year_certain": true
+   },
+   {
+    "type": "julmarknad",
+    "title": "Julmarknad",
+    "dates": "Söndag 6 december",
+    "start": "2026-12-06",
+    "end": "2026-12-06",
+    "price": null,
+    "note": null,
+    "source": "https://salsta-slott.se/",
+    "quote": "Söndag 6 december Julmarknad",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Adventskonsert med Josefin Cederwall och Jan Bark",
+    "dates": "kl. 15 (listad under söndag 6 december)",
+    "start": "2026-12-06",
+    "end": "2026-12-06",
+    "price": null,
+    "note": null,
+    "source": "https://salsta-slott.se/",
+    "quote": "kl.15 Adventskonsert med Josefin Cederwall, sång och Jan Bark, piano och dragspel.",
+    "year_certain": true
+   },
+   {
+    "type": "evenemang",
+    "title": "Utställningen Sveriges första julgranar?",
+    "dates": "Alla dagar slottet är öppet",
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": null,
+    "source": "https://salsta-slott.se/",
+    "quote": "Utställningen Sveriges första julgranar? – En unik inblick i verksamheten på Salsta under Eva Horns tid visas alla dagar slottet är öppet.",
+    "year_certain": true
+   }
+  ],
+  "hackeberga-slott": [
+   {
+    "type": "julbord",
+    "title": "Julbord på Häckeberga Slott",
+    "dates": "24 november–20 december, från kl. 18.00",
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "Glögg vid bordet; julpaket med övernattning finns.",
+    "source": "https://hackebergaslott.se/event/julbord-pa-hackeberga-slott/",
+    "quote": "Julbord: 24 november – 20 december",
+    "year_certain": false
+   },
+   {
+    "type": "julbord",
+    "title": "Julbordslunch",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "Lördagsbrunchen blir julbordsbuffé.",
+    "source": "https://hackebergaslott.se/",
+    "quote": "Vår lördagsbrunch klär om till julbord!",
+    "year_certain": false
+   }
+  ],
+  "drottningholms-slott": [
+   {
+    "type": "evenemang",
+    "title": "Jul i Slottsboden – butiken på Drottningholms slott",
+    "dates": "November–6 december: lördag–söndag kl. 12.00–16.00",
+    "start": null,
+    "end": "2026-12-06",
+    "price": null,
+    "note": "Julklappar och juldekorationer i slottsbutiken.",
+    "source": "https://www.kungligaslotten.se/artiklar-film-360/nyheter/2026-11-04-jul-i-slottsboden.html",
+    "quote": "November–6 december: lördag–söndag kl. 12.00–16.00",
+    "year_certain": true
+   }
+  ],
+  "wapno-slott": [
+   {
+    "type": "julbord",
+    "title": "Julbord på Wapnö Slott",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "Traditionellt julbord, bokas på förfrågan.",
+    "source": "https://www.wapnoslott.se/julbord/",
+    "quote": "Ett traditionellt, klassiskt svenskt julbord med alla de rätta smakerna",
+    "year_certain": false
+   }
+  ],
+  "svaneholms-slott": [
+   {
+    "type": "julbord",
+    "title": "Julbord för familjen",
+    "dates": "Tors, lör & sön 26 nov–20 dec",
+    "start": "2026-11-26",
+    "end": "2026-12-20",
+    "price": "Vuxen 795 kr, barn upp till 13 år 30kr / år",
+    "note": "Jultomte varje söndag.",
+    "source": "https://svaneholmsslott.se/julbord/",
+    "quote": "Pris:  Vuxen 795 kr, Barn upp till 13 år 30kr / år (alla priser inklusive moms).",
+    "year_certain": true
+   },
+   {
+    "type": "julbord",
+    "title": "Julfest på slottet (företag)",
+    "dates": "Fredagarna 27 november samt 4 & 11 december",
+    "start": "2026-11-27",
+    "end": "2026-12-11",
+    "price": "995 kr exkl. moms (privatperson 1140 kr inkl. moms)",
+    "note": "Glögg, julbord, underhållning och två drycker.",
+    "source": "https://svaneholmsslott.se/julbord/",
+    "quote": "Datum: Fredagarna 27:e November samt 4:e & 11:e December",
+    "year_certain": true
+   }
+  ],
+  "vaxholms-kastell": [
+   {
+    "type": "julbord",
+    "title": "Gruppvisning & julbord",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "För grupper; pris och datum på förfrågan.",
+    "source": "https://www.vaxholmsfastning.se/",
+    "quote": "Vi erbjuder nu möjligheten för grupper att kombinera en spännande guidad visning på fästningsmuseet",
+    "year_certain": false
+   },
+   {
+    "type": "presentkort",
+    "title": "Presentkort för sjötur till Vaxholms Kastell",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": "750 kr per person",
+    "note": "Med Minsveparen M 20",
+    "source": "https://www.vaxholmsfastning.se/",
+    "quote": "Ge bort en resa – Presentkort för sjötur till Vaxholms Kastell",
+    "year_certain": true
+   }
+  ],
+  "nykopingshus": [
+   {
+    "type": "evenemang",
+    "title": "Mellandagsöppet i Kungstornet",
+    "dates": "26, 29, 30 december 10.00–16.00; 31 december 13.00–17.00",
+    "start": "2026-12-26",
+    "end": "2026-12-31",
+    "price": "Vuxen 80 kronor, gratis t.o.m. 18 år",
+    "note": "Fri entré 31 december (Nyårspromenaden).",
+    "source": "https://sormlandsmuseum.se/besoksinfo/nykopingshus/",
+    "quote": "Övriga öppettider 2026",
+    "year_certain": true
+   },
+   {
+    "type": "nyar",
+    "title": "Nyårspromenaden – fri entré",
+    "dates": "31 december 2026",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "price": "Fri entré",
+    "note": null,
+    "source": "https://sormlandsmuseum.se/besoksinfo/nykopingshus/",
+    "quote": "31 december (Nyårspromenaden)",
+    "year_certain": true
+   }
+  ],
+  "ovedsklosters-slott": [
+   {
+    "type": "julmarknad",
+    "title": "JUL på Övedskloster 2026",
+    "dates": "Tredje advent, 11–13 december 2026",
+    "start": "2026-12-11",
+    "end": "2026-12-13",
+    "price": null,
+    "note": "Över 140 utställare, luciatåg; parkering ingår i biljetten.",
+    "source": "https://www.ovedskloster.com/evenemang/jul-pa-ovedskloster",
+    "quote": "Tredje advent, 11–13 december 2026",
+    "year_certain": true
+   }
+  ],
+  "teleborgs-slott": [
+   {
+    "type": "presentkort",
+    "title": "Presentkort",
+    "dates": null,
+    "start": null,
+    "end": null,
+    "price": null,
+    "note": "Gäller boende, mat och dryck.",
+    "source": "https://teleborgsslott.com/events/presentkort/",
+    "quote": "Ett presentkort på Teleborgs slott på boende, mat och dryck är en perfekt present.",
+    "year_certain": true
+   }
+  ]
+ }
+}
