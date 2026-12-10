@@ -1,6 +1,4 @@
-/
-/guider/jul-och-nyar-pa-slott/
-/slott/tosterups-slott/
-/slott/fredensborgs-herrgard/
-/lan/skane/
-/om/
+/slott/lofstad-slott/
+/slott/vegeholms-slott/
+/slott/gripsholms-slott/
+/slott/karnan/

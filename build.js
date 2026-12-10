@@ -71,6 +71,18 @@ const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site-data.json'), 
   for (const c of data.castles) c.built = BUILT[c.id] || (c.inception && +c.inception > 900 && !/00$/.test(c.inception) ? c.inception : null);
 }
 
+// Vem som äger eller förvaltar slottet (data/fakta.json, ur våra egna texter) och var det ligger i förhållande till
+// kommunens centralort (data/orter.json). Visas i faktarutan och i rubriken och beskrivningen i Google.
+{
+  const read = f => fs.existsSync(path.join(ROOT, f)) ? JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')) : {};
+  const { placeOf } = require('./src/lib');
+  const fakta = read('data/fakta.json'), owner = fakta.owner || {}, place = fakta.place || {}, seats = read('data/orter.json').seats || {};
+  for (const c of data.castles) {
+    if (owner[c.id]) c.owner = owner[c.id];
+    c.place = place[c.id] ? (({ why, ...p }) => p)(place[c.id]) : placeOf(c, seats);
+  }
+}
+
 // Fotografens namn från Commons kommer ibland som en hel mening på engelska ("No machine-readable author provided…").
 {
   const { cleanArtist } = require('./src/lib');

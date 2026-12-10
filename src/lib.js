@@ -41,6 +41,27 @@ const haversine = (a, b) => {
   return 2 * R * Math.asin(Math.sqrt(x));
 };
 
+// Var slottet ligger i förhållande till kommunens centralort, t.ex. "9 km sydväst om Norrköping" eller "i Kalmar".
+// Orterna (data/orter.json) har mittpunkter från OpenStreetMap. Längre bort än 35 km säger vi bara kommunen.
+// Besökarna söker "var ligger X" och korsordsfrågor som "slott 9 km sydväst om Norrköping" (Search Console 7 dec 2026).
+const DIRS = ['norr', 'nordost', 'öster', 'sydost', 'söder', 'sydväst', 'väster', 'nordväst'];
+function bearing(a, b) {
+  const r = Math.PI / 180;
+  const y = Math.sin((b.lon - a.lon) * r) * Math.cos(b.lat * r);
+  const x = Math.cos(a.lat * r) * Math.sin(b.lat * r) - Math.sin(a.lat * r) * Math.cos(b.lat * r) * Math.cos((b.lon - a.lon) * r);
+  return (Math.atan2(y, x) / r + 360) % 360;
+}
+function placeOf(c, seats) {
+  const s = c.lat != null && seats && seats[c.kommun];
+  if (!s) return null;
+  const town = { lat: s[1], lon: s[2] }, d = haversine(town, c);
+  // Storstäderna räknas som "i Stockholm" inom hela kommunen; annars inom två km från mitten.
+  if (d <= 2.5 || (s[3] >= 200000 && c.kommun === s[0])) return { town: s[0], in: true };
+  if (d > 35) return null;
+  return { town: s[0], km: Math.round(d), dir: DIRS[Math.round(bearing(town, c) / 45) % 8] };
+}
+const placeText = p => p && (p.in ? `i ${p.town}` : `${p.km} km ${p.dir} om ${p.town}`);
+
 // "Malmö" -> "Malmö kommun", "Lund" -> "Lunds kommun"
 function kommunLabel(k) {
   if (!k) return '';
@@ -68,4 +89,4 @@ function cleanArtist(s) {
   return a;
 }
 
-module.exports = { esc, nf, pct, commonsImage, wikiText, haversine, kommunLabel, cleanArtist };
+module.exports = { esc, nf, pct, commonsImage, wikiText, haversine, kommunLabel, cleanArtist, placeOf, placeText };

@@ -1,6 +1,6 @@
 {
  "checked": "2026-12-10",
- "note": "Vem som äger eller förvaltar slottet, ur våra egna texter (data/texter.json, skrivna 3 nov 2026 ur Wikipedia och slottens webbplatser). Bara där texten säger det tydligt; enskilda personer (utom kungen) är utelämnade eftersom ägare byter. Visas i faktarutan och i beskrivningen i Google.",
+ "note": "Vem som äger eller förvaltar slottet, ur våra egna texter (data/texter.json, skrivna 3 nov 2026 ur Wikipedia och slottens webbplatser). Bara där texten säger det tydligt; enskilda personer (utom kungen) är utelämnade eftersom ägare byter. Visas i faktarutan och i beskrivningen i Google. \"place\" ersätter det uträknade läget där en etablerad källa anger något annat.",
  "owner": {
   "malmohus": "ägs av staten (Statens fastighetsverk)",
   "glimmingehus": "förvaltas av Riksantikvarieämbetet",
@@ -39,7 +39,7 @@
   "hellidens-slott": "ägs av Blå Bandet",
   "kalmar-slott": "ägs av staten",
   "borgholms-slottsruin": "ägs av Statens fastighetsverk",
-  "sollidens-slott": "ägs privat av kung Carl XVI Gustaf",
+  "sollidens-slott": "ägs av kung Carl XVI Gustaf (privat)",
   "graborg": "förvaltas av Vitterhetsakademien",
   "blekhem": "ägs av släkten Nordenfalk",
   "kronobergs-slottsruin": "ägs av Statens fastighetsverk",
@@ -94,5 +94,23 @@
   "riddersviks-herrgard": "ägs av Stockholms stad",
   "hooks-herrgard": "ägs av familjen Edberg",
   "hofsnas-herrgard": "ägs av Borås kommun"
+ },
+ "place": {
+  "lofstad-slott": {
+   "town": "Norrköping",
+   "km": 9,
+   "dir": "sydväst",
+   "why": "Wikipedia anger 9 km sydväst om Norrköping (vår uträkning från ortens mittpunkt ger knappt 10)."
+  },
+  "gripsholms-slott": {
+   "town": "Mariefred",
+   "in": true,
+   "why": "Slottet ligger i Mariefred; centralorten Strängnäs är 17 km bort."
+  },
+  "carlstens-fastning": {
+   "town": "Marstrand",
+   "in": true,
+   "why": "Fästningen ligger på Marstrand; centralorten Kungälv är 24 km bort."
+  }
  }
 }

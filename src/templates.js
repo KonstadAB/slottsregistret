@@ -1,6 +1,6 @@
 'use strict';
 // Sidmallarna. Varje funktion får sammanhanget S (se build.js) och returnerar en hel HTML-sida.
-const { esc, nf, pct, commonsImage, wikiText, kommunLabel, haversine } = require('./lib');
+const { esc, nf, pct, commonsImage, wikiText, kommunLabel, haversine, placeText } = require('./lib');
 const { categoryIngress, countyIngress } = require('./ingress');
 
 const KIND = {
@@ -259,17 +259,42 @@ ${suggestForm(S, { heading: 'Planerar ni bröllop, fest eller konferens på slot
 // Beskrivning för sökmotorer: läge, vad man kan göra och början av texten om slottet, helst 120–160 tecken.
 const DO = { 'bo-pa-slott': 'bo', 'brollop-och-fest': 'gifta dig eller ha fest', konferens: 'ha konferens', 'restaurang-och-kafe': 'äta och fika',
   spa: 'gå på spa', besok: 'besöka slottet', 'park-och-tradgard': 'promenera i parken' };
+// Beskrivningen i Google: först var slottet ligger, sedan rundturen, vad man kan göra där (eller att det är privat) och vem
+// som äger det. Det är vad folk söker på: "var ligger", "öppettider", "vem äger" (Search Console 7 dec 2026).
+const TYPE_WORD = /(slott|borg|hus|herrgård|gård|fästning|ruin|kastell|torn|citadell|bruk|säteri|kloster|skans|fort|mur|paviljong|residens)/i;
+const cap = s => s[0].toUpperCase() + s.slice(1);
+// "besöka slottet", "besöka ruinen", "besöka fästningen" efter vilken sorts byggnad det är.
+function visitWhat(c) {
+  const t = c.type.split(/[/ ]/)[0].toLowerCase();
+  if (/ruin$/.test(t)) return 'ruinen';
+  if (/torn$/.test(t)) return 'tornet';
+  if (/herrgård$/.test(t)) return 'herrgården';
+  return { borg: 'borgen', fornborg: 'borgen', fästning: 'fästningen', stadsmur: 'muren', kungsgård: 'kungsgården', stenhus: 'stenhuset' }[t] || 'slottet';
+}
+function lanText(c, co) {
+  if (c.lan === 'Gotland') return 'på Gotland';
+  return ['Stockholm', 'Uppsala', 'Jönköping', 'Kalmar', 'Örebro'].includes(c.lan) && co ? `i ${co.full}` : `i ${c.lan}`;
+}
 function castleDesc(c, co, offerCats) {
-  const parts = [`${c.name} – ${c.type.toLowerCase()} i ${kommunLabel(c.kommun)}, ${co ? co.full : c.lan}.`];
+  const p = c.place, where = p ? (p.in ? placeText(p) : `ca ${placeText(p)}`) : `i ${kommunLabel(c.kommun)}`;
+  const type = c.type.split('/')[0].toLowerCase();
+  const lan = ` ${lanText(c, co)}`;
+  const parts = [TYPE_WORD.test(c.name) ? `${c.name} ligger ${where}${lan}.`
+    : `${c.name} är ${/(slott|torn|hus|hotell)$/.test(type) ? 'ett' : 'en'} ${type} ${where}${lan}.`];
   if (c.tours.length) parts.push('Kliv in med en virtuell rundtur.');
-  const verbs = offerCats.map(o => DO[o.slug]).filter(Boolean);
+  // Högst tre saker att göra, i samma ordning som i rubriken, så att meningen ryms i Google.
+  const order = c.open === 'Ja' ? [...TITLE_DO.filter(x => x[0] === 'besok'), ...TITLE_DO.filter(x => x[0] !== 'besok')] : TITLE_DO;
+  const verbs = order.filter(([slug]) => offerCats.some(o => o.slug === slug)).map(([slug]) => slug === 'besok' ? `besöka ${visitWhat(c)}` : DO[slug]).filter(Boolean).slice(0, 3);
   if (verbs.length) parts.push(`Här kan du ${verbs.length > 1 ? verbs.slice(0, -1).join(', ') + ' och ' + verbs.at(-1) : verbs[0]}.`);
+  else if (c.open === 'Nej') parts.push(/^Privat/.test(c.use || '') ? 'Privat bostad, inte öppet för besök.' : 'Inte öppet för besök.');
+  if (c.owner) parts.push(cap(c.owner) + '.');
   let d = parts.join(' ');
   const text = (c.text || (c.article && c.article[0].p[0]) || (c.wiki && c.wiki.text) || '').replace(/\s+/g, ' ').trim();
-  if (d.length < 120 && text) {
-    // Lägg till hela meningar ur texten så länge det ryms.
+  if (d.length < 130 && text) {
+    // Lägg till hela meningar ur texten så länge det ryms (inte den som säger var slottet ligger, det står redan först).
     for (const m of text.match(/[^.!?]+[.!?]+/g) || []) {
-      if ((d + ' ' + m.trim()).length > 165) break;
+      if (/ligger/.test(m)) continue;
+      if ((d + ' ' + m.trim()).length > 160) break;
       d += ' ' + m.trim();
     }
   }
@@ -438,11 +463,21 @@ function profileHtml(c) {
 // Sidans titel i Googles träfflista: namn, ort och det man oftast söker på (t.ex. "Tjolöholms slott i Kungsbacka – bröllop och konferens").
 const TITLE_DO = [['brollop-och-fest', 'bröllop'], ['bo-pa-slott', 'boende'], ['konferens', 'konferens'], ['spa', 'spa'], ['besok', 'besök'], ['restaurang-och-kafe', 'restaurang'], ['park-och-tradgard', 'park']];
 function castleTitle(c) {
-  const k = c.kommun && !c.name.includes(c.kommun) ? ` i ${c.kommun}` : '';
-  // Slott som är öppna för besök söks mest för besöket, övriga för bröllop, boende och konferens.
+  const p = c.place, k = c.kommun && !c.name.includes(c.kommun) ? (c.kommun === 'Gotland' ? ' på Gotland' : ` i ${c.kommun}`) : '';
+  const loc = p && !c.name.includes(p.town) ? (p.in ? ` i ${p.town}` : `, ${placeText(p)}`) : k;
+  // Slott som är öppna för besök söks mest för besöket, övriga för bröllop, boende och konferens. Privata slott söks
+  // på historia och ägare ("vegeholms slott ägare").
   const order = c.open === 'Ja' ? [...TITLE_DO.filter(x => x[0] === 'besok'), ...TITLE_DO.filter(x => x[0] !== 'besok')] : TITLE_DO;
-  const what = order.filter(([slug]) => c.offers.includes(slug)).map(([, t]) => t).slice(0, 2);
-  return `${c.name}${k}${what.length ? ` – ${what.join(' och ')}` : ''}`;
+  let what = order.filter(([slug]) => c.offers.includes(slug)).map(([, t]) => t);
+  if (!what.length) what = c.owner ? ['historia', 'ägare'] : ['historia'];
+  // Google visar ungefär 60–65 tecken; hellre läget och ett erbjudande än två erbjudanden och avkapat.
+  for (const l of loc === k ? [k] : [loc, k]) {
+    for (let n = Math.min(2, what.length); n >= 0; n--) {
+      const t = `${c.name}${l}${n ? ` – ${what.slice(0, n).join(' och ')}` : ''}`;
+      if (t.length <= 65) return t;
+    }
+  }
+  return `${c.name}${k}`;
 }
 
 // Slott som inte själva tar emot bröllop eller konferens (privata hem, museer, ruiner): erbjud förslag på slott i närheten
@@ -523,9 +558,11 @@ function castle(S, c) {
     ['Typ', c.type], ['Byggt', c.built],
     ['Används i dag', c.use], ['Öppet för besök', { Ja: 'Ja', Delvis: c.website ? 'Delvis – se slottets egen webbplats' : 'Delvis', Nej: 'Nej, privat', Bokning: 'För bokade sällskap' }[c.open]],
     ...practicalRows(c),
+    c.owner && [/^förvaltas/.test(c.owner) ? 'Förvaltas av' : 'Ägare', c.owner === 'ägs privat' ? 'Privat' : cap(c.owner.replace(/^(ägs|förvaltas) av /, ''))],
+    ['Läge', c.place && (c.place.in ? (c.place.town !== c.kommun ? `I ${c.place.town}` : null) : `Ca ${placeText(c.place)}`)],
     ['Kommun', kommunLabel(c.kommun)], ['Län', co ? co.full : c.lan],
     ['Telefon', c.profile && c.profile.phone], ['E-post', c.profile && c.profile.email],
-  ].filter(f => f[1]);
+  ].filter(f => f && f[1]);
   const directions = c.lat != null ? `https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lon}` : null;
   const offerCats = offers.filter(o => o.kind === 'offer');
   // Stor bild överst bara när bilden är skarp nog; annars bilden bredvid rubriken.
@@ -570,7 +607,7 @@ function castle(S, c) {
   </div>
 </section>`;
   return layout(S, {
-    title: castleTitle(c), description: desc.slice(0, 300), path: castleURL(c),
+    title: castleTitle(c), description: metaDesc(desc, 160), path: castleURL(c),
     image: commonsImage(c.image, 1280) || undefined,
     scripts: [...(c.lat != null ? ['/assets/vendor/leaflet.js'] : []), '/assets/castle.js', '/assets/form.js'], bodyClass: (big ? 'overlay ' : '') + 'has-cta',
     jsonld: [crumbLd(S, [['/', 'Start'], [countyURL(co), co.full], [castleURL(c), c.name]]), {
