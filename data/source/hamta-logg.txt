@@ -1,6 +1,7 @@
+SPARQL tatorter 2013 rader
 Wikidata-sökningar 0
 Wikidata-poster 573
 Wikipedia-texter 365
 Commons-bilder 392
-Sidor lästa 144
-Klart 2026-12-01T08:52:34.884Z
+Sidor lästa 0
+Klart 2026-12-10T12:24:46.836Z
