@@ -1,11 +1,175 @@
-# 2026-12-22T07:46:51Z api POST /graphql {"query": "{ viewer { zones(filter:{zoneTag:\"{zone}\"}) { google_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%Googlebot%\"}) { count } bing_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%bingbot%\"}) { count } apple_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%Applebot%\"}) { count } gpt_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%GPTBot%\"}) { count } oaisearch_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%OAI-SearchBot%\"}) { count } chatgptuser_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%ChatGPT-User%\"}) { count } claude_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%Claude%\"}) { count } perplexity_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%Perplexity%\"}) { count } meta_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%meta-externalagent%\"}) { count } fbhit_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%facebookexternalhit%\"}) { count } amazon_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%Amazonbot%\"}) { count } duck_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%DuckDuck%\"}) { count } yandex_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%Yandex%\"}) { count } google_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%Googlebot%\"}) { count } bing_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%bingbot%\"}) { count } apple_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%Applebot%\"}) { count } gpt_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%GPTBot%\"}) { count } oaisearch_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%OAI-SearchBot%\"}) { count } chatgptuser_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%ChatGPT-User%\"}) { count } claude_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%Claude%\"}) { count } perplexity_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%Perplexity%\"}) { count } meta_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%meta-externalagent%\"}) { count } fbhit_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%facebookexternalhit%\"}) { count } amazon_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%Amazonbot%\"}) { count } duck_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%DuckDuck%\"}) { count } yandex_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%Yandex%\"}) { count } chatgptuserPaths: httpRequestsAdaptiveGroups(limit:25, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%ChatGPT-User%\"}, orderBy:[count_DESC]) { count dimensions { clientRequestPath } } perplexityUserPaths: httpRequestsAdaptiveGroups(limit:25, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%Perplexity-User%\"}, orderBy:[count_DESC]) { count dimensions { clientRequestPath } } aiDaily: httpRequestsAdaptiveGroups(limit:10, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%Claude%\"}, orderBy:[date_ASC]) { count dimensions { date } } pplxDaily: httpRequestsAdaptiveGroups(limit:10, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%Perplexity%\"}, orderBy:[date_ASC]) { count dimensions { date } } oaiDaily: httpRequestsAdaptiveGroups(limit:10, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%OAI-SearchBot%\"}, orderBy:[date_ASC]) { count dimensions { date } } gptDaily: httpRequestsAdaptiveGroups(limit:10, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%GPTBot%\"}, orderBy:[date_ASC]) { count dimensions { date } } } } }"} ;; formular
->> api POST /graphql {"query": "{ viewer { zones(filter:{zoneTag:\"{zone}\"}) { google_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%Googlebot%\"}) { count } bing_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%bingbot%\"}) { count } apple_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%Applebot%\"}) { count } gpt_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%GPTBot%\"}) { count } oaisearch_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%OAI-SearchBot%\"}) { count } chatgptuser_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%ChatGPT-User%\"}) { count } claude_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%Claude%\"}) { count } perplexity_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%Perplexity%\"}) { count } meta_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%meta-externalagent%\"}) { count } fbhit_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%facebookexternalhit%\"}) { count } amazon_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%Amazonbot%\"}) { count } duck_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%DuckDuck%\"}) { count } yandex_a: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%Yandex%\"}) { count } google_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%Googlebot%\"}) { count } bing_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%bingbot%\"}) { count } apple_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%Applebot%\"}) { count } gpt_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%GPTBot%\"}) { count } oaisearch_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%OAI-SearchBot%\"}) { count } chatgptuser_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%ChatGPT-User%\"}) { count } claude_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%Claude%\"}) { count } perplexity_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%Perplexity%\"}) { count } meta_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%meta-externalagent%\"}) { count } fbhit_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%facebookexternalhit%\"}) { count } amazon_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%Amazonbot%\"}) { count } duck_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%DuckDuck%\"}) { count } yandex_b: httpRequestsAdaptiveGroups(limit:1, filter:{datetime_geq:\"2026-12-07T00:00:00Z\", datetime_lt:\"2026-12-14T00:00:00Z\", userAgent_like:\"%Yandex%\"}) { count } chatgptuserPaths: httpRequestsAdaptiveGroups(limit:25, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%ChatGPT-User%\"}, orderBy:[count_DESC]) { count dimensions { clientRequestPath } } perplexityUserPaths: httpRequestsAdaptiveGroups(limit:25, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%Perplexity-User%\"}, orderBy:[count_DESC]) { count dimensions { clientRequestPath } } aiDaily: httpRequestsAdaptiveGroups(limit:10, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%Claude%\"}, orderBy:[date_ASC]) { count dimensions { date } } pplxDaily: httpRequestsAdaptiveGroups(limit:10, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%Perplexity%\"}, orderBy:[date_ASC]) { count dimensions { date } } oaiDaily: httpRequestsAdaptiveGroups(limit:10, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%OAI-SearchBot%\"}, orderBy:[date_ASC]) { count dimensions { date } } gptDaily: httpRequestsAdaptiveGroups(limit:10, filter:{datetime_geq:\"2026-12-14T00:00:00Z\", datetime_lt:\"2026-12-21T00:00:00Z\", userAgent_like:\"%GPTBot%\"}, orderBy:[date_ASC]) { count dimensions { date } } } } }"}
-{"data":{"viewer":{"zones":[{"aiDaily":[{"count":11,"dimensions":{"date":"2026-12-17"}},{"count":5,"dimensions":{"date":"2026-12-20"}}],"amazon_a":[{"count":134}],"amazon_b":[{"count":1}],"apple_a":[{"count":230}],"apple_b":[{"count":255}],"bing_a":[{"count":366}],"bing_b":[{"count":395}],"chatgptuserPaths":[{"count":92,"dimensions":{"clientRequestPath":"/"}},{"count":2,"dimensions":{"clientRequestPath":"/guider/jul-och-nyar-pa-slott/"}},{"count":1,"dimensions":{"clientRequestPath":"/slott/kronobergs-slottsruin/"}},{"count":1,"dimensions":{"clientRequestPath":"/lan/gotland/"}},{"count":1,"dimensions":{"clientRequestPath":"/lan/jonkoping/"}},{"count":1,"dimensions":{"clientRequestPath":"/lan/varmland/"}},{"count":1,"dimensions":{"clientRequestPath":"/slott/drottningholms-slott/"}},{"count":1,"dimensions":{"clientRequestPath":"/lan/sodermanland/"}},{"count":1,"dimensions":{"clientRequestPath":"/lan/kalmar/"}},{"count":1,"dimensions":{"clientRequestPath":"/lan/orebro/"}},{"count":1,"dimensions":{"clientRequestPath":"/slott/runsa-slott/"}},{"count":1,"dimensions":{"clientRequestPath":"/lan/norrbotten/"}},{"count":1,"dimensions":{"clientRequestPath":"/park-och-tradgard/skane/"}},{"count":1,"dimensions":{"clientRequestPath":"/slott/stenhammars-slott/"}},{"count":1,"dimensions":{"clientRequestPath":"/lan/uppsala/"}},{"count":1,"dimensions":{"clientRequestPath":"/lan/blekinge/"}},{"count":1,"dimensions":{"clientRequestPath":"/lan/jamtland/"}},{"count":1,"dimensions":{"clientRequestPath":"/lan/halland/"}},{"count":1,"dimensions":{"clientRequestPath":"/slott/granhammars-slott/"}},{"count":1,"dimensions":{"clientRequestPath":"/lan/gavleborg/"}},{"count":1,"dimensions":{"clientRequestPath":"/lan/ostergotland/"}},{"count":1,"dimensions":{"clientRequestPath":"/lan/skane/"}},{"count":1,"dimensions":{"clientRequestPath":"/lan/vastmanland/"}},{"count":1,"dimensions":{"clientRequestPath":"/slott/kalmar-slott/"}},{"count":1,"dimensions":{"clientRequestPath":"/lan/kronoberg/"}}],"chatgptuser_a":[{"count":124}],"chatgptuser_b":[{"count":166}],"claude_a":[{"count":16}],"claude_b":[{"count":6}],"duck_a":[{"count":39}],"duck_b":[{"count":39}],"fbhit_a":[{"count":2220}],"fbhit_b":[{"count":2235}],"google_a":[{"count":442}],"google_b":[{"count":577}],"gptDaily":[{"count":1,"dimensions":{"date":"2026-12-15"}},{"count":1,"dimensions":{"date":"2026-12-16"}},{"count":1,"dimensions":{"date":"2026-12-17"}},{"count":91,"dimensions":{"date":"2026-12-18"}},{"count":18,"dimensions":{"date":"2026-12-19"}},{"count":2,"dimensions":{"date":"2026-12-20"}}],"gpt_a":[{"count":114}],"gpt_b":[{"count":11}],"meta_a":[{"count":37}],"meta_b":[{"count":89}],"oaiDaily":[{"count":12,"dimensions":{"date":"2026-12-14"}},{"count":13,"dimensions":{"date":"2026-12-15"}},{"count":9,"dimensions":{"date":"2026-12-16"}},{"count":21,"dimensions":{"date":"2026-12-17"}},{"count":14,"dimensions":{"date":"2026-12-18"}},{"count":32,"dimensions":{"date":"2026-12-19"}},{"count":21,"dimensions":{"date":"2026-12-20"}}],"oaisearch_a":[{"count":122}],"oaisearch_b":[{"count":98}],"perplexityUserPaths":[],"perplexity_a":[{"count":16}],"perplexity_b":[{"count":14}],"pplxDaily":[{"count":2,"dimensions":{"date":"2026-12-14"}},{"count":4,"dimensions":{"date":"2026-12-15"}},{"count":6,"dimensions":{"date":"2026-12-17"}},{"count":2,"dimensions":{"date":"2026-12-18"}},{"count":2,"dimensions":{"date":"2026-12-20"}}],"yandex_a":[{"count":74}],"yandex_b":[{"count":25}]}]}},"errors":null}
->> formular
-== Inlämningar: 6 (de senaste 50)
-  tips:2026-10-27T13:47:32.762Z:9f342eec  beritsholm  En rundtur som saknas
-  forfragan:2026-11-07T21:53:05.131Z:9cc92045  gunnebo-slott  Bröllop
-  forfragan:2026-11-23T15:26:57.781Z:bccddbbd  svaneholms-slott  Bröllop
-  tips:2026-12-11T14:52:08.260Z:be9be078  rottneros-herrgard  En rundtur som saknas
-  forslag:2026-12-12T11:26:31.072Z:be96ca66    Bröllop
-  forfragan:2026-12-18T18:56:23.537Z:c774c319  drottningskars-kastell  Bröllop
+# 2026-12-28T12:57:28Z api GET /accounts/{account}/r2/buckets ;; api GET /accounts/{account}/storage/kv/namespaces ;; api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT name, sql FROM sqlite_master; SELECT COUNT(*) AS n FROM users; SELECT castle, status FROM memberships; SELECT castle, status FROM profiles"}
+>> api GET /accounts/{account}/r2/buckets
+{
+ "buckets": []
+}
+>> api GET /accounts/{account}/storage/kv/namespaces
+[
+ {
+  "id": "24b726539b4e40cda5dd28eeec38eac2",
+  "title": "slottsregistret-formular",
+  "supports_url_encoding": true
+ },
+ {
+  "id": "27c019d9653a48b5b8402de25da9ded3",
+  "title": "siegel-utkast-besok",
+  "supports_url_encoding": true
+ },
+ {
+  "id": "f89300a3bafd42d9a34876c13e94b363",
+  "title": "svenskakyrkor-formular",
+  "supports_url_encoding": true
+ }
+]
+>> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT name, sql FROM sqlite_master; SELECT COUNT(*) AS n FROM users; SELECT castle, status FROM memberships; SELECT castle, status FROM profiles"}
+[
+ {
+  "results": [
+   {
+    "name": "_cf_KV",
+    "sql": "CREATE TABLE _cf_KV (\n        key TEXT PRIMARY KEY,\n        value BLOB\n      ) WITHOUT ROWID"
+   },
+   {
+    "name": "users",
+    "sql": "CREATE TABLE users ( id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, name TEXT, phone TEXT, created_at TEXT NOT NULL, last_login TEXT )"
+   },
+   {
+    "name": "sqlite_autoindex_users_1",
+    "sql": null
+   },
+   {
+    "name": "sqlite_autoindex_users_2",
+    "sql": null
+   },
+   {
+    "name": "memberships",
+    "sql": "CREATE TABLE memberships ( id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), castle TEXT NOT NULL, role TEXT, message TEXT, status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected', 'removed')), created_at TEXT NOT NULL, decided_at TEXT, UNIQUE (user_id, castle) )"
+   },
+   {
+    "name": "sqlite_autoindex_memberships_1",
+    "sql": null
+   },
+   {
+    "name": "sqlite_autoindex_memberships_2",
+    "sql": null
+   },
+   {
+    "name": "memberships_castle",
+    "sql": "CREATE INDEX memberships_castle ON memberships(castle)"
+   },
+   {
+    "name": "login_tokens",
+    "sql": "CREATE TABLE login_tokens ( token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), expires_at TEXT NOT NULL, used_at TEXT )"
+   },
+   {
+    "name": "sqlite_autoindex_login_tokens_1",
+    "sql": null
+   },
+   {
+    "name": "sessions",
+    "sql": "CREATE TABLE sessions ( id_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), created_at TEXT NOT NULL, expires_at TEXT NOT NULL )"
+   },
+   {
+    "name": "sqlite_autoindex_sessions_1",
+    "sql": null
+   },
+   {
+    "name": "profiles",
+    "sql": "CREATE TABLE profiles ( id TEXT PRIMARY KEY, castle TEXT NOT NULL, data TEXT NOT NULL, user_id TEXT NOT NULL REFERENCES users(id), status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected', 'replaced')), note TEXT, created_at TEXT NOT NULL, decided_at TEXT )"
+   },
+   {
+    "name": "sqlite_autoindex_profiles_1",
+    "sql": null
+   },
+   {
+    "name": "profiles_castle",
+    "sql": "CREATE INDEX profiles_castle ON profiles(castle, status)"
+   }
+  ],
+  "success": true,
+  "meta": {
+   "served_by": "v3-prod",
+   "served_by_region": "WEUR",
+   "served_by_colo": "AMS",
+   "served_by_primary": true,
+   "timings": {
+    "sql_duration_ms": 0.4729
+   },
+   "duration": 0.4729,
+   "changes": 0,
+   "last_row_id": 0,
+   "changed_db": false,
+   "size_after": 69632,
+   "rows_read": 15,
+   "rows_written": 0,
+   "total_attempts": 1
+  }
+ },
+ {
+  "results": [
+   {
+    "n": 1
+   }
+  ],
+  "success": true,
+  "meta": {
+   "served_by": "v3-prod",
+   "served_by_region": "WEUR",
+   "served_by_colo": "AMS",
+   "served_by_primary": true,
+   "timings": {
+    "sql_duration_ms": 0.2807
+   },
+   "duration": 0.2807,
+   "changes": 0,
+   "last_row_id": 0,
+   "changed_db": false,
+   "size_after": 69632,
+   "rows_read": 1,
+   "rows_written": 0,
+   "total_attempts": 1
+  }
+ },
+ {
+  "results": [],
+  "success": true,
+  "meta": {
+   "served_by": "v3-prod",
+   "served_by_region": "WEUR",
+   "served_by_colo": "AMS",
+   "served_by_primary": true,
+   "timings": {
+    "sql_duration_ms": 0.2683
+   },
+   "duration": 0.2683,
+   "changes": 0,
+   "last_row_id": 0,
+   "changed_db": false,
+   "size_after": 69632,
+   "rows_read": 1,
+   "rows_written": 0,
+   "total_attempts": 1
+  }
+ },
+ {
+  "results": [],
+  "success": true,
+  "meta": {
+   "served_by": "v3-prod",
+   "served_by_region": "WEUR",
+   "served_by_colo": "AMS",
+   "served_by_primary": true,
+   "timings": {
+    "sql_duration_ms": 0.3171
+   },
+   "duration": 0.3171,
+   "changes": 0,
+   "last_row_id": 0,
+   "changed_db": false,
+   "size_after": 69632,
+   "rows_read": 1,
+   "rows_written": 0,
+   "total_attempts": 1
+  }
+ }
+]
