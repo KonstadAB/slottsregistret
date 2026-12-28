@@ -374,7 +374,7 @@ många söker "var ligger X", "vem äger X", "X öppettider" och korsord ("slott
 - Förhandsgranskat på granska-slottsregistret.konstadab.workers.dev 10 dec (Löfstad, Vegeholm, Gripsholm, Kärnan).
 - Öppettider har vi inte (de ändras per säsong) – nästa steg vore att läsa dem från slottens webbplatser.
 
-## 28 dec: slotten lägger in bilder, antal och länkar själva (byggt, visas för Daniel före publicering)
+## 28 dec: slotten lägger in bilder, antal och länkar själva (publicerat 28 dec efter Daniels ja)
 - Bakgrund: Kastellet Bed & Breakfast (Vaxholm) ska bjudas in att sköta sidan om Vaxholms kastell som första riktiga test. Daniel vill att
   slotten själva ansvarar för bilder och uppgifter. Finns flera verksamheter på ett slott ska den som driver boendet ha kontot.
 - **Bilder**: högst 12 per slott, minst 800 px. Webbläsaren förminskar till 2000 och 800 px (JPEG, platsuppgifter i filen följer inte med),
