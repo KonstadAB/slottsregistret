@@ -17,7 +17,8 @@ const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site-data.json'), 
   for (const c of data.castles) {
     const p = prof[c.slug];
     if (!p || typeof p !== 'object') continue;
-    c.profile = { text: p.text || '', booking: p.booking || '', phone: p.phone || '', email: p.email || '', open: p.open || '', approved: p.approved || '' };
+    c.profile = { text: p.text || '', booking: p.booking || '', phone: p.phone || '', email: p.email || '', open: p.open || '', approved: p.approved || '',
+      links: p.links || [], images: p.images || [], hero: !!p.hero };
     if (p.website) c.website = p.website;
     if (Array.isArray(p.offers)) c.offers = [...new Set([...c.offers.filter(o => !OFFERS.has(o)), ...p.offers.filter(o => OFFERS.has(o))])].sort();
   }
@@ -35,6 +36,28 @@ const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site-data.json'), 
   const f = path.join(ROOT, 'data/praktiskt.json');
   const pr = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
   for (const c of data.castles) if (pr[c.id]) c.practical = pr[c.id];
+}
+
+// Antal rum, bäddar och gäster som slottet självt har skrivit i sitt konto går före det vi har läst på webbplatsen. Ett fält som
+// slottet har tömt visas inte. Är talet detsamma behålls vår utförligare text (t.ex. "18 på slottet, 9 i slottsvillan").
+{
+  const f = path.join(ROOT, 'data/slottsprofiler.json');
+  const prof = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
+  for (const c of data.castles) {
+    const p = prof[c.slug];
+    if (!p || !('rooms' in p)) continue;
+    const pr = c.practical = { ...c.practical }, cap = c.capacity = { ...c.capacity };
+    for (const [from, to, unit] of [['rooms', 'rum', 'rum'], ['beds', 'baddar', 'bäddar']]) {
+      if (!p[from]) delete pr[to];
+      else if (!pr[to] || pr[to].value !== p[from]) { pr[to] = { value: p[from], text: `${p[from]} ${p[from] === 1 && unit === 'bäddar' ? 'bädd' : unit}` }; pr.own = true; }
+    }
+    for (const [from, to] of [['party', 'fest'], ['meeting', 'konferens']]) {
+      if (!p[from]) cap[to] = cap[to + 'Text'] = null;
+      else if (cap[to] !== p[from]) { cap[to] = p[from]; cap[to + 'Text'] = `Upp till ${p[from]} gäster`; pr.own = true; }
+    }
+    if (!cap.fest && !cap.konferens && !cap.mingel) delete c.capacity;
+    if (!Object.keys(pr).length) delete c.practical;
+  }
 }
 
 // När erbjudandena senast kontrollerades mot slottets egen webbplats (data/erbjudanden.json). Visas på slottssidan.
@@ -184,7 +207,8 @@ write('konto/index.html', T.account(S));
 write('konto/ansok/index.html', T.accountApply(S));
 write('konto/granska/index.html', T.accountReview(S));
 // Slotten för kontona (worker/konto.js): bara namn, slug, län och det som står på sidan i dag.
-write('data/konto-slott.json', JSON.stringify(data.castles.map(c => ({ slug: c.slug, name: c.name, lan: c.lan, offers: c.offers, website: c.website }))));
+write('data/konto-slott.json', JSON.stringify(data.castles.map(c => ({ slug: c.slug, name: c.name, lan: c.lan, offers: c.offers, website: c.website,
+  rooms: c.practical?.rum?.value, beds: c.practical?.baddar?.value, party: c.capacity?.fest || undefined, meeting: c.capacity?.konferens || undefined }))));
 write('tack/index.html', T.thanks(S));
 write('sok/index.html', T.searchPage(S));
 write('404.html', T.notFound(S));

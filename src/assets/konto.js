@@ -7,7 +7,10 @@
   var OFFER_NAMES = { 'bo-pa-slott': 'Boende', spa: 'Spa', konferens: 'Konferens', 'brollop-och-fest': 'Bröllop och fest',
     'restaurang-och-kafe': 'Restaurang eller kafé', besok: 'Öppet för besök', 'park-och-tradgard': 'Park eller trädgård' };
   var ERR = { email: 'Kontrollera e-postadressen.', required: 'Fyll i de obligatoriska fälten.', castle: 'Välj slottet i listan. Saknas det? Skriv till kontakt@slottsregistret.se.',
-    limit: 'Du har skickat flera gånger på kort tid. Vänta en minut och försök igen.', soon: 'Kontona öppnar inom kort.' };
+    limit: 'Du har skickat flera gånger på kort tid. Vänta en minut och försök igen.', soon: 'Kontona öppnar inom kort.',
+    rights: 'Kryssa i att ni har rätt att använda bilderna.', images: 'Någon av bilderna gick inte att hitta. Ladda om sidan och försök igen.', uploading: 'Vänta tills bilderna har laddats upp.', links: 'Fyll i både text och adress för varje länk.', stale: 'Slottet har skickat in en nyare version. Ladda om sidan.' };
+  var IMG_ERR = { type: 'går inte att läsa. Spara den som JPG och försök igen.', small: 'är för liten. Bilden behöver vara minst 800 pixlar på långsidan.', big: 'är för stor.',
+    many: 'fick inte plats. Ta bort någon bild först.', limit: 'fick vänta. Försök igen om en minut.', login: 'gick inte att ladda upp, för ni har loggats ut. Logga in igen.' };
 
   function el(tag, attrs, kids) {
     var e = document.createElement(tag);
@@ -32,10 +35,105 @@
     return d;
   }
   function errorAfter(form, j) {
-    var p = form.querySelector('.form-msg') || form.appendChild(el('p', { class: 'form-msg', role: 'alert' }));
+    var p = form.querySelector(':scope > .form-msg') || form.appendChild(el('p', { class: 'form-msg', role: 'alert' }));
     p.textContent = ERR[j && j.error] || 'Det gick inte just nu. Försök igen om en stund, eller mejla kontakt@slottsregistret.se.';
     p.hidden = false;
   }
+  // Skapar en etikett och ett fält.
+  function field(slug, name, label, attrs) {
+    var id = name + '-' + slug;
+    return [el('label', { for: id, text: label }), el('input', Object.assign({ id: id, name: name }, attrs))];
+  }
+
+  // Förminskar en bild i webbläsaren. Då går uppladdningen fort, och uppgifter i filen (t.ex. var den togs) följer inte med.
+  function shrink(bmp, max) {
+    var k = Math.min(1, max / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(bmp.width * k)); c.height = Math.max(1, Math.round(bmp.height * k));
+    var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    x.imageSmoothingQuality = 'high'; x.drawImage(bmp, 0, 0, c.width, c.height);
+    return new Promise(function (ok, no) { c.toBlob(function (b) { if (b) ok(b); else no('type'); }, 'image/jpeg', .85); });
+  }
+  function uploadImage(slug, file) {
+    return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function () { throw 'type'; }).then(function (bmp) {
+      if (Math.max(bmp.width, bmp.height) < 800) throw 'small';
+      return Promise.all([shrink(bmp, 2000), shrink(bmp, 800)]);
+    }).then(function (b) {
+      var d = new FormData();
+      d.append('slott', slug); d.append('stor', b[0], 'stor.jpg'); d.append('liten', b[1], 'liten.jpg');
+      return fetch('/api/konto/bild', { method: 'POST', body: d, credentials: 'same-origin', headers: { accept: 'application/json' } });
+    }).then(function (r) { return r.json(); }).then(function (j) { if (!j.success) throw j.error; return j.image; });
+  }
+
+  // Bilderna i slottets formulär: ladda upp, ordna, bildtext, fotograf. Returnerar rutan och en funktion som ger det som ska skickas in.
+  function imageBox(slug, base, max) {
+    var images = (base.images || []).slice(), busy = 0;
+    var ul = el('ul', { class: 'img-edit' }), info = el('p', { class: 'form-msg', role: 'status', hidden: true });
+    var pick = el('input', { type: 'file', id: 'bilder-' + slug, accept: 'image/jpeg,image/png,image/webp', multiple: true, class: 'visually-hidden' });
+    var btn = el('label', { for: 'bilder-' + slug, class: 'btn btn-ghost', text: 'Välj bilder' });
+    var rights = el('input', { type: 'checkbox', checked: images.length > 0 }), hero = el('input', { type: 'checkbox', checked: images.length ? !!base.hero : true });
+    var more = el('div', { class: 'img-more' }, [
+      el('label', { class: 'check' }, [hero, el('span', { text: 'Visa den första bilden överst på sidan (liggande bild fungerar bäst)' })]),
+      el('label', { class: 'check' }, [rights, el('span', { text: 'Vi har rätt att använda bilderna och låter Slottsregistret visa dem. Personer som syns tydligt har sagt ja till det.' })]),
+    ]);
+    function draw() {
+      ul.textContent = '';
+      images.forEach(function (im, i) {
+        function txt(key, label, ph) {
+          var inp = el('input', { type: 'text', maxlength: key === 'caption' ? 160 : 80, value: im[key] || '', placeholder: ph, 'aria-label': label + ', bild ' + (i + 1) });
+          inp.addEventListener('input', function () { im[key] = inp.value; });
+          return inp;
+        }
+        function act(text, on, off) { var b = el('button', { type: 'button', class: 'linkbtn', text: text, disabled: off, 'aria-label': text + ', bild ' + (i + 1) }); b.addEventListener('click', on); return b; }
+        function move(d) { return function () { images.splice(i + d, 0, images.splice(i, 1)[0]); draw(); }; }
+        ul.appendChild(el('li', {}, [
+          el('img', { src: '/slottsbilder/' + im.id + '-s.jpg', alt: im.caption || 'Bild ' + (i + 1), width: im.w, height: im.h }),
+          el('div', {}, [txt('caption', 'Bildtext', 'Bildtext, t.ex. Rum med utsikt mot vattnet'), txt('credit', 'Fotograf', 'Fotograf, om namnet ska stå med'),
+            el('p', { class: 'img-actions' }, [act('Flytta upp', move(-1), i === 0), act('Flytta ner', move(1), i === images.length - 1),
+              act('Ta bort', function () { images.splice(i, 1); draw(); })])]),
+        ]));
+      });
+      more.hidden = !images.length;
+    }
+    function say(t) { info.textContent = t; info.hidden = !t; }
+    pick.addEventListener('change', function () {
+      var files = [].slice.call(pick.files), wrong = []; pick.value = '';
+      var room = max - images.length; if (files.length > room) { wrong.push('Högst ' + max + ' bilder får plats.'); files = files.slice(0, Math.max(0, room)); }
+      var fresh = false, n = 0; busy++;
+      files.reduce(function (p, f) {
+        return p.then(function () { n++; say('Laddar upp bild ' + n + ' av ' + files.length + ' …'); return uploadImage(slug, f); })
+          .then(function (im) { images.push({ id: im.id, w: im.w, h: im.h, caption: '', credit: '' }); fresh = true; draw(); },
+            function (e) { wrong.push(f.name + ' ' + (IMG_ERR[e] || (e === 'image' ? IMG_ERR.type : 'gick inte att ladda upp. Försök igen.'))); });
+      }, Promise.resolve()).then(function () {
+        busy--; if (fresh) rights.checked = false; // intyget gäller de bilder som finns när man kryssar i
+        say(wrong.concat(fresh ? ['Glöm inte att skicka för granskning längst ner.'] : []).join(' '));
+      });
+    });
+    draw();
+    return {
+      node: el('fieldset', { class: 'img-box' }, [el('legend', { text: 'Bilder (högst ' + max + ')' }),
+        el('p', { class: 'small', text: 'Visas på slottets sida. Den första bilden är viktigast.' }), ul, el('p', { class: 'img-pick' }, [pick, btn]), info, more]),
+      busy: function () { return busy > 0; }, focusRights: function () { rights.focus(); },
+      data: function () { return { images: images.map(function (i) { return { id: i.id, caption: i.caption, credit: i.credit }; }), rights: rights.checked, hero: hero.checked }; },
+    };
+  }
+
+  // Länkar med egen text, t.ex. till en besöksguide eller båttider. En tom rad finns alltid tills taket är nått.
+  function linkBox(slug, links, max) {
+    var box = el('fieldset', { class: 'link-box' }, [el('legend', { text: 'Fler länkar (frivilligt, högst ' + max + ')' }),
+      el('p', { class: 'small', text: 'Till exempel en besöksguide, båttider eller menyn.' })]);
+    function row(l) {
+      if (box.querySelectorAll('.link-row').length >= max) return;
+      var n = box.querySelectorAll('.link-row').length + 1;
+      var r = el('div', { class: 'link-row' }, [el('input', { type: 'text', maxlength: 80, value: l.label || '', placeholder: 'Text, t.ex. Båtar hit', 'aria-label': 'Länktext ' + n }),
+        el('input', { type: 'url', value: l.url || '', placeholder: 'https://', 'aria-label': 'Länkadress ' + n })]);
+      r.addEventListener('input', function () { if (r === box.lastElementChild) row({}); });
+      box.appendChild(r);
+    }
+    links.concat([{}]).forEach(row);
+    return { node: box, data: function () { return [].map.call(box.querySelectorAll('.link-row'), function (r) { return { label: r.children[0].value, url: r.children[1].value }; })
+      .filter(function (l) { return l.label.trim() || l.url.trim(); }); } };
+  }
+
   function onSubmit(form, fn) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -80,13 +178,18 @@
       el('button', { class: 'linkbtn', type: 'button', 'data-logout': true, text: 'Logga ut' })]));
     if (j.user.admin) v.appendChild(el('p', {}, [el('a', { href: '/konto/granska/', class: 'btn btn-ghost', text: 'Granska ansökningar och ändringar' })]));
     if (!j.castles.length) v.appendChild(el('p', { text: 'Inga slott är kopplade till kontot än.' }));
-    j.castles.forEach(function (c) { v.appendChild(castleForm(c, j.offers)); });
+    j.castles.forEach(function (c) { v.appendChild(castleForm(c, j.offers, j.max)); });
     v.querySelector('[data-logout]').addEventListener('click', function () { api('logga-ut', {}).then(function () { location.href = '/konto/'; }); });
   }
 
-  function castleForm(c, offers) {
-    var base = (c.latest && c.latest.status === 'pending' ? c.latest.data : null) || (c.live && c.live.data) || {
-      text: '', offers: (c.current.offers || []).filter(function (o) { return offers.indexOf(o) >= 0; }), website: c.current.website || '', booking: '', phone: '', email: '', open: '' };
+  function castleForm(c, offers, max) {
+    // Nekade ändringar ligger kvar i formuläret, så att slottet kan rätta dem i stället för att börja om.
+    var base = (c.latest && (c.latest.status === 'pending' || c.latest.status === 'rejected') ? c.latest.data : null) || (c.live && c.live.data) || {
+      text: '', offers: (c.current.offers || []).filter(function (o) { return offers.indexOf(o) >= 0; }), website: c.current.website || '', booking: '', phone: '', email: '', open: '',
+      rooms: c.current.rooms, beds: c.current.beds, party: c.current.party, meeting: c.current.meeting };
+    var approved = c.membership === 'approved', images = approved && imageBox(c.slug, base, max.images), links = linkBox(c.slug, base.links || [], max.links);
+    var num = { type: 'number', min: 1, max: 99999, inputmode: 'numeric' };
+    function number(name, label) { return el('div', {}, field(c.slug, name, label, Object.assign({}, num, { value: base[name] || '' }))); }
     var status = c.membership !== 'approved' ? 'Ansökan väntar på att godkännas.'
       : c.latest && c.latest.status === 'pending' ? 'Era senaste ändringar väntar på granskning. Ni kan fortsätta ändra.'
       : c.latest && c.latest.status === 'rejected' ? 'De senaste ändringarna godkändes inte' + (c.latest.note ? ': ' + c.latest.note : '.')
@@ -99,17 +202,34 @@
       el('fieldset', {}, [el('legend', { text: 'Det här erbjuder ni' })].concat(offers.map(function (o) {
         return el('label', {}, [el('input', { type: 'checkbox', name: 'offers', value: o, checked: base.offers.indexOf(o) >= 0 }), ' ' + OFFER_NAMES[o]]);
       }))),
+      images && images.node,
+      el('fieldset', { class: 'num-box' }, [el('legend', { text: 'Så många får plats (frivilligt)' }),
+        el('p', { class: 'small', text: 'Antal gäster visas när ni har kryssat i bröllop och fest eller konferens ovan.' }),
+        el('div', { class: 'num-row' }, [number('rooms', 'Rum'), number('beds', 'Bäddar'), number('party', 'Gäster, bröllop och fest'), number('meeting', 'Gäster, konferens')])]),
       el('label', { for: 'w-' + c.slug, text: 'Webbplats' }), el('input', { id: 'w-' + c.slug, name: 'website', type: 'url', placeholder: 'https://', value: base.website || '' }),
       el('label', { for: 'b-' + c.slug, text: 'Länk till bokning (frivilligt)' }), el('input', { id: 'b-' + c.slug, name: 'booking', type: 'url', placeholder: 'https://', value: base.booking || '' }),
       el('label', { for: 'p-' + c.slug, text: 'Telefon för gäster (frivilligt)' }), el('input', { id: 'p-' + c.slug, name: 'phone', type: 'tel', value: base.phone || '' }),
       el('label', { for: 'e-' + c.slug, text: 'E-post för gäster (frivilligt)' }), el('input', { id: 'e-' + c.slug, name: 'email', type: 'email', value: base.email || '' }),
       el('label', { for: 'o-' + c.slug, text: 'Säsong och öppet (frivilligt)' }), el('input', { id: 'o-' + c.slug, name: 'open', maxlength: 400, placeholder: 't.ex. Visningar maj–september, i övrigt efter bokning', value: base.open || '' }),
+      links.node,
       el('input', { type: 'hidden', name: 'slott', value: c.slug }),
       el('button', { class: 'btn btn-gold', type: 'submit', disabled: c.membership !== 'approved', text: 'Skicka för granskning' }),
     ]);
     form.querySelector('textarea').value = base.text || '';
     onSubmit(form, function (d) {
-      return api('profil', d).then(function (j) { if (j.success) form.querySelector('.note').textContent = 'Tack! Ändringarna väntar på granskning. Ni får gärna fortsätta ändra.'; return j; });
+      if (images && images.busy()) return Promise.resolve({ success: false, error: 'uploading' });
+      d.links = links.data();
+      if (d.links.some(function (l) { return !l.label.trim() || !l.url.trim(); })) return Promise.resolve({ success: false, error: 'links' });
+      if (images) Object.assign(d, images.data());
+      if (d.images && d.images.length && !d.rights) { images.focusRights(); return Promise.resolve({ success: false, error: 'rights' }); }
+      return api('profil', d).then(function (j) {
+        if (j.success) {
+          var note = form.querySelector('.note'); note.textContent = 'Tack! Ändringarna väntar på granskning. Ni får gärna fortsätta ändra.';
+          var old = form.querySelector(':scope > .form-msg'); if (old) old.hidden = true;
+          note.scrollIntoView({ block: 'center' });
+        }
+        return j;
+      });
     });
     return form;
   }
@@ -134,17 +254,25 @@
       j.profiles.forEach(function (p) {
         var d = p.data, cur = p.current || {};
         var rows = [['Text', d.text], ['Erbjuder', d.offers.map(function (o) { return OFFER_NAMES[o]; }).join(', ') + (cur.offers ? '  (i dag: ' + cur.offers.filter(function (o) { return OFFER_NAMES[o]; }).map(function (o) { return OFFER_NAMES[o]; }).join(', ') + ')' : '')],
-          ['Webbplats', d.website + (cur.website && cur.website !== d.website ? '  (i dag: ' + cur.website + ')' : '')], ['Bokning', d.booking], ['Telefon', d.phone], ['E-post', d.email], ['Öppet', d.open]];
+          ['Webbplats', d.website + (cur.website && cur.website !== d.website ? '  (i dag: ' + cur.website + ')' : '')], ['Bokning', d.booking], ['Telefon', d.phone], ['E-post', d.email], ['Öppet', d.open],
+          ['Rum', num(d, cur, 'rooms')], ['Bäddar', num(d, cur, 'beds')], ['Gäster, bröllop och fest', num(d, cur, 'party')], ['Gäster, konferens', num(d, cur, 'meeting')],
+          ['Länkar', (d.links || []).map(function (l) { return l.label + ': ' + l.url; }).join('\n')]];
+        var pics = d.images || [];
         v.appendChild(el('div', { class: 'review' }, [
           el('h3', {}, [el('a', { href: '/slott/' + p.castle + '/', text: p.castleName })]),
           el('p', { class: 'small', text: 'Från ' + (p.name || p.email) + ', ' + p.created_at.slice(0, 16).replace('T', ' ') }),
           el('dl', { class: 'facts' }, rows.filter(function (r) { return r[1]; }).map(function (r) { return el('div', {}, [el('dt', { text: r[0] }), el('dd', { text: r[1] })]); })),
+          pics.length ? el('p', { class: 'small', text: 'Bilder (' + pics.length + ')' + (d.hero ? ', den första visas överst på sidan' : '') + '. ' + (p.name || p.email) + ' har intygat att slottet har rätt att använda dem.' }) : null,
+          pics.length ? el('ul', { class: 'review-imgs' }, pics.map(function (i) { return el('li', {}, [
+            el('a', { href: '/slottsbilder/' + i.id + '-l.jpg', target: '_blank', rel: 'noopener' }, [el('img', { src: '/slottsbilder/' + i.id + '-s.jpg', alt: i.caption || 'Bild', loading: 'lazy' })]),
+            el('small', { text: [i.caption, i.credit && 'Foto: ' + i.credit].filter(Boolean).join(' · ') })]); })) : null,
           decide('profil', p.id, true),
         ]));
       });
       show('granska');
     });
   }
+  function num(d, cur, k) { return d[k] ? d[k] + (cur[k] && cur[k] !== d[k] ? '  (i dag: ' + cur[k] + ')' : '') : cur[k] ? 'tas bort  (i dag: ' + cur[k] + ')' : ''; }
   function decide(typ, id, note) {
     var box = el('p', { class: 'actions' });
     var input = note ? el('input', { placeholder: 'Kommentar vid nej (visas för slottet)', class: 'review-note' }) : null;
@@ -153,7 +281,7 @@
       btn.addEventListener('click', function () {
         btn.disabled = true;
         api('granska', { typ: typ, id: id, beslut: b[0], note: input ? input.value : '' }).then(function (j) {
-          box.textContent = j.success ? (b[0] === 'ja' ? 'Godkänd.' : 'Nekad.') : 'Det gick inte. Försök igen.';
+          box.textContent = j.success ? (b[0] === 'ja' ? 'Godkänd.' : 'Nekad.') : ERR[j.error] || 'Det gick inte. Försök igen.';
         });
       });
       box.appendChild(btn);

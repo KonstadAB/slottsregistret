@@ -4,9 +4,10 @@
 // - /tiles/z/x/y.png hämtar kartplattor från OpenStreetMap åt besökaren (se tiles nedan).
 // - /api/skicka tar emot formulären (se forms.js).
 // - /api/konto/… och /api/profiler.json: konton för slotten (se konto.js).
+// - /slottsbilder/<id>-l.jpg och -s.jpg: bilder som slotten själva har laddat upp (se konto.js).
 // - Allt annat hämtas bland filerna i dist/, där _headers, _redirects och 404-sidorna gäller som vanligt.
 import { handleForm } from './forms.js';
-import { handleKonto } from './konto.js';
+import { handleKonto, handleBild } from './konto.js';
 
 const COMMONS = 'https://upload.wikimedia.org/wikipedia/commons/';
 const UA = 'slottsregistret.se/1.0 (https://slottsregistret.se/; kontakt@slottsregistret.se)';
@@ -81,6 +82,7 @@ export default {
     if (url.pathname.startsWith('/api/konto/') || url.pathname === '/api/profiler.json') return handleKonto(request, env, ctx);
     const read = request.method === 'GET' || request.method === 'HEAD';
     if (read && url.pathname.startsWith('/img/')) return commons(request, url, ctx);
+    if (read && url.pathname.startsWith('/slottsbilder/')) return handleBild(request, env, ctx);
     if (read && url.pathname.startsWith('/tiles/')) return tiles(request, url, ctx);
     const res = await env.ASSETS.fetch(request);
     // Testadressen (*.workers.dev) visar samma sidor som slottsregistret.se; den ska aldrig hamna i Google.

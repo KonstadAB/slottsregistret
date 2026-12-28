@@ -1,4 +1,3 @@
-/slott/lofstad-slott/
-/slott/vegeholms-slott/
-/slott/gripsholms-slott/
-/slott/karnan/
+/konto/ansok/?slott=vaxholms-kastell
+/slott/vaxholms-kastell/
+/integritet/

@@ -19,9 +19,13 @@
     { "name": "MAIL", "destination_address": "daniel@konstad.se" },
     { "name": "EMAIL" }
   ],
-  // Konton för slotten (worker/konto.js). Tabellerna skapades 3 nov 2026 från migrations/0001_konton.sql.
+  // Konton för slotten (worker/konto.js). Tabellerna skapades 3 nov 2026 från migrations/0001_konton.sql,
+  // tabellen images 28 dec 2026 från migrations/0002_bilder.sql.
   "d1_databases": [{ "binding": "DB", "database_name": "slottsregistret", "database_id": "9c9bc08f-b808-44e7-b8a9-975232cdef40" }],
+  // Slottens egna bilder (worker/konto.js).
+  "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "slottsregistret-bilder" }],
   "vars": { "MAIL_TO": "daniel@konstad.se", "ADMIN_EMAILS": "daniel@konstad.se" },
-  "ratelimits": [{ "name": "FORM_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }],
+  "ratelimits": [{ "name": "FORM_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } },
+    { "name": "IMAGE_LIMIT", "namespace_id": "1003", "simple": { "limit": 40, "period": 60 } }],
   "observability": { "enabled": true }
 }

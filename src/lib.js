@@ -6,7 +6,9 @@ const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 
 // Bilder från Wikimedia Commons hämtas via sajtens egen adress (/img/..., se worker/index.js), så att besökaren
 // bara pratar med slottsregistret.se. Standardbredder: 250, 500, 960, 1280.
+// Slottets egen bild (img.own, uppladdad i kontot) finns i två storlekar: 800 och 2000 px.
 function commonsImage(img, width) {
+  if (img && img.own) return `/slottsbilder/${img.own}-${width <= 800 ? 's' : 'l'}.jpg`;
   if (!img || !img.path) return null;
   const name = img.path.split('/').pop();
   if (img.w && img.w <= width) return `/img/${img.path}`;

@@ -374,3 +374,15 @@ många söker "var ligger X", "vem äger X", "X öppettider" och korsord ("slott
 - Förhandsgranskat på granska-slottsregistret.konstadab.workers.dev 10 dec (Löfstad, Vegeholm, Gripsholm, Kärnan).
 - Öppettider har vi inte (de ändras per säsong) – nästa steg vore att läsa dem från slottens webbplatser.
 
+## 28 dec: slotten lägger in bilder, antal och länkar själva (byggt, visas för Daniel före publicering)
+- Bakgrund: Kastellet Bed & Breakfast (Vaxholm) ska bjudas in att sköta sidan om Vaxholms kastell som första riktiga test. Daniel vill att
+  slotten själva ansvarar för bilder och uppgifter. Finns flera verksamheter på ett slott ska den som driver boendet ha kontot.
+- **Bilder**: högst 12 per slott, minst 800 px. Webbläsaren förminskar till 2000 och 800 px (JPEG, platsuppgifter i filen följer inte med),
+  `POST /api/konto/bild` sparar i R2-hinken `slottsregistret-bilder` (bindningen IMAGES). Tabellen `images` (migrations/0002_bilder.sql,
+  skapad via API:t) visar vem som laddade upp och vem som intygade rätten, och när. `/slottsbilder/<id>-l.jpg` och `-s.jpg` visas för andra
+  först när Daniel har godkänt. Borttagna bilder raderas efter tre dagar, uppladdade som aldrig skickas in efter 30 (`sweepImages`).
+- Slottet kan låta sin första bild ersätta Commons-bilden överst på sidan (liggande, minst 1200 px bred). Korten i listorna har kvar Commons.
+- **Nya fält**: rum, bäddar, gäster (fest och konferens) och högst fem länkar med egen text. Slottets tal går före
+  `praktiskt.json`/`kapacitet.json`. Spårning (utm_) tas bort ur länkarna.
+- Nekade ändringar ligger kvar i slottets formulär. Granskningen säger till om slottet har skickat in en nyare version.
+- Rättat samtidigt: raden "Slott i närheten" gjorde slottssidorna bredare än skärmen på mobil.

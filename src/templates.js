@@ -326,8 +326,10 @@ function capacityBox(c) {
   if (!rows.length) return '';
   const price = rows.some(r => r[0].startsWith('Pris'));
   const src = (c.capacity && c.capacity.source) || Object.values(c.practical || {}).find(x => x && x.source)?.source;
+  // Har slottet självt skrivit uppgifterna i sitt konto kommer de därifrån, inte från webbplatsen.
+  const own = c.practical && c.practical.own;
   return `<div class="inquiry-cap"><h3>${price ? 'Bra att veta' : 'Så många får plats'}</h3><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-      <p class="small">Enligt ${src ? `<a href="${esc(src)}" rel="nofollow noopener" target="_blank">slottets egen webbplats</a>` : 'slottets egen webbplats'}${price ? ' (november 2026). Priser och villkor kan ändras' : ''}.</p></div>`;
+      <p class="small">Enligt ${own ? 'slottet' : src ? `<a href="${esc(src)}" rel="nofollow noopener" target="_blank">slottets egen webbplats</a>` : 'slottets egen webbplats'}${price ? ' (november 2026). Priser och villkor kan ändras' : ''}.</p></div>`;
 }
 
 // Besökaren godkänner att vi vidarebefordrar uppgifterna (kryssrutan). Daniels interna regel gäller ändå: uppgifterna går till ett slott
@@ -457,7 +459,12 @@ function articleHtml(c, after1 = '') {
 // Det slottet själv har skrivit (via kontot, granskat innan det syns).
 function profileHtml(c) {
   const p = c.profile;
-  return `<div class="from-castle"><h3>Från slottet</h3>${p.text ? p.text.split(/\n\s*\n/).map(t => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`).join('') : ''}${p.open ? `<p><b>Säsong och öppet:</b> ${esc(p.open)}</p>` : ''}</div>`;
+  // Bilden som redan visas överst på sidan visas inte en gång till.
+  const top = topImage(c), imgs = p.images.filter(i => !(top && top.own === i.id));
+  return `<div class="from-castle"><h3>Från slottet</h3>${p.text ? p.text.split(/\n\s*\n/).map(t => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`).join('') : ''}${p.open ? `<p><b>Säsong och öppet:</b> ${esc(p.open)}</p>` : ''}${
+    p.links.length ? `<ul>${p.links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener" data-ev="Klick: slottets länk">${esc(l.label)}</a></li>`).join('')}</ul>` : ''}${
+    imgs.length ? `<ul class="castle-imgs">${imgs.map((i, n) => `<li><figure><a href="${commonsImage({ own: i.id }, 2000)}" target="_blank" rel="noopener"><img src="${commonsImage({ own: i.id }, 800)}" alt="${esc(i.caption || `${c.name}, bild ${n + 1}`)}" loading="lazy" decoding="async" width="${i.w}" height="${i.h}"></a>${
+      i.caption || i.credit ? `<figcaption>${esc(i.caption)}${i.credit ? `${i.caption ? ' ' : ''}<small>Foto: ${esc(i.credit)}</small>` : ''}</figcaption>` : ''}</figure></li>`).join('')}</ul>` : ''}</div>`;
 }
 
 // Sidans titel i Googles träfflista: namn, ort och det man oftast söker på (t.ex. "Tjolöholms slott i Kungsbacka – bröllop och konferens").
@@ -545,9 +552,18 @@ function julBox(S, c) {
 <p class="small">Enligt slottets egen webbplats ${svDate(S.jul.checked || '2026-12-01')}. <a href="${g.path}">Fler slott med julbord, julmarknad och nyår</a></p></div>`;
 }
 
+// Bilden överst på slottets sida: slottets egen om det har valt det och bilden är liggande och skarp nog, annars Commons-bilden.
+function topImage(c) {
+  const own = c.profile && c.profile.hero && c.profile.images[0];
+  return own && own.w >= 1200 && own.w > own.h ? { own: own.id, w: own.w, h: own.h, artist: own.credit || c.name } : c.image;
+}
+const imageCredit = im => im.own ? `Foto: ${esc(im.artist)}`
+  : `${im.artist ? `Foto: ${esc(im.artist)}` : 'Foto'}${im.license ? `, ${esc(im.license)}` : ''} · <a href="${esc(im.page || 'https://commons.wikimedia.org/wiki/File:' + im.file)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+
 function castle(S, c) {
-  const img = commonsImage(c.image, 1280), imgSm = commonsImage(c.image, 960);
-  const imgXl = c.image && c.image.w > 1920 ? commonsImage(c.image, 1920) : null;
+  const top = topImage(c);
+  const img = commonsImage(top, 1280), imgSm = commonsImage(top, 960);
+  const imgXl = top && !top.own && top.w > 1920 ? commonsImage(top, 1920) : null;
   const wiki = c.text ? [c.text] : wikiText(c.wiki && c.wiki.text);
   const co = S.countyBySlug.get(c.lanSlug);
   const offers = c.offers.map(o => S.catBySlug.get(o)).filter(Boolean);
@@ -566,7 +582,7 @@ function castle(S, c) {
   const directions = c.lat != null ? `https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lon}` : null;
   const offerCats = offers.filter(o => o.kind === 'offer');
   // Stor bild överst bara när bilden är skarp nog; annars bilden bredvid rubriken.
-  const big = !!(img && c.image.w >= 1000);
+  const big = !!(img && top.w >= 1000);
   const lead = leadKinds(c).length > 0, priv = c.open === 'Nej';
   const titleBlock = `<p class="kicker${big ? ' kicker-gold' : ''}"><span>${esc(c.type)} · ${esc(kommunLabel(c.kommun))}${priv ? ' · Privat bostad' : ''}</span></p>
     <h1>${esc(c.name)}</h1>
@@ -608,7 +624,7 @@ function castle(S, c) {
 </section>`;
   return layout(S, {
     title: castleTitle(c), description: metaDesc(desc, 160), path: castleURL(c),
-    image: commonsImage(c.image, 1280) || undefined,
+    image: img || undefined,
     scripts: [...(c.lat != null ? ['/assets/vendor/leaflet.js'] : []), '/assets/castle.js', '/assets/form.js'], bodyClass: (big ? 'overlay ' : '') + 'has-cta',
     jsonld: [crumbLd(S, [['/', 'Start'], [countyURL(co), co.full], [castleURL(c), c.name]]), {
       '@context': 'https://schema.org', '@type': ['LandmarksOrHistoricalBuildings', ...(c.open !== 'Nej' && (c.offers.includes('besok') || c.offers.includes('park-och-tradgard')) ? ['TouristAttraction'] : []), ...(leadKinds(c).length ? ['EventVenue'] : [])], name: c.name,
@@ -621,15 +637,15 @@ function castle(S, c) {
     }],
     body: `
 ${big ? `<header class="c-hero">
-  <img class="c-hero-img" src="${esc(img)}" srcset="${esc(imgSm)} 960w, ${esc(img)} 1280w${imgXl ? `, ${esc(imgXl)} 1920w` : ''}" sizes="(max-width: 700px) 250vw, 100vw" alt="${esc(c.name)}" fetchpriority="high">
+  <img class="c-hero-img" src="${esc(img)}" ${top.own ? '' : `srcset="${esc(imgSm)} 960w, ${esc(img)} 1280w${imgXl ? `, ${esc(imgXl)} 1920w` : ''}" `}sizes="(max-width: 700px) 250vw, 100vw" alt="${esc(c.name)}" fetchpriority="high">
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap c-hero-top">${crumbs([['/', 'Start'], [countyURL(co), co.full], [castleURL(c), c.name]])}</div>
   <div class="wrap c-hero-in">
     ${titleBlock}
   </div>
-  <p class="film-caption"><small>${c.image.artist ? `Foto: ${esc(c.image.artist)}` : 'Foto'}${c.image.license ? `, ${esc(c.image.license)}` : ''} · <a href="${esc(c.image.page || 'https://commons.wikimedia.org/wiki/File:' + c.image.file)}" target="_blank" rel="noopener">Wikimedia Commons</a></small></p>
+  <p class="film-caption"><small>${imageCredit(top)}</small></p>
 </header>` : `<div class="wrap">${crumbs([['/', 'Start'], [countyURL(co), co.full], [castleURL(c), c.name]])}</div>
-<header class="c-head"><div class="wrap c-head-in"><div>${titleBlock}</div>${img ? `<figure class="c-img"><img src="${esc(img)}" alt="${esc(c.name)}" fetchpriority="high"><figcaption>${c.image.artist ? `Foto: ${esc(c.image.artist)}` : 'Foto'}${c.image.license ? `, ${esc(c.image.license)}` : ''} · <a href="${esc(c.image.page || 'https://commons.wikimedia.org/wiki/File:' + c.image.file)}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>` : ''}</div></header>`}
+<header class="c-head"><div class="wrap c-head-in"><div>${titleBlock}</div>${img ? `<figure class="c-img"><img src="${esc(img)}" alt="${esc(c.name)}" fetchpriority="high"><figcaption>${imageCredit(top)}</figcaption></figure>` : ''}</div></header>`}
 ${tourBlock}
 <section class="c-body">
   <div class="wrap c-grid">
@@ -638,7 +654,7 @@ ${tourBlock}
       ${c.article ? articleHtml(c, nearStrip(S, c, near, km)) : `${wiki.length ? wiki.map(p => `<p>${esc(p)}</p>`).join('') : `<p>${esc(c.name)} är ${esc(c.type.toLowerCase())} i ${esc(kommunLabel(c.kommun))}.</p>`}
       ${c.wiki && !c.text ? `<p class="source">Text från <a href="https://sv.wikipedia.org/wiki/${encodeURIComponent(c.wiki.title.replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0).</p>` : ''}`}
       ${c.article ? '' : nearStrip(S, c, near, km)}
-      ${c.profile && (c.profile.text || c.profile.open) ? profileHtml(c) : ''}
+      ${c.profile && (c.profile.text || c.profile.open || c.profile.links.length || c.profile.images.length) ? profileHtml(c) : ''}
       ${julBox(S, c)}
       ${offerCats.length ? `<h3>Här kan du</h3><ul class="offer-list">${offerCats.map(o => `<li><a href="${catURL(o)}">${icon(o.slug)}<span>${esc(o.short)}</span></a></li>`).join('')}</ul>
       ${c.website ? `<p class="small checked">${c.checked ? `Vad du kan göra här kontrollerade vi mot slottets egen webbplats den ${svDate(c.checked)}. ` : ''}Kontrollera alltid öppettider, priser och bokning på <a href="${esc(c.website)}" target="_blank" rel="noopener" data-ev="Klick: slottets webbplats">slottets egen webbplats</a>.</p>` : ''}` : ''}
@@ -915,6 +931,8 @@ function privacy(S) {
 <p>Slottsregistret sätter inga egna kakor och använder ingen spårning för annonser.</p>
 <h2>Bilder och kartor</h2>
 <p>Bilder från Wikimedia Commons och kartplattor från OpenStreetMap hämtas via slottsregistret.se, så att Wikimedia och OpenStreetMap inte ser ditt besök.</p>
+<h2>Slottens egna bilder</h2>
+<p>Bilder under rubriken ”Från slottet” har slottet självt lagt in och intygat att det har rätt att använda. Vi sparar vem som laddade upp en bild och när. Vill du att en bild tas bort, skriv till <a href="mailto:${esc(S.config.contactEmail)}">${esc(S.config.contactEmail)}</a>.</p>
 <h2>Virtuella rundturer</h2>
 <p>En rundtur laddas först när du trycker på knappen för att starta den. Då hämtas den från leverantören (till exempel Google, Matterport eller Kuula), som kan sätta egna kakor enligt sina villkor. Att starta rundturen är ditt samtycke till det.</p>
 <h2>Formulär</h2>
@@ -957,7 +975,7 @@ function forCastles(S) {
     <ul class="benefits">
       <li>${TOUR_ICON}<h2>Visa slottet inifrån</h2><p>Har ni redan en rundtur visar vi den på ert slotts sida. Saknar ni en hjälper vi er att ta fram en, som ni också kan använda på er egen webbplats.</p></li>
       <li>${icon('brollop-och-fest')}<h2>Fler förfrågningar</h2><p>Den som redan har gått runt i festsalen eller konferensrummet hemifrån vet vad de bokar. Rundturen visar slottet innan visningen.</p></li>
-      <li>${icon('besok')}<h2>Rätt uppgifter</h2><p>Er egen text, vad ni erbjuder (boende, spa, konferens, bröllop, restaurang, visningar) och länk till er bokning. Kontot är gratis: <a href="/konto/ansok/">ansök om konto</a> och sköt sidan själva, eller <a href="/konto/">logga in</a>.</p></li>
+      <li>${icon('besok')}<h2>Rätt uppgifter</h2><p>Egna bilder, er egen text, vad ni erbjuder (boende, spa, konferens, bröllop, restaurang, visningar) och länk till er bokning. Kontot är gratis: <a href="/konto/ansok/">ansök om konto</a> och sköt sidan själva, eller <a href="/konto/">logga in</a>.</p></li>
     </ul>
   </div>
 </section>
@@ -1049,7 +1067,7 @@ function accountApply(S) {
   return accountPage(S, { title: 'Ansök om konto', path: '/konto/ansok/', body: `
 <p class="kicker kicker-gold"><span>För slott och slottsägare</span></p>
 <h1>Sköt ert slotts sida själva</h1>
-<p class="lead">Uppdatera texten, vad ni erbjuder och länken till er bokning. Vi kontrollerar att ni företräder slottet innan kontot öppnas, och vi tittar på ändringarna innan de syns.</p>
+<p class="lead">Lägg in egna bilder, skriv om slottet och håll koll på vad ni erbjuder, antal rum och länken till er bokning. Vi kontrollerar att ni företräder slottet innan kontot öppnas, och vi tittar på ändringarna innan de syns.</p>
 <form class="form account-form" data-action="ansok">
 ${castleSelect(S, true)}
 <label for="namn">Ditt namn</label><input id="namn" name="namn" required autocomplete="name">

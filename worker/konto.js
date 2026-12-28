@@ -5,6 +5,8 @@
 // - Slottet skickar in sina uppgifter; de syns på sajten först när Daniel har godkänt dem.
 // - /api/profiler.json visar de godkända uppgifterna (offentliga, de står ändå på sajten). Publiceringen hämtar dem
 //   till data/slottsprofiler.json och bygger om sajten (.github/workflows/publicera.yml).
+// - Bilder laddas upp en och en till R2 (bindningen IMAGES) och visas för andra först när Daniel har godkänt uppgifterna de
+//   hör till. Vem som intygade rätten till bilden, och när, sparas i tabellen images.
 // Databasen är D1 (bindningen DB, tabellerna i migrations/). Saknas bindningarna svarar allt "kommer snart".
 import { EmailMessage } from 'cloudflare:email';
 import { mime } from './forms.js';
@@ -15,6 +17,9 @@ const OFFERS = ['bo-pa-slott', 'spa', 'konferens', 'brollop-och-fest', 'restaura
 const DAY = 86400e3;
 const COOKIE = 'konto';
 const FROM = 'konto@slottsregistret.se';
+const MAX_IMAGES = 12;     // på slottets sida
+const MAX_STORED = 40;     // uppladdade per slott, även de som ännu inte har skickats in
+const MAX_LINKS = 5;
 
 const now = () => new Date().toISOString();
 const rid = () => crypto.randomUUID().replace(/-/g, '');
@@ -70,19 +75,92 @@ async function tellAdmin(env, subject, text) {
   await env.MAIL.send(new EmailMessage(from, env.MAIL_TO, mime({ from: `Slottsregistret.se <${from}>`, to: env.MAIL_TO, subject, text })));
 }
 
+const link = v => { const s = clean(v, 400); return /^https?:\/\/[^\s<>"]+\.[^\s<>"]+$/i.test(s) ? s : ''; };
+// Tar bort spårningen (utm_…) som ofta följer med när man kopierar en länk.
+function plainLink(v) {
+  const s = link(v);
+  if (!s || !/[?&]utm_/i.test(s)) return s;
+  try { const u = new URL(s); for (const k of [...u.searchParams.keys()]) if (/^utm_/i.test(k)) u.searchParams.delete(k); return u.toString(); } catch { return s; }
+}
+const count = v => { const s = String(v ?? '').replace(/\s/g, ''); return /^\d{1,5}$/.test(s) && +s > 0 ? +s : null; };
+const list = v => (Array.isArray(v) ? v : []);
+
 function cleanProfile(d) {
-  const url = v => { const s = clean(v, 400); return /^https?:\/\/[^\s<>"]+\.[^\s<>"]+$/i.test(s) ? s : ''; };
-  const p = {
+  return {
     text: clean(d.text, 3000),
     offers: [].concat(d.offers || []).map(String).filter(o => OFFERS.includes(o)),
-    website: url(d.website),
-    booking: url(d.booking),
+    website: plainLink(d.website),
+    booking: link(d.booking),
     phone: clean(d.phone, 40).replace(/[^\d +()-]/g, ''),
     email: EMAIL.test(clean(d.email, 200)) ? clean(d.email, 200).toLowerCase() : '',
     open: clean(d.open, 400),
+    rooms: count(d.rooms), beds: count(d.beds), party: count(d.party), meeting: count(d.meeting),
+    links: list(d.links).slice(0, MAX_LINKS).map(l => ({ label: clean(l && l.label, 80), url: plainLink(l && l.url) })).filter(l => l.label && l.url),
   };
-  return p;
 }
+
+// Bilderna i det som skickas in: bara bilder som är uppladdade för just det slottet. Måtten tas från databasen.
+async function cleanImages(env, castle, sent) {
+  const want = list(sent).slice(0, MAX_IMAGES).filter(i => i && IMAGE_ID.test(i.id));
+  if (!want.length) return [];
+  const { results } = await env.DB.prepare('SELECT id, w, h FROM images WHERE castle = ?').bind(castle).all();
+  const have = new Map(results.map(r => [r.id, r]));
+  const seen = new Set();
+  return want.filter(i => have.has(i.id) && !seen.has(i.id) && seen.add(i.id))
+    .map(i => ({ ...have.get(i.id), caption: clean(i.caption, 160), credit: clean(i.credit, 80) }));
+}
+
+// JPEG: kontrollerar filen och läser bredd och höjd ur den. Allt annat ger null.
+export function jpegSize(b) {
+  if (b.length < 100 || b[0] !== 0xff || b[1] !== 0xd8 || b[2] !== 0xff) return null;
+  for (let i = 2; i + 9 < b.length;) {
+    if (b[i] !== 0xff) return null;
+    const m = b[i + 1];
+    if (m === 0xff) { i++; continue; }
+    if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { h: b[i + 5] << 8 | b[i + 6], w: b[i + 7] << 8 | b[i + 8] };
+    i += 2 + (b[i + 2] << 8 | b[i + 3]);
+  }
+  return null;
+}
+const IMAGE_ID = /^[a-f0-9]{32}$/;
+const fileOf = (id, size) => `${id}-${size}.jpg`;
+
+// Tar bort bilder som inte längre används: borttagna från sidan för mer än tre dagar sedan (sidan byggs om varje natt),
+// eller uppladdade för mer än 30 dagar sedan utan att skickas in.
+async function sweepImages(env) {
+  const ago = d => new Date(Date.now() - d * DAY).toISOString();
+  const { results } = await env.DB.prepare(`SELECT id FROM images i WHERE ((status = 'gammal' AND decided_at < ?) OR (status = 'ny' AND created_at < ?))
+    AND NOT EXISTS (SELECT 1 FROM profiles p WHERE p.castle = i.castle AND p.status IN ('pending', 'approved') AND instr(p.data, i.id) > 0) LIMIT 50`)
+    .bind(ago(3), ago(30)).all();
+  if (!results.length) return;
+  await env.IMAGES.delete(results.flatMap(r => [fileOf(r.id, 'l'), fileOf(r.id, 's')]));
+  await env.DB.batch(results.map(r => env.DB.prepare('DELETE FROM images WHERE id = ?').bind(r.id)));
+}
+
+// /slottsbilder/<id>-l.jpg (stor) och -s.jpg (liten). En bild som inte är godkänd visas bara för slottet självt och Daniel.
+export async function handleBild(request, env, ctx) {
+  const gone = () => new Response('Not found', { status: 404, headers: { 'cache-control': 'no-store' } });
+  const url = new URL(request.url);
+  const m = url.pathname.match(/^\/slottsbilder\/([a-f0-9]{32})-([ls])\.jpg$/);
+  if (!m || !env.DB || !env.IMAGES) return gone();
+  const cache = caches.default, key = new Request(url.origin + url.pathname);
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  const row = await env.DB.prepare('SELECT castle, status FROM images WHERE id = ?').bind(m[1]).first();
+  if (!row) return gone();
+  const open = row.status !== 'ny';
+  if (!open) {
+    const me = await session(request, env);
+    if (!me || (!me.admin && !(await mayEdit(env, me, row.castle)))) return gone();
+  }
+  const file = await env.IMAGES.get(fileOf(m[1], m[2]));
+  if (!file) return gone();
+  const res = new Response(file.body, { headers: { 'content-type': 'image/jpeg', 'x-content-type-options': 'nosniff',
+    'cache-control': open ? 'public, max-age=86400' : 'private, no-store' } });
+  if (open && request.method === 'GET') ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
+}
+const mayEdit = (env, me, castle) => env.DB.prepare(`SELECT 1 FROM memberships WHERE user_id = ? AND castle = ? AND status = 'approved'`).bind(me.id, castle).first();
 
 export async function handleKonto(request, env, ctx) {
   try { return await konto(request, env, ctx); }
@@ -98,7 +176,7 @@ async function konto(request, env, ctx) {
   if (request.method === 'POST') {
     const origin = request.headers.get('origin');
     if (!origin || new URL(origin).host !== url.host) return fail(403, 'origin');
-    if (env.FORM_LIMIT) {
+    if (env.FORM_LIMIT && path !== '/api/konto/bild') { // bilderna kommer många på en gång och har en egen gräns
       const { success } = await env.FORM_LIMIT.limit({ key: 'konto:' + (request.headers.get('cf-connecting-ip') || 'okänd') });
       if (!success) return fail(429, 'limit');
     }
@@ -183,16 +261,44 @@ async function konto(request, env, ctx) {
       out.push({ slug: c.slug, name: c.name, current: c, membership: m.status,
         latest: latest && { ...latest, data: JSON.parse(latest.data) }, live: live && { ...live, data: JSON.parse(live.data) } });
     }
-    return json({ success: true, user: { email: me.email, name: me.name, admin: me.admin }, castles: out, offers: OFFERS });
+    return json({ success: true, user: { email: me.email, name: me.name, admin: me.admin }, castles: out, offers: OFFERS, max: { images: MAX_IMAGES, links: MAX_LINKS } });
+  }
+
+  // Ladda upp en bild (sidan har redan förminskat den och gjort en liten version). Den syns inte för andra än.
+  if (path === '/api/konto/bild' && request.method === 'POST') {
+    if (!env.IMAGES) return fail(503, 'server');
+    if (env.IMAGE_LIMIT && !(await env.IMAGE_LIMIT.limit({ key: me.id })).success) return fail(429, 'limit');
+    if (+(request.headers.get('content-length') || 0) > 6e6) return fail(413, 'big');
+    const d = await request.formData();
+    const castle = clean(d.get('slott'), 80), files = [d.get('stor'), d.get('liten')];
+    if (!all.has(castle) || (!me.admin && !(await mayEdit(env, me, castle)))) return fail(403, 'castle');
+    if (files.some(f => !f || typeof f === 'string')) return fail(400, 'image');
+    if (files[0].size > 4e6 || files[1].size > 1e6) return fail(413, 'big');
+    const [big, small] = await Promise.all(files.map(async f => new Uint8Array(await f.arrayBuffer())));
+    const size = jpegSize(big), sm = jpegSize(small);
+    if (!size || !sm || Math.max(size.w, size.h) > 2000 || Math.max(sm.w, sm.h) > 800) return fail(400, 'image');
+    if (Math.max(size.w, size.h) < 800) return fail(400, 'small');
+    ctx.waitUntil(sweepImages(env).catch(e => console.log('Bildstädning:', e.message)));
+    const { n } = await env.DB.prepare(`SELECT COUNT(*) AS n FROM images WHERE castle = ? AND status <> 'gammal'`).bind(castle).first();
+    if (n >= MAX_STORED) return fail(400, 'many');
+    const id = rid(), meta = { httpMetadata: { contentType: 'image/jpeg' } };
+    await Promise.all([env.IMAGES.put(fileOf(id, 'l'), big, meta), env.IMAGES.put(fileOf(id, 's'), small, meta)]);
+    await env.DB.prepare('INSERT INTO images (id, castle, user_id, w, h, bytes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind(id, castle, me.id, size.w, size.h, big.length + small.length, now()).run();
+    return json({ success: true, image: { id, ...size } });
   }
 
   // Skicka in slottets uppgifter (granskas innan de syns).
   if (path === '/api/konto/profil' && request.method === 'POST') {
     const d = await body(request);
     const castle = clean(d.slott, 80);
-    const m = await env.DB.prepare(`SELECT 1 FROM memberships WHERE user_id = ? AND castle = ? AND status = 'approved'`).bind(me.id, castle).first();
-    if (!m && !me.admin) return fail(403, 'castle');
+    if (!me.admin && !(await mayEdit(env, me, castle))) return fail(403, 'castle');
     const p = cleanProfile(d);
+    p.images = await cleanImages(env, castle, d.images);
+    if (p.images.length < list(d.images).length) return fail(400, 'images');
+    if (p.images.length && d.rights !== true) return fail(400, 'rights');
+    p.hero = p.images.length > 0 && d.hero === true;
+    if (p.images.length) await env.DB.batch(p.images.map(i => env.DB.prepare('UPDATE images SET rights_at = ?, rights_by = ? WHERE id = ? AND rights_at IS NULL').bind(now(), me.email, i.id)));
     await env.DB.batch([
       env.DB.prepare(`UPDATE profiles SET status = 'replaced', decided_at = ? WHERE castle = ? AND status = 'pending'`).bind(now(), castle),
       env.DB.prepare('INSERT INTO profiles (id, castle, data, user_id, created_at) VALUES (?, ?, ?, ?, ?)').bind(rid(), castle, JSON.stringify(p), me.id, now()),
@@ -229,9 +335,16 @@ async function konto(request, env, ctx) {
       if (d.typ === 'profil') {
         const p = await env.DB.prepare('SELECT * FROM profiles WHERE id = ?').bind(id).first();
         if (!p) return fail(404, 'missing');
+        if (p.status !== 'pending') return fail(409, 'stale'); // slottet har skickat in en nyare version
         const stmts = [env.DB.prepare('UPDATE profiles SET status = ?, note = ?, decided_at = ? WHERE id = ?').bind(yes ? 'approved' : 'rejected', clean(d.note, 500), now(), id)];
         if (yes) stmts.unshift(env.DB.prepare(`UPDATE profiles SET status = 'replaced' WHERE castle = ? AND status = 'approved'`).bind(p.castle));
+        if (yes) { // bilderna i den godkända versionen får visas, de som inte är med längre plockas bort
+          const ids = JSON.stringify((JSON.parse(p.data).images || []).map(i => i.id));
+          stmts.push(env.DB.prepare(`UPDATE images SET status = 'gammal', decided_at = ? WHERE castle = ? AND status = 'godkand' AND id NOT IN (SELECT value FROM json_each(?))`).bind(now(), p.castle, ids),
+            env.DB.prepare(`UPDATE images SET status = 'godkand', decided_at = ? WHERE castle = ? AND id IN (SELECT value FROM json_each(?))`).bind(now(), p.castle, ids));
+        }
         await env.DB.batch(stmts);
+        if (env.IMAGES) ctx.waitUntil(sweepImages(env).catch(e => console.log('Bildstädning:', e.message)));
         return json({ success: true });
       }
       return fail(400, 'typ');
