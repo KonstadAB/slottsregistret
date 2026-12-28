@@ -1,91 +1,16 @@
-# 2026-12-28T12:57:28Z api GET /accounts/{account}/r2/buckets ;; api GET /accounts/{account}/storage/kv/namespaces ;; api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT name, sql FROM sqlite_master; SELECT COUNT(*) AS n FROM users; SELECT castle, status FROM memberships; SELECT castle, status FROM profiles"}
->> api GET /accounts/{account}/r2/buckets
+# 2026-12-28T12:59:59Z api POST /accounts/{account}/r2/buckets {"name":"slottsregistret-bilder","locationHint":"weur"} ;; api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "CREATE TABLE IF NOT EXISTS images ( id TEXT PRIMARY KEY, castle TEXT NOT NULL, user_id TEXT NOT NULL REFERENCES users(id), w INTEGER NOT NULL, h INTEGER NOT NULL, bytes INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'ny', rights_at TEXT, rights_by TEXT, created_at TEXT NOT NULL, decided_at TEXT ); CREATE INDEX IF NOT EXISTS images_castle ON images(castle, status)"}
+>> api POST /accounts/{account}/r2/buckets {"name":"slottsregistret-bilder","locationHint":"weur"}
 {
- "buckets": []
+ "name": "slottsregistret-bilder",
+ "creation_date": "2026-12-28T12:59:59.794Z",
+ "location": "WEUR",
+ "storage_class": "Standard",
+ "jurisdiction": "default"
 }
->> api GET /accounts/{account}/storage/kv/namespaces
+>> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "CREATE TABLE IF NOT EXISTS images ( id TEXT PRIMARY KEY, castle TEXT NOT NULL, user_id TEXT NOT NULL REFERENCES users(id), w INTEGER NOT NULL, h INTEGER NOT NULL, bytes INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'ny', rights_at TEXT, rights_by TEXT, created_at TEXT NOT NULL, decided_at TEXT ); CREATE INDEX IF NOT EXISTS images_castle ON images(castle, status)"}
 [
  {
-  "id": "24b726539b4e40cda5dd28eeec38eac2",
-  "title": "slottsregistret-formular",
-  "supports_url_encoding": true
- },
- {
-  "id": "27c019d9653a48b5b8402de25da9ded3",
-  "title": "siegel-utkast-besok",
-  "supports_url_encoding": true
- },
- {
-  "id": "f89300a3bafd42d9a34876c13e94b363",
-  "title": "svenskakyrkor-formular",
-  "supports_url_encoding": true
- }
-]
->> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT name, sql FROM sqlite_master; SELECT COUNT(*) AS n FROM users; SELECT castle, status FROM memberships; SELECT castle, status FROM profiles"}
-[
- {
-  "results": [
-   {
-    "name": "_cf_KV",
-    "sql": "CREATE TABLE _cf_KV (\n        key TEXT PRIMARY KEY,\n        value BLOB\n      ) WITHOUT ROWID"
-   },
-   {
-    "name": "users",
-    "sql": "CREATE TABLE users ( id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, name TEXT, phone TEXT, created_at TEXT NOT NULL, last_login TEXT )"
-   },
-   {
-    "name": "sqlite_autoindex_users_1",
-    "sql": null
-   },
-   {
-    "name": "sqlite_autoindex_users_2",
-    "sql": null
-   },
-   {
-    "name": "memberships",
-    "sql": "CREATE TABLE memberships ( id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), castle TEXT NOT NULL, role TEXT, message TEXT, status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected', 'removed')), created_at TEXT NOT NULL, decided_at TEXT, UNIQUE (user_id, castle) )"
-   },
-   {
-    "name": "sqlite_autoindex_memberships_1",
-    "sql": null
-   },
-   {
-    "name": "sqlite_autoindex_memberships_2",
-    "sql": null
-   },
-   {
-    "name": "memberships_castle",
-    "sql": "CREATE INDEX memberships_castle ON memberships(castle)"
-   },
-   {
-    "name": "login_tokens",
-    "sql": "CREATE TABLE login_tokens ( token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), expires_at TEXT NOT NULL, used_at TEXT )"
-   },
-   {
-    "name": "sqlite_autoindex_login_tokens_1",
-    "sql": null
-   },
-   {
-    "name": "sessions",
-    "sql": "CREATE TABLE sessions ( id_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), created_at TEXT NOT NULL, expires_at TEXT NOT NULL )"
-   },
-   {
-    "name": "sqlite_autoindex_sessions_1",
-    "sql": null
-   },
-   {
-    "name": "profiles",
-    "sql": "CREATE TABLE profiles ( id TEXT PRIMARY KEY, castle TEXT NOT NULL, data TEXT NOT NULL, user_id TEXT NOT NULL REFERENCES users(id), status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected', 'replaced')), note TEXT, created_at TEXT NOT NULL, decided_at TEXT )"
-   },
-   {
-    "name": "sqlite_autoindex_profiles_1",
-    "sql": null
-   },
-   {
-    "name": "profiles_castle",
-    "sql": "CREATE INDEX profiles_castle ON profiles(castle, status)"
-   }
-  ],
+  "results": [],
   "success": true,
   "meta": {
    "served_by": "v3-prod",
@@ -93,40 +18,15 @@
    "served_by_colo": "AMS",
    "served_by_primary": true,
    "timings": {
-    "sql_duration_ms": 0.4729
+    "sql_duration_ms": 1.1367
    },
-   "duration": 0.4729,
+   "duration": 1.1367,
    "changes": 0,
    "last_row_id": 0,
-   "changed_db": false,
-   "size_after": 69632,
-   "rows_read": 15,
-   "rows_written": 0,
-   "total_attempts": 1
-  }
- },
- {
-  "results": [
-   {
-    "n": 1
-   }
-  ],
-  "success": true,
-  "meta": {
-   "served_by": "v3-prod",
-   "served_by_region": "WEUR",
-   "served_by_colo": "AMS",
-   "served_by_primary": true,
-   "timings": {
-    "sql_duration_ms": 0.2807
-   },
-   "duration": 0.2807,
-   "changes": 0,
-   "last_row_id": 0,
-   "changed_db": false,
-   "size_after": 69632,
+   "changed_db": true,
+   "size_after": 77824,
    "rows_read": 1,
-   "rows_written": 0,
+   "rows_written": 3,
    "total_attempts": 1
   }
  },
@@ -139,36 +39,15 @@
    "served_by_colo": "AMS",
    "served_by_primary": true,
    "timings": {
-    "sql_duration_ms": 0.2683
+    "sql_duration_ms": 0.1598
    },
-   "duration": 0.2683,
+   "duration": 0.1598,
    "changes": 0,
    "last_row_id": 0,
-   "changed_db": false,
-   "size_after": 69632,
-   "rows_read": 1,
-   "rows_written": 0,
-   "total_attempts": 1
-  }
- },
- {
-  "results": [],
-  "success": true,
-  "meta": {
-   "served_by": "v3-prod",
-   "served_by_region": "WEUR",
-   "served_by_colo": "AMS",
-   "served_by_primary": true,
-   "timings": {
-    "sql_duration_ms": 0.3171
-   },
-   "duration": 0.3171,
-   "changes": 0,
-   "last_row_id": 0,
-   "changed_db": false,
-   "size_after": 69632,
-   "rows_read": 1,
-   "rows_written": 0,
+   "changed_db": true,
+   "size_after": 81920,
+   "rows_read": 2,
+   "rows_written": 1,
    "total_attempts": 1
   }
  }
