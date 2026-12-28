@@ -8,7 +8,6 @@
     'restaurang-och-kafe': 'Restaurang eller kafé', besok: 'Öppet för besök', 'park-och-tradgard': 'Park eller trädgård' };
   var ERR = { email: 'Kontrollera e-postadressen.', required: 'Fyll i de obligatoriska fälten.', castle: 'Välj slottet i listan. Saknas det? Skriv till kontakt@slottsregistret.se.',
     limit: 'Du har skickat flera gånger på kort tid. Vänta en minut och försök igen.', soon: 'Kontona öppnar inom kort.',
-    contact: 'Skriv inte telefonnummer, e-post eller webbadresser i texterna. Webbplatsen fyller ni i i sitt eget fält.',
     rights: 'Kryssa i att ni har rätt att använda bilderna.', images: 'Någon av bilderna gick inte att hitta. Ladda om sidan och försök igen.', uploading: 'Vänta tills bilderna har laddats upp.', links: 'Fyll i både text och adress för varje länk.', stale: 'Slottet har skickat in en nyare version. Ladda om sidan.' };
   var IMG_ERR = { type: 'går inte att läsa. Spara den som JPG och försök igen.', small: 'är för liten. Bilden behöver vara minst 800 pixlar på långsidan.', big: 'är för stor.',
     many: 'fick inte plats. Ta bort någon bild först.', limit: 'fick vänta. Försök igen om en minut.', login: 'gick inte att ladda upp, för ni har loggats ut. Logga in igen.' };
@@ -209,8 +208,8 @@
         el('p', { class: 'small', text: 'Antal gäster visas när ni har kryssat i bröllop och fest eller konferens ovan.' }),
         el('div', { class: 'num-row' }, [number('rooms', 'Rum'), number('beds', 'Bäddar'), number('party', 'Gäster, bröllop och fest'), number('meeting', 'Gäster, konferens')])]),
       el('label', { for: 'w-' + c.slug, text: 'Webbplats' }), el('input', { id: 'w-' + c.slug, name: 'website', type: 'url', placeholder: 'https://', value: base.website || '' }),
+      el('label', { for: 'p-' + c.slug, text: 'Telefon, huvudnummer (frivilligt)' }), el('input', { id: 'p-' + c.slug, name: 'phone', type: 'tel', value: base.phone || '' }),
       c.direct && el('div', { class: 'direct' }, [el('label', { for: 'b-' + c.slug, text: 'Länk till bokning (frivilligt)' }), el('input', { id: 'b-' + c.slug, name: 'booking', type: 'url', placeholder: 'https://', value: base.booking || '' }),
-      el('label', { for: 'p-' + c.slug, text: 'Telefon för gäster (frivilligt)' }), el('input', { id: 'p-' + c.slug, name: 'phone', type: 'tel', value: base.phone || '' }),
       el('label', { for: 'e-' + c.slug, text: 'E-post för gäster (frivilligt)' }), el('input', { id: 'e-' + c.slug, name: 'email', type: 'email', value: base.email || '' })]),
       el('label', { for: 'o-' + c.slug, text: 'Säsong och öppet (frivilligt)' }), el('input', { id: 'o-' + c.slug, name: 'open', maxlength: 400, placeholder: 't.ex. Visningar maj–september, i övrigt efter bokning', value: base.open || '' }),
       links.node,
@@ -255,34 +254,44 @@
       if (!j.profiles.length) v.appendChild(el('p', { text: 'Inga just nu.' }));
       j.profiles.forEach(function (p) {
         var d = p.data, cur = p.current || {};
-        var rows = [['Text', d.text], ['Erbjuder', d.offers.map(function (o) { return OFFER_NAMES[o]; }).join(', ') + (cur.offers ? '  (i dag: ' + cur.offers.filter(function (o) { return OFFER_NAMES[o]; }).map(function (o) { return OFFER_NAMES[o]; }).join(', ') + ')' : '')],
-          ['Webbplats', d.website + (cur.website && cur.website !== d.website ? '  (i dag: ' + cur.website + ')' : '')], ['Bokning', d.booking], ['Telefon', d.phone], ['E-post', d.email], ['Öppet', d.open],
+        // Texterna går att ändra innan man godkänner. Kontaktuppgifter i dem påpekas, så att de inte slinker med av misstag.
+        var edit = {}, texts = [['text', 'Text', 6], ['open', 'Säsong och öppet', 2]].filter(function (t) { return d[t[0]]; }).map(function (t) {
+          edit[t[0]] = el('textarea', { id: t[0] + '-' + p.id, rows: t[2] }); edit[t[0]].value = d[t[0]];
+          return el('div', { class: 'review-text' }, [el('label', { for: t[0] + '-' + p.id, text: t[1] + ' (går att ändra innan du godkänner)' }), edit[t[0]],
+            hasContact(d[t[0]]) ? el('p', { class: 'note note-warn', text: 'Texten innehåller telefonnummer, e-post eller webbadress.' }) : null]);
+        });
+        var rows = [['Erbjuder', d.offers.map(function (o) { return OFFER_NAMES[o]; }).join(', ') + (cur.offers ? '  (i dag: ' + cur.offers.filter(function (o) { return OFFER_NAMES[o]; }).map(function (o) { return OFFER_NAMES[o]; }).join(', ') + ')' : '')],
+          ['Webbplats', d.website + (cur.website && cur.website !== d.website ? '  (i dag: ' + cur.website + ')' : '')], ['Bokning', d.booking], ['Telefon', d.phone], ['E-post', d.email],
           ['Rum', num(d, cur, 'rooms')], ['Bäddar', num(d, cur, 'beds')], ['Gäster, bröllop och fest', num(d, cur, 'party')], ['Gäster, konferens', num(d, cur, 'meeting')],
           ['Länkar', (d.links || []).map(function (l) { return l.label + ': ' + l.url; }).join('\n')]];
         var pics = d.images || [];
         v.appendChild(el('div', { class: 'review' }, [
           el('h3', {}, [el('a', { href: '/slott/' + p.castle + '/', text: p.castleName })]),
           el('p', { class: 'small', text: 'Från ' + (p.name || p.email) + ', ' + p.created_at.slice(0, 16).replace('T', ' ') }),
+          el('div', {}, texts),
           el('dl', { class: 'facts' }, rows.filter(function (r) { return r[1]; }).map(function (r) { return el('div', {}, [el('dt', { text: r[0] }), el('dd', { text: r[1] })]); })),
           pics.length ? el('p', { class: 'small', text: 'Bilder (' + pics.length + ')' + (d.hero ? ', den första visas överst på sidan' : '') + '. ' + (p.name || p.email) + ' har intygat att slottet har rätt att använda dem.' }) : null,
           pics.length ? el('ul', { class: 'review-imgs' }, pics.map(function (i) { return el('li', {}, [
             el('a', { href: '/slottsbilder/' + i.id + '-l.jpg', target: '_blank', rel: 'noopener' }, [el('img', { src: '/slottsbilder/' + i.id + '-s.jpg', alt: i.caption || 'Bild', loading: 'lazy' })]),
             el('small', { text: [i.caption, i.credit && 'Foto: ' + i.credit].filter(Boolean).join(' · ') })]); })) : null,
-          decide('profil', p.id, true),
+          decide('profil', p.id, true, function () { var o = {}; Object.keys(edit).forEach(function (k) { o[k] = edit[k].value; }); return o; }),
         ]));
       });
       show('granska');
     });
   }
   function num(d, cur, k) { return d[k] ? d[k] + (cur[k] && cur[k] !== d[k] ? '  (i dag: ' + cur[k] + ')' : '') : cur[k] ? 'tas bort  (i dag: ' + cur[k] + ')' : ''; }
-  function decide(typ, id, note) {
+  function hasContact(t) {
+    return /[^\s@]+@[^\s@]+\.[a-z]{2,}|https?:\/\/|\bwww\.|(?:\+46|\b0)[\s()-]*\d(?:[\s-]?\d){6,9}\b/i.test(t) || /[a-zåäö0-9-]\.(se|com|nu|net|org|eu)\b/.test(t);
+  }
+  function decide(typ, id, note, extra) {
     var box = el('p', { class: 'actions' });
     var input = note ? el('input', { placeholder: 'Kommentar vid nej (visas för slottet)', class: 'review-note' }) : null;
     [['ja', 'Godkänn', 'btn btn-gold'], ['nej', 'Neka', 'btn btn-ghost']].forEach(function (b) {
       var btn = el('button', { type: 'button', class: b[2], text: b[1] });
       btn.addEventListener('click', function () {
         btn.disabled = true;
-        api('granska', { typ: typ, id: id, beslut: b[0], note: input ? input.value : '' }).then(function (j) {
+        api('granska', Object.assign({ typ: typ, id: id, beslut: b[0], note: input ? input.value : '' }, extra ? extra() : {})).then(function (j) {
           box.textContent = j.success ? (b[0] === 'ja' ? 'Godkänd.' : 'Nekad.') : ERR[j.error] || 'Det gick inte. Försök igen.';
         });
       });

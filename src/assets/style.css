@@ -490,6 +490,9 @@ body .leaflet-tooltip { font: 600 .85rem var(--sans); color: var(--ink); border:
 .review { margin: 18px 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; }
 .review h3 { margin-top: 0; }
 .review .facts dd { font: 400 1rem/1.5 var(--sans); white-space: pre-wrap; }
+.review-text { margin: 12px 0; }
+.review-text label { font-weight: 500; }
+.review-text textarea { width: 100%; margin-top: 6px; padding: .75em .95em; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; background: #fff; }
 .review-note { margin-left: 8px; min-width: 260px; }
 
 /* Slottets egna bilder, antal och länkar (28 dec) */

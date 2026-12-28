@@ -20,8 +20,8 @@ const FROM = 'konto@slottsregistret.se';
 const MAX_IMAGES = 12;     // på slottets sida
 const MAX_STORED = 40;     // uppladdade per slott, även de som ännu inte har skickats in
 const MAX_LINKS = 5;
-// Slott som får visa bokningsknapp, telefon och e-post till gäster. Daniel 28 dec 2026: det ingår inte i gratiskontot, för då går
-// gästerna förbi oss. Lägg till slottets slug här när det finns en överenskommelse.
+// Slott som får visa bokningsknapp och e-post till gäster. Daniel 28 dec 2026: det ingår inte i gratiskontot, för då går
+// gästerna förbi oss. Huvudnumret (växeln) får alla visa, så att ingen upplever att vi gör det svårt att nå slottet. Lägg till slottets slug här när det finns en överenskommelse.
 const DIRECT = [];
 
 const now = () => new Date().toISOString();
@@ -88,17 +88,13 @@ function plainLink(v) {
 const count = v => { const s = String(v ?? '').replace(/\s/g, ''); return /^\d{1,5}$/.test(s) && +s > 0 ? +s : null; };
 const list = v => (Array.isArray(v) ? v : []);
 
-// E-post, webbadress eller telefonnummer i en löptext.
-const CONTACT = /[^\s@]+@[^\s@]+\.[a-z]{2,}|https?:\/\/|\bwww\.|(?:\+46|\b0)[\s()-]*\d(?:[\s-]?\d){6,9}\b/i;
-const DOMAIN = /[a-zåäö0-9-]\.(se|com|nu|net|org|eu)\b/;
-
 function cleanProfile(d, direct) {
   return {
     text: clean(d.text, 3000),
     offers: [].concat(d.offers || []).map(String).filter(o => OFFERS.includes(o)),
     website: plainLink(d.website),
     booking: direct ? link(d.booking) : '',
-    phone: direct ? clean(d.phone, 40).replace(/[^\d +()-]/g, '') : '',
+    phone: clean(d.phone, 40).replace(/[^\d +()-]/g, ''),
     email: direct && EMAIL.test(clean(d.email, 200)) ? clean(d.email, 200).toLowerCase() : '',
     open: clean(d.open, 400),
     rooms: count(d.rooms), beds: count(d.beds), party: count(d.party), meeting: count(d.meeting),
@@ -303,8 +299,7 @@ async function konto(request, env, ctx) {
     const d = await body(request);
     const castle = clean(d.slott, 80);
     if (!me.admin && !(await mayEdit(env, me, castle))) return fail(403, 'castle');
-    const direct = DIRECT.includes(castle), p = cleanProfile(d, direct);
-    if (!direct && [p.text, p.open, ...p.links.map(l => l.label), ...list(d.images).map(i => i && i.caption)].some(t => CONTACT.test(t || '') || DOMAIN.test(t || ''))) return fail(400, 'contact');
+    const p = cleanProfile(d, DIRECT.includes(castle));
     p.images = await cleanImages(env, castle, d.images);
     if (p.images.length < list(d.images).length) return fail(400, 'images');
     if (p.images.length && d.rights !== true) return fail(400, 'rights');
@@ -347,10 +342,13 @@ async function konto(request, env, ctx) {
         const p = await env.DB.prepare('SELECT * FROM profiles WHERE id = ?').bind(id).first();
         if (!p) return fail(404, 'missing');
         if (p.status !== 'pending') return fail(409, 'stale'); // slottet har skickat in en nyare version
-        const stmts = [env.DB.prepare('UPDATE profiles SET status = ?, note = ?, decided_at = ? WHERE id = ?').bind(yes ? 'approved' : 'rejected', clean(d.note, 500), now(), id)];
+        // Daniel kan ändra i texterna (t.ex. ta bort ett telefonnummer) innan han godkänner.
+        const data = JSON.parse(p.data);
+        if (yes) for (const [k, max] of [['text', 3000], ['open', 400]]) if (typeof d[k] === 'string') data[k] = clean(d[k], max);
+        const stmts = [env.DB.prepare('UPDATE profiles SET status = ?, note = ?, decided_at = ?, data = ? WHERE id = ?').bind(yes ? 'approved' : 'rejected', clean(d.note, 500), now(), JSON.stringify(data), id)];
         if (yes) stmts.unshift(env.DB.prepare(`UPDATE profiles SET status = 'replaced' WHERE castle = ? AND status = 'approved'`).bind(p.castle));
         if (yes) { // bilderna i den godkända versionen får visas, de som inte är med längre plockas bort
-          const ids = JSON.stringify((JSON.parse(p.data).images || []).map(i => i.id));
+          const ids = JSON.stringify((data.images || []).map(i => i.id));
           stmts.push(env.DB.prepare(`UPDATE images SET status = 'gammal', decided_at = ? WHERE castle = ? AND status = 'godkand' AND id NOT IN (SELECT value FROM json_each(?))`).bind(now(), p.castle, ids),
             env.DB.prepare(`UPDATE images SET status = 'godkand', decided_at = ? WHERE castle = ? AND id IN (SELECT value FROM json_each(?))`).bind(now(), p.castle, ids));
         }
