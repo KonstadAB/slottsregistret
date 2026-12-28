@@ -1,4 +1,2 @@
 /konto/ansok/?slott=vaxholms-kastell
-/slott/vaxholms-kastell/
-/integritet/
-/konto/
+/for-slott/

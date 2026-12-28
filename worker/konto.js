@@ -20,6 +20,9 @@ const FROM = 'konto@slottsregistret.se';
 const MAX_IMAGES = 12;     // på slottets sida
 const MAX_STORED = 40;     // uppladdade per slott, även de som ännu inte har skickats in
 const MAX_LINKS = 5;
+// Slott som får visa bokningsknapp, telefon och e-post till gäster. Daniel 28 dec 2026: det ingår inte i gratiskontot, för då går
+// gästerna förbi oss. Lägg till slottets slug här när det finns en överenskommelse.
+const DIRECT = [];
 
 const now = () => new Date().toISOString();
 const rid = () => crypto.randomUUID().replace(/-/g, '');
@@ -85,14 +88,18 @@ function plainLink(v) {
 const count = v => { const s = String(v ?? '').replace(/\s/g, ''); return /^\d{1,5}$/.test(s) && +s > 0 ? +s : null; };
 const list = v => (Array.isArray(v) ? v : []);
 
-function cleanProfile(d) {
+// E-post, webbadress eller telefonnummer i en löptext.
+const CONTACT = /[^\s@]+@[^\s@]+\.[a-z]{2,}|https?:\/\/|\bwww\.|(?:\+46|\b0)[\s()-]*\d(?:[\s-]?\d){6,9}\b/i;
+const DOMAIN = /[a-zåäö0-9-]\.(se|com|nu|net|org|eu)\b/;
+
+function cleanProfile(d, direct) {
   return {
     text: clean(d.text, 3000),
     offers: [].concat(d.offers || []).map(String).filter(o => OFFERS.includes(o)),
     website: plainLink(d.website),
-    booking: link(d.booking),
-    phone: clean(d.phone, 40).replace(/[^\d +()-]/g, ''),
-    email: EMAIL.test(clean(d.email, 200)) ? clean(d.email, 200).toLowerCase() : '',
+    booking: direct ? link(d.booking) : '',
+    phone: direct ? clean(d.phone, 40).replace(/[^\d +()-]/g, '') : '',
+    email: direct && EMAIL.test(clean(d.email, 200)) ? clean(d.email, 200).toLowerCase() : '',
     open: clean(d.open, 400),
     rooms: count(d.rooms), beds: count(d.beds), party: count(d.party), meeting: count(d.meeting),
     links: list(d.links).slice(0, MAX_LINKS).map(l => ({ label: clean(l && l.label, 80), url: plainLink(l && l.url) })).filter(l => l.label && l.url),
@@ -261,7 +268,7 @@ async function konto(request, env, ctx) {
       const c = all.get(m.castle) || { slug: m.castle, name: m.castle };
       const latest = await env.DB.prepare('SELECT data, status, note, created_at FROM profiles WHERE castle = ? ORDER BY created_at DESC LIMIT 1').bind(m.castle).first();
       const live = await env.DB.prepare(`SELECT data, decided_at FROM profiles WHERE castle = ? AND status = 'approved' ORDER BY decided_at DESC LIMIT 1`).bind(m.castle).first();
-      out.push({ slug: c.slug, name: c.name, current: c, membership: m.status,
+      out.push({ slug: c.slug, name: c.name, current: c, membership: m.status, direct: DIRECT.includes(c.slug),
         latest: latest && { ...latest, data: JSON.parse(latest.data) }, live: live && { ...live, data: JSON.parse(live.data) } });
     }
     return json({ success: true, user: { email: me.email, name: me.name, admin: me.admin }, castles: out, offers: OFFERS, max: { images: MAX_IMAGES, links: MAX_LINKS } });
@@ -296,7 +303,8 @@ async function konto(request, env, ctx) {
     const d = await body(request);
     const castle = clean(d.slott, 80);
     if (!me.admin && !(await mayEdit(env, me, castle))) return fail(403, 'castle');
-    const p = cleanProfile(d);
+    const direct = DIRECT.includes(castle), p = cleanProfile(d, direct);
+    if (!direct && [p.text, p.open, ...p.links.map(l => l.label), ...list(d.images).map(i => i && i.caption)].some(t => CONTACT.test(t || '') || DOMAIN.test(t || ''))) return fail(400, 'contact');
     p.images = await cleanImages(env, castle, d.images);
     if (p.images.length < list(d.images).length) return fail(400, 'images');
     if (p.images.length && d.rights !== true) return fail(400, 'rights');

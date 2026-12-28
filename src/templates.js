@@ -975,7 +975,7 @@ function forCastles(S) {
     <ul class="benefits">
       <li>${TOUR_ICON}<h2>Visa slottet inifrån</h2><p>Har ni redan en rundtur visar vi den på ert slotts sida. Saknar ni en hjälper vi er att ta fram en, som ni också kan använda på er egen webbplats.</p></li>
       <li>${icon('brollop-och-fest')}<h2>Fler förfrågningar</h2><p>Den som redan har gått runt i festsalen eller konferensrummet hemifrån vet vad de bokar. Rundturen visar slottet innan visningen.</p></li>
-      <li>${icon('besok')}<h2>Rätt uppgifter</h2><p>Egna bilder, er egen text, vad ni erbjuder (boende, spa, konferens, bröllop, restaurang, visningar) och länk till er bokning. Kontot är gratis: <a href="/konto/ansok/">ansök om konto</a> och sköt sidan själva, eller <a href="/konto/">logga in</a>.</p></li>
+      <li>${icon('besok')}<h2>Rätt uppgifter</h2><p>Egna bilder, er egen text, vad ni erbjuder (boende, spa, konferens, bröllop, restaurang, visningar) och hur många som får plats. Kontot är gratis: <a href="/konto/ansok/">ansök om konto</a> och sköt sidan själva, eller <a href="/konto/">logga in</a>.</p></li>
     </ul>
   </div>
 </section>
@@ -1067,7 +1067,7 @@ function accountApply(S) {
   return accountPage(S, { title: 'Ansök om konto', path: '/konto/ansok/', body: `
 <p class="kicker kicker-gold"><span>För slott och slottsägare</span></p>
 <h1>Sköt ert slotts sida själva</h1>
-<p class="lead">Lägg in egna bilder, skriv om slottet och håll koll på vad ni erbjuder, antal rum och länken till er bokning. Vi kontrollerar att ni företräder slottet innan kontot öppnas, och vi tittar på ändringarna innan de syns.</p>
+<p class="lead">Lägg in egna bilder, skriv om slottet och håll koll på vad ni erbjuder och hur många som får plats. Vi kontrollerar att ni företräder slottet innan kontot öppnas, och vi tittar på ändringarna innan de syns.</p>
 <form class="form account-form" data-action="ansok">
 ${castleSelect(S, true)}
 <label for="namn">Ditt namn</label><input id="namn" name="namn" required autocomplete="name">

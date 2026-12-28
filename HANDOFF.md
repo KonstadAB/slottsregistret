@@ -387,3 +387,7 @@ många söker "var ligger X", "vem äger X", "X öppettider" och korsord ("slott
 - Nekade ändringar ligger kvar i slottets formulär. Granskningen säger till om slottet har skickat in en nyare version.
 - Rättat samtidigt: raden "Slott i närheten" gjorde slottssidorna bredare än skärmen på mobil.
 - Daniel (administratör) kan öppna och ändra vilket slott som helst med `/konto/?slott=<slug>`.
+- Daniel provade kontot i förhandsversionen 28 dec: fungerar. **Hans beslut: gästerna ska inte enkelt kunna kontakta eller boka hos slottet
+  direkt.** Bokningsknapp, telefon och e-post ingår därför inte i gratiskontot (servern tar bort dem, och kontaktuppgifter i texterna stoppas).
+  Slott med överenskommelse läggs i `DIRECT` i worker/konto.js. Bilder och grundläggande uppgifter ska alltid vara gratis; vad som ska kosta är
+  inte bestämt. Webbplatsen visas som förut i faktarutan.

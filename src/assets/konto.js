@@ -8,6 +8,7 @@
     'restaurang-och-kafe': 'Restaurang eller kafé', besok: 'Öppet för besök', 'park-och-tradgard': 'Park eller trädgård' };
   var ERR = { email: 'Kontrollera e-postadressen.', required: 'Fyll i de obligatoriska fälten.', castle: 'Välj slottet i listan. Saknas det? Skriv till kontakt@slottsregistret.se.',
     limit: 'Du har skickat flera gånger på kort tid. Vänta en minut och försök igen.', soon: 'Kontona öppnar inom kort.',
+    contact: 'Skriv inte telefonnummer, e-post eller webbadresser i texterna. Webbplatsen fyller ni i i sitt eget fält.',
     rights: 'Kryssa i att ni har rätt att använda bilderna.', images: 'Någon av bilderna gick inte att hitta. Ladda om sidan och försök igen.', uploading: 'Vänta tills bilderna har laddats upp.', links: 'Fyll i både text och adress för varje länk.', stale: 'Slottet har skickat in en nyare version. Ladda om sidan.' };
   var IMG_ERR = { type: 'går inte att läsa. Spara den som JPG och försök igen.', small: 'är för liten. Bilden behöver vara minst 800 pixlar på långsidan.', big: 'är för stor.',
     many: 'fick inte plats. Ta bort någon bild först.', limit: 'fick vänta. Försök igen om en minut.', login: 'gick inte att ladda upp, för ni har loggats ut. Logga in igen.' };
@@ -120,7 +121,7 @@
   // Länkar med egen text, t.ex. till en besöksguide eller båttider. En tom rad finns alltid tills taket är nått.
   function linkBox(slug, links, max) {
     var box = el('fieldset', { class: 'link-box' }, [el('legend', { text: 'Fler länkar (frivilligt, högst ' + max + ')' }),
-      el('p', { class: 'small', text: 'Till exempel en besöksguide, båttider eller menyn.' })]);
+      el('p', { class: 'small', text: 'Till exempel en besöksguide, båttider eller menyn. Länkar till bokning tar vi inte med.' })]);
     function row(l) {
       if (box.querySelectorAll('.link-row').length >= max) return;
       var n = box.querySelectorAll('.link-row').length + 1;
@@ -208,9 +209,9 @@
         el('p', { class: 'small', text: 'Antal gäster visas när ni har kryssat i bröllop och fest eller konferens ovan.' }),
         el('div', { class: 'num-row' }, [number('rooms', 'Rum'), number('beds', 'Bäddar'), number('party', 'Gäster, bröllop och fest'), number('meeting', 'Gäster, konferens')])]),
       el('label', { for: 'w-' + c.slug, text: 'Webbplats' }), el('input', { id: 'w-' + c.slug, name: 'website', type: 'url', placeholder: 'https://', value: base.website || '' }),
-      el('label', { for: 'b-' + c.slug, text: 'Länk till bokning (frivilligt)' }), el('input', { id: 'b-' + c.slug, name: 'booking', type: 'url', placeholder: 'https://', value: base.booking || '' }),
+      c.direct && el('div', { class: 'direct' }, [el('label', { for: 'b-' + c.slug, text: 'Länk till bokning (frivilligt)' }), el('input', { id: 'b-' + c.slug, name: 'booking', type: 'url', placeholder: 'https://', value: base.booking || '' }),
       el('label', { for: 'p-' + c.slug, text: 'Telefon för gäster (frivilligt)' }), el('input', { id: 'p-' + c.slug, name: 'phone', type: 'tel', value: base.phone || '' }),
-      el('label', { for: 'e-' + c.slug, text: 'E-post för gäster (frivilligt)' }), el('input', { id: 'e-' + c.slug, name: 'email', type: 'email', value: base.email || '' }),
+      el('label', { for: 'e-' + c.slug, text: 'E-post för gäster (frivilligt)' }), el('input', { id: 'e-' + c.slug, name: 'email', type: 'email', value: base.email || '' })]),
       el('label', { for: 'o-' + c.slug, text: 'Säsong och öppet (frivilligt)' }), el('input', { id: 'o-' + c.slug, name: 'open', maxlength: 400, placeholder: 't.ex. Visningar maj–september, i övrigt efter bokning', value: base.open || '' }),
       links.node,
       el('input', { type: 'hidden', name: 'slott', value: c.slug }),
