@@ -386,3 +386,4 @@ många söker "var ligger X", "vem äger X", "X öppettider" och korsord ("slott
   `praktiskt.json`/`kapacitet.json`. Spårning (utm_) tas bort ur länkarna.
 - Nekade ändringar ligger kvar i slottets formulär. Granskningen säger till om slottet har skickat in en nyare version.
 - Rättat samtidigt: raden "Slott i närheten" gjorde slottssidorna bredare än skärmen på mobil.
+- Daniel (administratör) kan öppna och ändra vilket slott som helst med `/konto/?slott=<slug>`.

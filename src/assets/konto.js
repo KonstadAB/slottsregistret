@@ -162,7 +162,8 @@
     var login = root.querySelector('[data-action=logga-in]');
     if (/fel=lank/.test(location.search)) msg('lank', true);
     onSubmit(login, function (d) { return api('logga-in', d).then(function (j) { if (j.success) { login.hidden = true; msg('lank', false); msg('skickat', true); } return j; }); });
-    api('jag').then(function (j) {
+    var one = new URLSearchParams(location.search).get('slott');
+    api('jag' + (one ? '?slott=' + encodeURIComponent(one) : '')).then(function (j) {
       if (j.error === 'soon') return show('snart');
       if (!j.success) return show('logga-in');
       renderAccount(j);

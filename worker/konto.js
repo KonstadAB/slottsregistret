@@ -253,6 +253,9 @@ async function konto(request, env, ctx) {
   // Mitt konto: slotten jag sköter, med senaste inskickade och senaste godkända uppgifter.
   if (path === '/api/konto/jag' && request.method === 'GET') {
     const { results: ms } = await env.DB.prepare('SELECT castle, status FROM memberships WHERE user_id = ? ORDER BY created_at').bind(me.id).all();
+    // Daniel kan öppna vilket slott som helst: /konto/?slott=vaxholms-kastell
+    const extra = url.searchParams.get('slott');
+    if (me.admin && all.has(extra) && !ms.some(m => m.castle === extra)) ms.push({ castle: extra, status: 'approved' });
     const out = [];
     for (const m of ms) {
       const c = all.get(m.castle) || { slug: m.castle, name: m.castle };
