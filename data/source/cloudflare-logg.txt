@@ -1,68 +1,14 @@
-# 2026-12-28T13:39:41Z api DELETE /accounts/{account}/r2/buckets/slottsregistret-bilder/objects/72fd14c9d25d4fdf93433a0d5625d0c1-l.jpg ;; api DELETE /accounts/{account}/r2/buckets/slottsregistret-bilder/objects/72fd14c9d25d4fdf93433a0d5625d0c1-s.jpg ;; api DELETE /accounts/{account}/r2/buckets/slottsregistret-bilder/objects/1ed46ef8c9e943bb96c4713813cb66af-l.jpg ;; api DELETE /accounts/{account}/r2/buckets/slottsregistret-bilder/objects/1ed46ef8c9e943bb96c4713813cb66af-s.jpg ;; api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"DELETE FROM profiles WHERE id = 'd8e50f49c2bf45a7b49940384d6a9223'; DELETE FROM images WHERE id IN ('72fd14c9d25d4fdf93433a0d5625d0c1','1ed46ef8c9e943bb96c4713813cb66af'); SELECT (SELECT COUNT(*) FROM profiles) AS profiler, (SELECT COUNT(*) FROM images) AS bilder"}
->> api DELETE /accounts/{account}/r2/buckets/slottsregistret-bilder/objects/72fd14c9d25d4fdf93433a0d5625d0c1-l.jpg
-{
- "key": "72fd14c9d25d4fdf93433a0d5625d0c1-l.jpg"
-}
->> api DELETE /accounts/{account}/r2/buckets/slottsregistret-bilder/objects/72fd14c9d25d4fdf93433a0d5625d0c1-s.jpg
-{
- "key": "72fd14c9d25d4fdf93433a0d5625d0c1-s.jpg"
-}
->> api DELETE /accounts/{account}/r2/buckets/slottsregistret-bilder/objects/1ed46ef8c9e943bb96c4713813cb66af-l.jpg
-{
- "key": "1ed46ef8c9e943bb96c4713813cb66af-l.jpg"
-}
->> api DELETE /accounts/{account}/r2/buckets/slottsregistret-bilder/objects/1ed46ef8c9e943bb96c4713813cb66af-s.jpg
-{
- "key": "1ed46ef8c9e943bb96c4713813cb66af-s.jpg"
-}
->> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"DELETE FROM profiles WHERE id = 'd8e50f49c2bf45a7b49940384d6a9223'; DELETE FROM images WHERE id IN ('72fd14c9d25d4fdf93433a0d5625d0c1','1ed46ef8c9e943bb96c4713813cb66af'); SELECT (SELECT COUNT(*) FROM profiles) AS profiler, (SELECT COUNT(*) FROM images) AS bilder"}
+# 2026-12-28T18:10:50Z api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT m.castle, m.status, m.decided_at, (SELECT COUNT(*) FROM login_tokens t WHERE t.user_id = m.user_id) AS lankar, (SELECT COUNT(*) FROM login_tokens t WHERE t.user_id = m.user_id AND t.used_at IS NOT NULL) AS inloggningar, (SELECT COUNT(*) FROM images i WHERE i.castle = m.castle) AS bilder FROM memberships m WHERE m.castle = 'vaxholms-kastell'"} ;; api POST /graphql {"query":"{viewer{zones(filter:{zoneTag:\"{zone}\"}){emailSendingAdaptiveGroups(limit:20,filter:{datetime_geq:\"2026-12-28T18:00:00Z\",datetime_leq:\"2026-12-28T23:59:00Z\"}){count dimensions{status datetimeMinute}}}}}"}
+>> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT m.castle, m.status, m.decided_at, (SELECT COUNT(*) FROM login_tokens t WHERE t.user_id = m.user_id) AS lankar, (SELECT COUNT(*) FROM login_tokens t WHERE t.user_id = m.user_id AND t.used_at IS NOT NULL) AS inloggningar, (SELECT COUNT(*) FROM images i WHERE i.castle = m.castle) AS bilder FROM memberships m WHERE m.castle = 'vaxholms-kastell'"}
 [
- {
-  "results": [],
-  "success": true,
-  "meta": {
-   "served_by": "v3-prod",
-   "served_by_region": "WEUR",
-   "served_by_colo": "AMS",
-   "served_by_primary": true,
-   "timings": {
-    "sql_duration_ms": 0.2811
-   },
-   "duration": 0.2811,
-   "changes": 1,
-   "last_row_id": 0,
-   "changed_db": true,
-   "size_after": 81920,
-   "rows_read": 1,
-   "rows_written": 1,
-   "total_attempts": 1
-  }
- },
- {
-  "results": [],
-  "success": true,
-  "meta": {
-   "served_by": "v3-prod",
-   "served_by_region": "WEUR",
-   "served_by_colo": "AMS",
-   "served_by_primary": true,
-   "timings": {
-    "sql_duration_ms": 0.2164
-   },
-   "duration": 0.2164,
-   "changes": 2,
-   "last_row_id": 0,
-   "changed_db": true,
-   "size_after": 81920,
-   "rows_read": 6,
-   "rows_written": 2,
-   "total_attempts": 1
-  }
- },
  {
   "results": [
    {
-    "profiler": 0,
+    "castle": "vaxholms-kastell",
+    "status": "approved",
+    "decided_at": "2026-12-28T18:08:38.952Z",
+    "lankar": 0,
+    "inloggningar": 0,
     "bilder": 0
    }
   ],
@@ -73,16 +19,18 @@
    "served_by_colo": "AMS",
    "served_by_primary": true,
    "timings": {
-    "sql_duration_ms": 0.536
+    "sql_duration_ms": 0.6349
    },
-   "duration": 0.536,
+   "duration": 0.6349,
    "changes": 0,
    "last_row_id": 0,
    "changed_db": false,
    "size_after": 81920,
-   "rows_read": 0,
+   "rows_read": 9,
    "rows_written": 0,
    "total_attempts": 1
   }
  }
 ]
+>> api POST /graphql {"query":"{viewer{zones(filter:{zoneTag:\"{zone}\"}){emailSendingAdaptiveGroups(limit:20,filter:{datetime_geq:\"2026-12-28T18:00:00Z\",datetime_leq:\"2026-12-28T23:59:00Z\"}){count dimensions{status datetimeMinute}}}}}"}
+{"data":{"viewer":{"zones":[{"emailSendingAdaptiveGroups":[{"count":2,"dimensions":{"datetimeMinute":"2026-12-28T18:08:00Z","status":"delivered"}},{"count":2,"dimensions":{"datetimeMinute":"2026-12-28T18:06:00Z","status":"delivered"}}]}]}},"errors":null}
