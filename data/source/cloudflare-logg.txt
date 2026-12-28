@@ -1,13 +1,14 @@
-# 2026-12-28T12:59:59Z api POST /accounts/{account}/r2/buckets {"name":"slottsregistret-bilder","locationHint":"weur"} ;; api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "CREATE TABLE IF NOT EXISTS images ( id TEXT PRIMARY KEY, castle TEXT NOT NULL, user_id TEXT NOT NULL REFERENCES users(id), w INTEGER NOT NULL, h INTEGER NOT NULL, bytes INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'ny', rights_at TEXT, rights_by TEXT, created_at TEXT NOT NULL, decided_at TEXT ); CREATE INDEX IF NOT EXISTS images_castle ON images(castle, status)"}
->> api POST /accounts/{account}/r2/buckets {"name":"slottsregistret-bilder","locationHint":"weur"}
+# 2026-12-28T13:04:36Z api PUT /accounts/{account}/r2/buckets/slottsregistret-bilder/objects/0000000000000000000000000000beef-s.jpg {"prov":"R2 svarar"} ;; api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"INSERT INTO images (id, castle, user_id, w, h, bytes, status, created_at) SELECT '0000000000000000000000000000beef', 'prov', id, 1, 1, 1, 'godkand', '2026-12-28' FROM users LIMIT 1"}
+>> api PUT /accounts/{account}/r2/buckets/slottsregistret-bilder/objects/0000000000000000000000000000beef-s.jpg {"prov":"R2 svarar"}
 {
- "name": "slottsregistret-bilder",
- "creation_date": "2026-12-28T12:59:59.794Z",
- "location": "WEUR",
- "storage_class": "Standard",
- "jurisdiction": "default"
+ "key": "0000000000000000000000000000beef-s.jpg",
+ "size": "20",
+ "etag": "02e424308bc7f5f6341ca4c4c79c54c4",
+ "version": "01a2bcc0bc637826917ea632baa0fdc4",
+ "uploaded": "2026-12-28T13:04:37.475Z",
+ "storage_class": "Standard"
 }
->> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "CREATE TABLE IF NOT EXISTS images ( id TEXT PRIMARY KEY, castle TEXT NOT NULL, user_id TEXT NOT NULL REFERENCES users(id), w INTEGER NOT NULL, h INTEGER NOT NULL, bytes INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'ny', rights_at TEXT, rights_by TEXT, created_at TEXT NOT NULL, decided_at TEXT ); CREATE INDEX IF NOT EXISTS images_castle ON images(castle, status)"}
+>> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"INSERT INTO images (id, castle, user_id, w, h, bytes, status, created_at) SELECT '0000000000000000000000000000beef', 'prov', id, 1, 1, 1, 'godkand', '2026-12-28' FROM users LIMIT 1"}
 [
  {
   "results": [],
@@ -18,36 +19,15 @@
    "served_by_colo": "AMS",
    "served_by_primary": true,
    "timings": {
-    "sql_duration_ms": 1.1367
+    "sql_duration_ms": 0.6431
    },
-   "duration": 1.1367,
-   "changes": 0,
-   "last_row_id": 0,
-   "changed_db": true,
-   "size_after": 77824,
-   "rows_read": 1,
-   "rows_written": 3,
-   "total_attempts": 1
-  }
- },
- {
-  "results": [],
-  "success": true,
-  "meta": {
-   "served_by": "v3-prod",
-   "served_by_region": "WEUR",
-   "served_by_colo": "AMS",
-   "served_by_primary": true,
-   "timings": {
-    "sql_duration_ms": 0.1598
-   },
-   "duration": 0.1598,
-   "changes": 0,
-   "last_row_id": 0,
+   "duration": 0.6431,
+   "changes": 1,
+   "last_row_id": 1,
    "changed_db": true,
    "size_after": 81920,
-   "rows_read": 2,
-   "rows_written": 1,
+   "rows_read": 1,
+   "rows_written": 3,
    "total_attempts": 1
   }
  }
