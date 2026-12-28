@@ -10,13 +10,19 @@
 //                                                         -> skapar eller ersätter posten (TXT: den som börjar likadant)
 //   node tools/cloudflare.mjs formular                    -> de senaste inlämningarna i formulären (datum, slott, vad)
 //   node tools/cloudflare.mjs "formular-visa anmalan:2026-..."  -> hela inlämningen (innehåller personuppgifter)
+//   node tools/cloudflare.mjs "granska <slug> <öppen RSA-nyckel, spki base64>"
+//                                                         -> det slottet skickat in för granskning, med små bilder, krypterat
+//                                                            (arkivet är öppet, så inget ogranskat får stå i klartext i loggen)
 //   Flera kommandon i samma körning skiljs med " ;; ".
 //
 // I api-anrop (adress och innehåll) byts {zone} och {account} mot zonens och kontots id.
+import crypto from 'node:crypto';
+
 const ACCOUNT = '36f39bea33a1d0e03815a8b01039efea';
 const ZONE_NAME = 'slottsregistret.se';
 const WORKER = 'slottsregistret';
 const FORMS_KV = process.env.FORMS_KV || '24b726539b4e40cda5dd28eeec38eac2'; // KV-namnrymden för formulären (se wrangler.jsonc)
+const DB = '9c9bc08f-b808-44e7-b8a9-975232cdef40', BUCKET = 'slottsregistret-bilder'; // slottens konton och bilder (se wrangler.jsonc)
 const TOKEN = process.env.CLOUDFLARE_API_TOKEN;
 if (!TOKEN) { console.error('CLOUDFLARE_API_TOKEN saknas'); process.exit(1); }
 
@@ -89,6 +95,24 @@ async function formularVisa(key) {
   line(r.ok ? JSON.stringify(JSON.parse(await r.text()), null, 1) : `!! ${r.status} ${key}`);
 }
 
+// Det senaste som väntar på granskning för ett slott, plus bilderna i liten storlek. Innehållet krypteras med AES-256-GCM och
+// AES-nyckeln med den öppna RSA-nyckeln i kommandot, så att bara den som beställde kan läsa det.
+async function granska(slug, pub) {
+  if (!/^[a-z0-9-]+$/.test(slug)) return line('!! slug');
+  const q = await cf('POST', `/accounts/${ACCOUNT}/d1/database/${DB}/query`, { sql: 'SELECT id, status, created_at, data FROM profiles WHERE castle = ? ORDER BY created_at DESC LIMIT 1', params: [slug] });
+  const p = q.result?.[0]?.results?.[0];
+  if (!p) return line('Inget inskickat.');
+  p.data = JSON.parse(p.data); p.bilder = {};
+  for (const i of p.data.images || []) {
+    const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${ACCOUNT}/r2/buckets/${BUCKET}/objects/${i.id}-s.jpg`, { headers: { authorization: `Bearer ${TOKEN}` } });
+    p.bilder[i.id] = r.ok ? Buffer.from(await r.arrayBuffer()).toString('base64') : `!! ${r.status}`;
+  }
+  const key = crypto.randomBytes(32), iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', key, iv);
+  const body = Buffer.concat([c.update(JSON.stringify(p), 'utf8'), c.final()]);
+  const k = crypto.publicEncrypt({ key: crypto.createPublicKey({ key: Buffer.from(pub, 'base64'), format: 'der', type: 'spki' }), oaepHash: 'sha256' }, key);
+  line(`KRYPTERAT ${[k, iv, c.getAuthTag(), body].map(b => b.toString('base64')).join(' ')}`);
+}
+
 // Skapar eller ersätter en DNS-post. För TXT ersätts den post som börjar med samma ord (t.ex. v=spf1), så att andra
 // TXT-poster på samma namn får vara kvar.
 async function dnsSet(type, name, content) {
@@ -108,6 +132,7 @@ for (const cmd of (process.argv[2] || 'status').split(' ;; ').map(c => c.trim())
   else if (cmd === 'builds') await builds();
   else if (cmd === 'formular') await formular();
   else if (cmd.startsWith('formular-visa ')) await formularVisa(cmd.slice('formular-visa '.length).trim());
+  else if (cmd.startsWith('granska ')) await granska(...cmd.split(' ').slice(1, 3));
   else if (cmd.startsWith('dns-set ')) {
     const [, type, name, ...rest] = cmd.split(' ');
     await dnsSet(type, name, rest.join(' '));
