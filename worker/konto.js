@@ -71,6 +71,13 @@ async function sendLink(env, url, user) {
   await env.EMAIL.send({ from: { email: FROM, name: 'Slottsregistret.se' }, to: user.email, subject: 'Din inloggningslänk till Slottsregistret.se', text, replyTo: 'kontakt@slottsregistret.se' });
 }
 
+// Mejl till den som sköter ett slott: hälsning, styckena och avslutning. Daniel får inga sådana mejl till sig själv.
+async function tellCastle(env, to, name, subject, paras) {
+  if (!env.EMAIL || admins(env).includes(to)) return;
+  const text = [`Hej${name ? ' ' + name.split(' ')[0] : ''}!`, ...paras.filter(Boolean), 'Har ni frågor är det bara att svara på det här mejlet.', 'Vänliga hälsningar\nSlottsregistret.se'].join('\n\n') + '\n';
+  await env.EMAIL.send({ from: { email: FROM, name: 'Slottsregistret.se' }, to, subject, text, replyTo: 'kontakt@slottsregistret.se' });
+}
+
 // Meddelande till Daniel (samma väg som formulären).
 async function tellAdmin(env, subject, text) {
   if (!env.MAIL || !env.MAIL_TO) return;
@@ -333,19 +340,27 @@ async function konto(request, env, ctx) {
         const m = await env.DB.prepare(`SELECT m.*, u.email, u.name FROM memberships m JOIN users u ON u.id = m.user_id WHERE m.id = ?`).bind(id).first();
         if (!m) return fail(404, 'missing');
         await env.DB.prepare('UPDATE memberships SET status = ?, decided_at = ? WHERE id = ?').bind(yes ? 'approved' : 'rejected', now(), id).run();
-        if (yes && env.EMAIL) ctx.waitUntil(env.EMAIL.send({ from: { email: FROM, name: 'Slottsregistret.se' }, to: m.email,
-          subject: `Ni kan nu sköta ${(all.get(m.castle) || {}).name || m.castle} på Slottsregistret.se`,
-          text: `Hej${m.name ? ' ' + m.name.split(' ')[0] : ''}!\n\nNu kan ni logga in och uppdatera uppgifterna om ${(all.get(m.castle) || {}).name || m.castle}: ${url.origin}/konto/\n\nAnge er e-postadress så får ni en inloggningslänk.\n\nVänliga hälsningar\nSlottsregistret.se\n` }).catch(e => console.log(e.message)));
+        const castle = (all.get(m.castle) || {}).name || m.castle, note = clean(d.note, 500);
+        // Nekas en ansökan utan kommentar skickas inget (t.ex. skräp).
+        const mail = yes ? [`Ni kan nu sköta ${castle} på Slottsregistret.se`, [`Nu kan ni logga in och uppdatera uppgifterna om ${castle}: ${url.origin}/konto/`, 'Ange er e-postadress så får ni en inloggningslänk.', note]]
+          : note && [`Er ansökan om ${castle} på Slottsregistret.se`, [`Vi kunde inte godkänna ansökan om att få sköta sidan om ${castle}.`, note]];
+        if (mail) ctx.waitUntil(tellCastle(env, m.email, m.name, ...mail).catch(e => console.log('Mejlet till slottet gick inte iväg:', e.message)));
         return json({ success: true });
       }
       if (d.typ === 'profil') {
-        const p = await env.DB.prepare('SELECT * FROM profiles WHERE id = ?').bind(id).first();
+        const p = await env.DB.prepare('SELECT p.*, u.email, u.name FROM profiles p JOIN users u ON u.id = p.user_id WHERE p.id = ?').bind(id).first();
         if (!p) return fail(404, 'missing');
         if (p.status !== 'pending') return fail(409, 'stale'); // slottet har skickat in en nyare version
         // Daniel kan ändra i texterna (t.ex. ta bort ett telefonnummer) innan han godkänner.
-        const data = JSON.parse(p.data);
-        if (yes) for (const [k, max] of [['text', 3000], ['open', 400]]) if (typeof d[k] === 'string') data[k] = clean(d[k], max);
-        const stmts = [env.DB.prepare('UPDATE profiles SET status = ?, note = ?, decided_at = ?, data = ? WHERE id = ?').bind(yes ? 'approved' : 'rejected', clean(d.note, 500), now(), JSON.stringify(data), id)];
+        const data = JSON.parse(p.data), note = clean(d.note, 500), changed = [];
+        if (yes) for (const [k, max, label] of [['text', 3000, 'Texten om slottet'], ['open', 400, 'Säsong och öppet']]) {
+          if (typeof d[k] !== 'string' || clean(d[k], max) === (data[k] || '')) continue;
+          data[k] = clean(d[k], max);
+          changed.push(`${label} ${data[k] ? `lyder nu så här:\n\n${data[k]}` : 'har vi tagit bort.'}`);
+        }
+        // Slottet får alltid veta varför vi nekar eller ändrar något.
+        if ((!yes || changed.length) && !note) return fail(400, 'note');
+        const stmts = [env.DB.prepare('UPDATE profiles SET status = ?, note = ?, decided_at = ?, data = ? WHERE id = ?').bind(yes ? 'approved' : 'rejected', note, now(), JSON.stringify(data), id)];
         if (yes) stmts.unshift(env.DB.prepare(`UPDATE profiles SET status = 'replaced' WHERE castle = ? AND status = 'approved'`).bind(p.castle));
         if (yes) { // bilderna i den godkända versionen får visas, de som inte är med längre plockas bort
           const ids = JSON.stringify((data.images || []).map(i => i.id));
@@ -354,6 +369,12 @@ async function konto(request, env, ctx) {
         }
         await env.DB.batch(stmts);
         if (env.IMAGES) ctx.waitUntil(sweepImages(env).catch(e => console.log('Bildstädning:', e.message)));
+        const castle = (all.get(p.castle) || {}).name || p.castle, page = `${url.origin}/slott/${p.castle}/`;
+        const mail = !yes ? [`Ändringarna om ${castle} behöver justeras`, [`Tack för uppgifterna om ${castle}! Vi har tittat igenom dem, men kunde inte godkänna dem som de är.`, `Vår kommentar: ${note}`,
+          `Det ni skrev finns kvar i formuläret. Logga in, justera och skicka in igen: ${url.origin}/konto/`]]
+          : changed.length ? [`Uppgifterna om ${castle} är godkända, med en ändring`, [`Tack för uppgifterna om ${castle}! De är godkända och syns på sidan inom ett dygn: ${page}`, `Vi har gjort en ändring. Vår kommentar: ${note}`, ...changed]]
+          : [`Uppgifterna om ${castle} är godkända`, [`Tack för uppgifterna om ${castle}! De är godkända och syns på sidan inom ett dygn: ${page}`, note && `Vår kommentar: ${note}`]];
+        ctx.waitUntil(tellCastle(env, p.email, p.name, ...mail).catch(e => console.log('Mejlet till slottet gick inte iväg:', e.message)));
         return json({ success: true });
       }
       return fail(400, 'typ');

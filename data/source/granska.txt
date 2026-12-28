@@ -1,2 +1,2 @@
-/konto/ansok/?slott=vaxholms-kastell
 /konto/
+/konto/ansok/?slott=vaxholms-kastell

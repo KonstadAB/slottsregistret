@@ -8,7 +8,7 @@
     'restaurang-och-kafe': 'Restaurang eller kafé', besok: 'Öppet för besök', 'park-och-tradgard': 'Park eller trädgård' };
   var ERR = { email: 'Kontrollera e-postadressen.', required: 'Fyll i de obligatoriska fälten.', castle: 'Välj slottet i listan. Saknas det? Skriv till kontakt@slottsregistret.se.',
     limit: 'Du har skickat flera gånger på kort tid. Vänta en minut och försök igen.', soon: 'Kontona öppnar inom kort.',
-    rights: 'Kryssa i att ni har rätt att använda bilderna.', images: 'Någon av bilderna gick inte att hitta. Ladda om sidan och försök igen.', uploading: 'Vänta tills bilderna har laddats upp.', links: 'Fyll i både text och adress för varje länk.', stale: 'Slottet har skickat in en nyare version. Ladda om sidan.' };
+    rights: 'Kryssa i att ni har rätt att använda bilderna.', images: 'Någon av bilderna gick inte att hitta. Ladda om sidan och försök igen.', uploading: 'Vänta tills bilderna har laddats upp.', links: 'Fyll i både text och adress för varje länk.', note: 'Skriv en kort kommentar om varför. Den skickas till slottet.', stale: 'Slottet har skickat in en nyare version. Ladda om sidan.' };
   var IMG_ERR = { type: 'går inte att läsa. Spara den som JPG och försök igen.', small: 'är för liten. Bilden behöver vara minst 800 pixlar på långsidan.', big: 'är för stor.',
     many: 'fick inte plats. Ta bort någon bild först.', limit: 'fick vänta. Försök igen om en minut.', login: 'gick inte att ladda upp, för ni har loggats ut. Logga in igen.' };
 
@@ -194,7 +194,7 @@
     var status = c.membership !== 'approved' ? 'Ansökan väntar på att godkännas.'
       : c.latest && c.latest.status === 'pending' ? 'Era senaste ändringar väntar på granskning. Ni kan fortsätta ändra.'
       : c.latest && c.latest.status === 'rejected' ? 'De senaste ändringarna godkändes inte' + (c.latest.note ? ': ' + c.latest.note : '.')
-      : c.live ? 'Uppgifterna är godkända. Ändringar syns på sajten inom ett dygn efter granskningen.' : 'Fyll i och skicka, så granskar vi uppgifterna innan de syns.';
+      : c.live ? 'Uppgifterna är godkända. Ändringar syns på sajten inom ett dygn efter granskningen.' + (c.latest && c.latest.status === 'approved' && c.latest.note ? ' Vår kommentar: ' + c.latest.note : '') : 'Fyll i och skicka, så granskar vi uppgifterna innan de syns.';
     var form = el('form', { class: 'form account-form account-castle' }, [
       el('h2', {}, [el('a', { href: '/slott/' + c.slug + '/', text: c.name })]),
       el('p', { class: 'note', text: status }),
@@ -247,7 +247,7 @@
           el('h3', {}, [el('a', { href: '/slott/' + m.castle + '/', text: m.castleName })]),
           el('p', { text: m.name + (m.role ? ', ' + m.role : '') + ' · ' + m.email + (m.phone ? ' · ' + m.phone : '') }),
           m.message ? el('p', { class: 'small', text: m.message }) : null,
-          decide('konto', m.id),
+          decide('konto', m.id, 'Kommentar (frivilligt, skickas till slottet)'),
         ]));
       });
       v.appendChild(el('h2', { text: 'Ändringar att granska (' + j.profiles.length + ')' }));
@@ -274,7 +274,7 @@
           pics.length ? el('ul', { class: 'review-imgs' }, pics.map(function (i) { return el('li', {}, [
             el('a', { href: '/slottsbilder/' + i.id + '-l.jpg', target: '_blank', rel: 'noopener' }, [el('img', { src: '/slottsbilder/' + i.id + '-s.jpg', alt: i.caption || 'Bild', loading: 'lazy' })]),
             el('small', { text: [i.caption, i.credit && 'Foto: ' + i.credit].filter(Boolean).join(' · ') })]); })) : null,
-          decide('profil', p.id, true, function () { var o = {}; Object.keys(edit).forEach(function (k) { o[k] = edit[k].value; }); return o; }),
+          decide('profil', p.id, 'Kommentar, skickas till slottet', function () { var o = {}; Object.keys(edit).forEach(function (k) { o[k] = edit[k].value; }); return o; }),
         ]));
       });
       show('granska');
@@ -286,13 +286,19 @@
   }
   function decide(typ, id, note, extra) {
     var box = el('p', { class: 'actions' });
-    var input = note ? el('input', { placeholder: 'Kommentar vid nej (visas för slottet)', class: 'review-note' }) : null;
+    var input = note ? el('input', { type: 'text', maxlength: 500, placeholder: note, 'aria-label': note, class: 'review-note' }) : null;
     [['ja', 'Godkänn', 'btn btn-gold'], ['nej', 'Neka', 'btn btn-ghost']].forEach(function (b) {
       var btn = el('button', { type: 'button', class: b[2], text: b[1] });
       btn.addEventListener('click', function () {
         btn.disabled = true;
         api('granska', Object.assign({ typ: typ, id: id, beslut: b[0], note: input ? input.value : '' }, extra ? extra() : {})).then(function (j) {
-          box.textContent = j.success ? (b[0] === 'ja' ? 'Godkänd.' : 'Nekad.') : ERR[j.error] || 'Det gick inte. Försök igen.';
+          if (!j.success) { // låt knapparna vara kvar, så att det går att skriva en kommentar och försöka igen
+            var m = box.querySelector('.form-msg') || box.appendChild(el('span', { class: 'form-msg', role: 'alert' }));
+            m.textContent = ERR[j.error] || 'Det gick inte. Försök igen.'; btn.disabled = false;
+            if (j.error === 'note') input.focus();
+            return;
+          }
+          box.textContent = b[0] === 'ja' ? 'Godkänd. Slottet får ett mejl.' : typ === 'konto' && !input.value.trim() ? 'Nekad. Inget mejl skickades.' : 'Nekad. Slottet får ett mejl.';
         });
       });
       box.appendChild(btn);
