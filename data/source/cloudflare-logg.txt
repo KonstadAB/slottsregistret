@@ -1,35 +1,15 @@
-# 2026-12-28T13:07:16Z api DELETE /accounts/{account}/r2/buckets/slottsregistret-bilder/objects/0000000000000000000000000000beef-s.jpg ;; api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"DELETE FROM images WHERE castle = 'prov'; SELECT COUNT(*) AS kvar FROM images"}
->> api DELETE /accounts/{account}/r2/buckets/slottsregistret-bilder/objects/0000000000000000000000000000beef-s.jpg
-{
- "key": "0000000000000000000000000000beef-s.jpg"
-}
->> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"DELETE FROM images WHERE castle = 'prov'; SELECT COUNT(*) AS kvar FROM images"}
+# 2026-12-28T13:38:47Z api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT id, castle, status, created_at, decided_at, data FROM profiles; SELECT id, castle, status, rights_by, created_at FROM images; SELECT m.castle, m.status, m.created_at, u.email FROM memberships m JOIN users u ON u.id = m.user_id"} ;; api GET /accounts/{account}/r2/buckets/slottsregistret-bilder/objects
+>> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT id, castle, status, created_at, decided_at, data FROM profiles; SELECT id, castle, status, rights_by, created_at FROM images; SELECT m.castle, m.status, m.created_at, u.email FROM memberships m JOIN users u ON u.id = m.user_id"}
 [
- {
-  "results": [],
-  "success": true,
-  "meta": {
-   "served_by": "v3-prod",
-   "served_by_region": "WEUR",
-   "served_by_colo": "AMS",
-   "served_by_primary": true,
-   "timings": {
-    "sql_duration_ms": 0.3548
-   },
-   "duration": 0.3548,
-   "changes": 1,
-   "last_row_id": 0,
-   "changed_db": true,
-   "size_after": 81920,
-   "rows_read": 2,
-   "rows_written": 1,
-   "total_attempts": 1
-  }
- },
  {
   "results": [
    {
-    "kvar": 0
+    "id": "d8e50f49c2bf45a7b49940384d6a9223",
+    "castle": "vaxholms-kastell",
+    "status": "rejected",
+    "created_at": "2026-12-28T13:24:05.558Z",
+    "decided_at": "2026-12-28T13:35:51.458Z",
+    "data": "{\"text\":\"\",\"offers\":[\"bo-pa-slott\",\"konferens\",\"restaurang-och-kafe\",\"besok\"],\"website\":\"https://www.vaxholmsfastning.se/\",\"booking\":\"\",\"phone\":\"\",\"email\":\"\",\"open\":\"\",\"rooms\":27,\"beds\":null,\"party\":null,\"meeting\":null,\"links\":[],\"images\":[{\"id\":\"72fd14c9d25d4fdf93433a0d5625d0c1\",\"w\":2000,\"h\":2000,\"caption\":\"\",\"credit\":\"\"},{\"id\":\"1ed46ef8c9e943bb96c4713813cb66af\",\"w\":2000,\"h\":2000,\"caption\":\"\",\"credit\":\"\"}],\"hero\":true}"
    }
   ],
   "success": true,
@@ -39,16 +19,120 @@
    "served_by_colo": "AMS",
    "served_by_primary": true,
    "timings": {
-    "sql_duration_ms": 0.0728
+    "sql_duration_ms": 0.1711
    },
-   "duration": 0.0728,
+   "duration": 0.1711,
    "changes": 0,
    "last_row_id": 0,
    "changed_db": false,
    "size_after": 81920,
-   "rows_read": 0,
+   "rows_read": 1,
    "rows_written": 0,
    "total_attempts": 1
   }
+ },
+ {
+  "results": [
+   {
+    "id": "72fd14c9d25d4fdf93433a0d5625d0c1",
+    "castle": "vaxholms-kastell",
+    "status": "ny",
+    "rights_by": "daniel@konstad.se",
+    "created_at": "2026-12-28T13:23:18.975Z"
+   },
+   {
+    "id": "1ed46ef8c9e943bb96c4713813cb66af",
+    "castle": "vaxholms-kastell",
+    "status": "ny",
+    "rights_by": "daniel@konstad.se",
+    "created_at": "2026-12-28T13:23:19.722Z"
+   }
+  ],
+  "success": true,
+  "meta": {
+   "served_by": "v3-prod",
+   "served_by_region": "WEUR",
+   "served_by_colo": "AMS",
+   "served_by_primary": true,
+   "timings": {
+    "sql_duration_ms": 0.2831
+   },
+   "duration": 0.2831,
+   "changes": 0,
+   "last_row_id": 0,
+   "changed_db": false,
+   "size_after": 81920,
+   "rows_read": 2,
+   "rows_written": 0,
+   "total_attempts": 1
+  }
+ },
+ {
+  "results": [],
+  "success": true,
+  "meta": {
+   "served_by": "v3-prod",
+   "served_by_region": "WEUR",
+   "served_by_colo": "AMS",
+   "served_by_primary": true,
+   "timings": {
+    "sql_duration_ms": 0.2331
+   },
+   "duration": 0.2331,
+   "changes": 0,
+   "last_row_id": 0,
+   "changed_db": false,
+   "size_after": 81920,
+   "rows_read": 1,
+   "rows_written": 0,
+   "total_attempts": 1
+  }
+ }
+]
+>> api GET /accounts/{account}/r2/buckets/slottsregistret-bilder/objects
+[
+ {
+  "key": "1ed46ef8c9e943bb96c4713813cb66af-l.jpg",
+  "etag": "dcb70345c828d2ef12a66b60243b49b3",
+  "last_modified": "2026-12-28T13:23:19.537Z",
+  "size": 557137,
+  "http_metadata": {
+   "contentType": "image/jpeg"
+  },
+  "custom_metadata": {},
+  "storage_class": "Standard"
+ },
+ {
+  "key": "1ed46ef8c9e943bb96c4713813cb66af-s.jpg",
+  "etag": "f63bb4b29cbce922d43580cfb2b2bb5e",
+  "last_modified": "2026-12-28T13:23:19.591Z",
+  "size": 123886,
+  "http_metadata": {
+   "contentType": "image/jpeg"
+  },
+  "custom_metadata": {},
+  "storage_class": "Standard"
+ },
+ {
+  "key": "72fd14c9d25d4fdf93433a0d5625d0c1-l.jpg",
+  "etag": "eb749787f46cce00835dcc7a41f8136b",
+  "last_modified": "2026-12-28T13:23:18.848Z",
+  "size": 714627,
+  "http_metadata": {
+   "contentType": "image/jpeg"
+  },
+  "custom_metadata": {},
+  "storage_class": "Standard"
+ },
+ {
+  "key": "72fd14c9d25d4fdf93433a0d5625d0c1-s.jpg",
+  "etag": "f24c39d05ec385e1ae28697c38209543",
+  "last_modified": "2026-12-28T13:23:18.754Z",
+  "size": 146811,
+  "http_metadata": {
+   "contentType": "image/jpeg"
+  },
+  "custom_metadata": {},
+  "storage_class": "Standard"
  }
 ]
