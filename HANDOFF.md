@@ -393,6 +393,6 @@ många söker "var ligger X", "vem äger X", "X öppettider" och korsord ("slott
   tillåtna men påpekas i granskningen, där Daniel kan ändra texten innan han godkänner.
   Slott med överenskommelse läggs i `DIRECT` i worker/konto.js. Bilder och grundläggande uppgifter ska alltid vara gratis; vad som ska kosta är
   inte bestämt.
-- **Automatiska mejl till slottet** (Daniel 28 dec: automatisera allt som går): när uppgifter godkänns, godkänns med ändring eller nekas, och när en
+- **Automatiska mejl till slottet** (publicerat 28 dec; Daniel: automatisera allt som går): när uppgifter godkänns, godkänns med ändring eller nekas, och när en
   ansökan godkänns. Nekar eller ändrar Daniel krävs en kommentar om varför, som följer med i mejlet. En ansökan som nekas utan kommentar ger inget
   mejl (skräp). Svar på mejlen går till kontakt@.
