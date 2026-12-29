@@ -397,7 +397,7 @@ många söker "var ligger X", "vem äger X", "X öppettider" och korsord ("slott
   ansökan godkänns. Nekar eller ändrar Daniel krävs en kommentar om varför, som följer med i mejlet. En ansökan som nekas utan kommentar ger inget
   mejl (skräp). Svar på mejlen går till kontakt@.
 - **Direkt publicering** (Daniel 29 dec: varje godkännande ska upp på sajten omgående): `publish()` i worker/konto.js startar Publicera via GitHub
-  med Workerns hemlighet `GITHUB_TOKEN` (fine-grained, bara detta arkiv, Actions: write; Daniel lägger in den i Cloudflare). Utan den
+  med Workerns hemlighet `GITHUB_TOKEN` (fine-grained, bara detta arkiv, Actions: write; inlagd av Daniel och provad 29 dec: ett godkännande startade uppdateringen direkt, klar på en halv minut). Utan den
   tas ändringen med i dygnskörningen, som GitHub ofta startar först på förmiddagen. För hand: `gh api -X POST …/publicera.yml/dispatches -f ref=main`.
 - **Vaxholms kastell** (första slottet med eget konto, Johan Blomqvist, Kastellet B&B) publicerat 29 dec. Mat på ön bara för förbokade grupper, så
   "Restaurang eller kafé" är borttaget. Konferens, mat och festlokal sköts av Strömma, B&B har bara boende och frukost.
