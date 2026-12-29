@@ -9,7 +9,8 @@
 //   node tools/cloudflare.mjs "dns-set TXT _dmarc.slottsregistret.se v=DMARC1; p=reject"
 //                                                         -> skapar eller ersätter posten (TXT: den som börjar likadant)
 //   node tools/cloudflare.mjs formular                    -> de senaste inlämningarna i formulären (datum, slott, vad)
-//   node tools/cloudflare.mjs "formular-visa anmalan:2026-..."  -> hela inlämningen (innehåller personuppgifter)
+//   node tools/cloudflare.mjs "formular-visa anmalan:2026-... <öppen RSA-nyckel, spki base64>"
+//                                                         -> hela inlämningen, krypterad (den innehåller personuppgifter)
 //   node tools/cloudflare.mjs "granska <slug> <öppen RSA-nyckel, spki base64>"
 //                                                         -> det slottet skickat in för granskning, med små bilder, krypterat
 //                                                            (arkivet är öppet, så inget ogranskat får stå i klartext i loggen)
@@ -90,9 +91,18 @@ async function formular() {
   line(`== Inlämningar: ${keys.length} (de senaste 50)`);
   for (const k of keys.slice(-50)) line(`  ${k.name}  ${k.metadata?.slott || ''}  ${k.metadata?.vad || ''}`);
 }
-async function formularVisa(key) {
+async function formularVisa(key, pub) {
   const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${ACCOUNT}/storage/kv/namespaces/${FORMS_KV}/values/${encodeURIComponent(key)}`, { headers: { authorization: `Bearer ${TOKEN}` } });
-  line(r.ok ? JSON.stringify(JSON.parse(await r.text()), null, 1) : `!! ${r.status} ${key}`);
+  if (!r.ok) return line(`!! ${r.status} ${key}`);
+  kryptera(JSON.parse(await r.text()), pub);
+}
+
+// Skriver värdet krypterat i loggen: AES-256-GCM, med AES-nyckeln krypterad med den öppna RSA-nyckeln (spki, base64).
+function kryptera(value, pub) {
+  const key = crypto.randomBytes(32), iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', key, iv);
+  const body = Buffer.concat([c.update(JSON.stringify(value), 'utf8'), c.final()]);
+  const k = crypto.publicEncrypt({ key: crypto.createPublicKey({ key: Buffer.from(pub, 'base64'), format: 'der', type: 'spki' }), oaepHash: 'sha256' }, key);
+  line(`KRYPTERAT ${[k, iv, c.getAuthTag(), body].map(b => b.toString('base64')).join(' ')}`);
 }
 
 // Det senaste som väntar på granskning för ett slott, plus bilderna i liten storlek. Innehållet krypteras med AES-256-GCM och
@@ -107,10 +117,7 @@ async function granska(slug, pub) {
     const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${ACCOUNT}/r2/buckets/${BUCKET}/objects/${i.id}-s.jpg`, { headers: { authorization: `Bearer ${TOKEN}` } });
     p.bilder[i.id] = r.ok ? Buffer.from(await r.arrayBuffer()).toString('base64') : `!! ${r.status}`;
   }
-  const key = crypto.randomBytes(32), iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', key, iv);
-  const body = Buffer.concat([c.update(JSON.stringify(p), 'utf8'), c.final()]);
-  const k = crypto.publicEncrypt({ key: crypto.createPublicKey({ key: Buffer.from(pub, 'base64'), format: 'der', type: 'spki' }), oaepHash: 'sha256' }, key);
-  line(`KRYPTERAT ${[k, iv, c.getAuthTag(), body].map(b => b.toString('base64')).join(' ')}`);
+  kryptera(p, pub);
 }
 
 // Skapar eller ersätter en DNS-post. För TXT ersätts den post som börjar med samma ord (t.ex. v=spf1), så att andra
@@ -131,7 +138,7 @@ for (const cmd of (process.argv[2] || 'status').split(' ;; ').map(c => c.trim())
   if (cmd === 'status') await status();
   else if (cmd === 'builds') await builds();
   else if (cmd === 'formular') await formular();
-  else if (cmd.startsWith('formular-visa ')) await formularVisa(cmd.slice('formular-visa '.length).trim());
+  else if (cmd.startsWith('formular-visa ')) await formularVisa(...cmd.split(' ').slice(1, 3));
   else if (cmd.startsWith('granska ')) await granska(...cmd.split(' ').slice(1, 3));
   else if (cmd.startsWith('dns-set ')) {
     const [, type, name, ...rest] = cmd.split(' ');
