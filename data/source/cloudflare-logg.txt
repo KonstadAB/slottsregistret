@@ -1,37 +1,13 @@
-# 2026-12-29T13:31:42Z api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "UPDATE profiles SET data = json_set(data, '$.text', replace(json_extract(data,'$.text'), 'aktiviteter för förbokade sällskap.', 'aktiviteter för förbokade sällskap. Mat och fika på ön serveras bara till förbokade grupper, men i Vaxholm finns gott om restauranger och kaféer.')) WHERE id = 'b48372505b554acd9487584edf8f41ef' AND status = 'pending' AND instr(json_extract(data,'$.text'), 'aktiviteter för förbokade sällskap.') > 0 AND instr(json_extract(data,'$.text'), 'Mat och fika') = 0"} ;; api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "SELECT status, json_extract(data,'$.offers') AS offers, LENGTH(json_extract(data,'$.text')) AS textlangd, substr(json_extract(data,'$.text'), instr(json_extract(data,'$.text'),'Under sommaren'), 380) AS stycke FROM profiles WHERE id = 'b48372505b554acd9487584edf8f41ef'"}
->> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "UPDATE profiles SET data = json_set(data, '$.text', replace(json_extract(data,'$.text'), 'aktiviteter för förbokade sällskap.', 'aktiviteter för förbokade sällskap. Mat och fika på ön serveras bara till förbokade grupper, men i Vaxholm finns gott om restauranger och kaféer.')) WHERE id = 'b48372505b554acd9487584edf8f41ef' AND status = 'pending' AND instr(json_extract(data,'$.text'), 'aktiviteter för förbokade sällskap.') > 0 AND instr(json_extract(data,'$.text'), 'Mat och fika') = 0"}
-[
- {
-  "results": [],
-  "success": true,
-  "meta": {
-   "served_by": "v3-prod",
-   "served_by_region": "WEUR",
-   "served_by_colo": "AMS",
-   "served_by_primary": true,
-   "timings": {
-    "sql_duration_ms": 0.6441
-   },
-   "duration": 0.6441,
-   "changes": 1,
-   "last_row_id": 0,
-   "changed_db": true,
-   "size_after": 86016,
-   "rows_read": 1,
-   "rows_written": 1,
-   "total_attempts": 1
-  }
- }
-]
->> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "SELECT status, json_extract(data,'$.offers') AS offers, LENGTH(json_extract(data,'$.text')) AS textlangd, substr(json_extract(data,'$.text'), instr(json_extract(data,'$.text'),'Under sommaren'), 380) AS stycke FROM profiles WHERE id = 'b48372505b554acd9487584edf8f41ef'"}
+# 2026-12-29T13:35:51Z api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT p.status, p.decided_at, LENGTH(p.note) AS kommentar, (SELECT COUNT(*) FROM images i WHERE i.castle = p.castle AND i.status = 'godkand') AS bilder FROM profiles p WHERE p.castle = 'vaxholms-kastell'"} ;; api POST /graphql {"query":"{viewer{zones(filter:{zoneTag:\"{zone}\"}){emailSendingAdaptiveGroups(limit:20,filter:{datetime_geq:\"2026-12-29T13:33:00Z\",datetime_leq:\"2026-12-29T23:59:00Z\"}){count dimensions{status datetimeMinute}}}}}"}
+>> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT p.status, p.decided_at, LENGTH(p.note) AS kommentar, (SELECT COUNT(*) FROM images i WHERE i.castle = p.castle AND i.status = 'godkand') AS bilder FROM profiles p WHERE p.castle = 'vaxholms-kastell'"}
 [
  {
   "results": [
    {
-    "status": "pending",
-    "offers": "[\"bo-pa-slott\",\"konferens\",\"brollop-och-fest\",\"besok\"]",
-    "textlangd": 1562,
-    "stycke": "Under sommaren finns även möjlighet att besöka Vaxholms Fästnings Museum, konstutställningar och gallerier. På ön arrangeras också konferenser, bröllop, fester och aktiviteter för förbokade sällskap. Mat och fika på ön serveras bara till förbokade grupper, men i Vaxholm finns gott om restauranger och kaféer.\n\nNär dagens utflyktsbesökare lämnat ön väntar en annan sida av Kastell"
+    "status": "approved",
+    "decided_at": "2026-12-29T13:35:22.782Z",
+    "kommentar": 366,
+    "bilder": 12
    }
   ],
   "success": true,
@@ -41,16 +17,18 @@
    "served_by_colo": "AMS",
    "served_by_primary": true,
    "timings": {
-    "sql_duration_ms": 0.2052
+    "sql_duration_ms": 0.5458
    },
-   "duration": 0.2052,
+   "duration": 0.5458,
    "changes": 0,
    "last_row_id": 0,
    "changed_db": false,
    "size_after": 86016,
-   "rows_read": 1,
+   "rows_read": 13,
    "rows_written": 0,
    "total_attempts": 1
   }
  }
 ]
+>> api POST /graphql {"query":"{viewer{zones(filter:{zoneTag:\"{zone}\"}){emailSendingAdaptiveGroups(limit:20,filter:{datetime_geq:\"2026-12-29T13:33:00Z\",datetime_leq:\"2026-12-29T23:59:00Z\"}){count dimensions{status datetimeMinute}}}}}"}
+{"data":{"viewer":{"zones":[{"emailSendingAdaptiveGroups":[]}]}},"errors":null}
