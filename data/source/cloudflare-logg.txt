@@ -1,3 +1,33 @@
-# 2026-12-29T07:47:42Z formular-visa forslag:2026-12-25T13:33:04.279Z:19598d78 MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAyVCLS4TeN9kIBbVOqBZlx7nvU/HOhSJHnIN2j99QSlWu3jnQa+1FAjB5r/j8XW+vYjw3f1RvckhSQyDr7xE+OrV16e9xHszf3sUcf7mDOXlx5ftVUy+VGAy5BvuVxSlLCpmj7dvsJ3sWsrb4BJeJcomnrQs/YgNDAy0ejNOgIWifIztRxCH9CeAqgwD72uqEdce60SRQ65fQlQfo/R+WBz4BLdxhO7IYMZmalL2M5gEnt8hqJNcG/AZmwN8CKiKP7Op0Yw5ayQP3PmaMK6o4ggkniNmX3OEVbzO0ploUzTfYZ3rFM0Zf+J88YyU+VGXSWs6t4UQMw9u9Hi0zDSMpWm/W+MusMdiMoMTUsHbKwx5IDes1wpaH//LqghzJnsMaqNJF+I2zfKc6oJajmDeK1kyhMBnKCyOxakfcNOC5mX0c1J4rk86WgrdXYT54CXOSGvjf2XyuQgbA7zSvG1i4j1wQ00cw4wTtAIywDu3NmJ6DCVP08zM5YytfneQ31B2lAgMBAAE=
->> formular-visa forslag:2026-12-25T13:33:04.279Z:19598d78 MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAyVCLS4TeN9kIBbVOqBZlx7nvU/HOhSJHnIN2j99QSlWu3jnQa+1FAjB5r/j8XW+vYjw3f1RvckhSQyDr7xE+OrV16e9xHszf3sUcf7mDOXlx5ftVUy+VGAy5BvuVxSlLCpmj7dvsJ3sWsrb4BJeJcomnrQs/YgNDAy0ejNOgIWifIztRxCH9CeAqgwD72uqEdce60SRQ65fQlQfo/R+WBz4BLdxhO7IYMZmalL2M5gEnt8hqJNcG/AZmwN8CKiKP7Op0Yw5ayQP3PmaMK6o4ggkniNmX3OEVbzO0ploUzTfYZ3rFM0Zf+J88YyU+VGXSWs6t4UQMw9u9Hi0zDSMpWm/W+MusMdiMoMTUsHbKwx5IDes1wpaH//LqghzJnsMaqNJF+I2zfKc6oJajmDeK1kyhMBnKCyOxakfcNOC5mX0c1J4rk86WgrdXYT54CXOSGvjf2XyuQgbA7zSvG1i4j1wQ00cw4wTtAIywDu3NmJ6DCVP08zM5YytfneQ31B2lAgMBAAE=
-KRYPTERAT n27Wv2xJqs9FEVomuQf1GIJxt6dB/Ac7J9CHN/SwJQmS0mYwyX7drcFLQQAaw1HEHaiDjO9w44M2b9Q2xnTFB5Qz0wcEXvmQlNn/LQUc5e20tSh8NWwlOzg7shSLataawW+q7tarRlyEY1YUgJjjJ9xDhf/QYrJp2+ZoPpLRrf2Y4y8eY24t5I9oFeqOv3yogOdoAY42xQqQFP+olUy/ikW7z49YElNho0kjAWIY6o7sgMrxvCJQKKRZwFDhG9BefSr6DFFj8mWXA2W2CSLBNFQQAOgM31iMM1+ld7e6ba3otkaoNGwxxuzFbICmkxc9wnaF1iiEsfrfCyHYkwMLeAh9P6KM3qXSHu26lOZFdUlnY8q3TBoo08JcUlAWfbwWPh3soiC5GV9Ux49csXQ+NbRCfrXghbYVvy3+aQHpXvrL5iUtyb4Mmd/MohE0TQKFOchyilDdD71gGEjPzhASLBGe3OccyLMGIPD4VhfotE0nZ+AuudG5bVu0+Rhc1Zob WSEjZIeoaxsGIhi0 /evT/44ugUujzx10O2X9ig== 5YkUC3u874Rm+gvodPM8tVKU44wQHplYmSB2cq1mC1pWUpFQuW6HR3PvbNjxkLZrB9qI3mzDORTHrQJa1FWY7x4gb0krtdfOZrGQxwXSd8gNspamy2/3AC5/wX+AEJqziQw6UE1MNfrGm/dxJG/kP4+vNaiSRhP072YDGCzFYA4tibASp7wlFXqT+j3TFALXKxYJqvtGhdOGuTIgfiUTfb/Kiknfcgs3fJaZkjGYaAAkTBWCNEjwSln2vYybk842ld8cwwmWXcUEf6leJ05e4jiFZYYm4Dvd03NxzH9LaD8112gbZ+wHdE2iiNnuOjyD0L0wQFgvLkdu9gfyYXn1o02pimyIf3ui0c2kQ6iC3uoOEo7QLC04WJ//wbxqHoTH9AH1ncbAHREzxvvYzR60ayDo4ySIjTIgVHnpJOj9WQCU0zfzwLtJPKMz6fGz4gFwxXX8bhmj43X4s16qIB0aGqn8oe8bdb+ahOPgqORc5IHcREIcKB9Oda3OiX8fJczpdOXlUkgwNlAfykD3Tio7SV8QgL8I6qbuucl78zenwbW55k3u2E6LutfZd8JsLpfHUmt4qOlEt2V+PRhgyY+mUMSGcJfkNLHnz91NpM832jZnNAqrTtnxhj9+nlTa5dWwZPhnKcyHT+ggVb14UGVvrOyOFlnuuJRWTZ17h8UuR++ahR1hWFgdFcEUUMU+RpzNt5vgaMHvKxGcq//Ip/uf+1SuWnsxbuaUyVUoRiBD605PuMMc39w2qNYWt4gozO1+jktqqKnC9NqPtEGZaRbYsVUNiVWVqvtWK6UprNQF9pY7N3ETd27enqgYJ5fCZbT+wQ5LXYIst9Q/oxBjUA7Np3PzLSoVk0R60pscao+1+7nUcDMWXfxX9vWvuAlERJT7BptLvbf+6A1PScETpx6C8ufTMFA69nmU/nW38z9OHG503F2F4cJ3ywPHbw==
+# 2026-12-29T13:20:42Z api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT id, status, created_at, decided_at, LENGTH(note) AS kommentar FROM profiles WHERE castle = 'vaxholms-kastell' ORDER BY created_at"}
+>> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT id, status, created_at, decided_at, LENGTH(note) AS kommentar FROM profiles WHERE castle = 'vaxholms-kastell' ORDER BY created_at"}
+[
+ {
+  "results": [
+   {
+    "id": "b48372505b554acd9487584edf8f41ef",
+    "status": "pending",
+    "created_at": "2026-12-28T18:57:33.409Z",
+    "decided_at": null,
+    "kommentar": null
+   }
+  ],
+  "success": true,
+  "meta": {
+   "served_by": "v3-prod",
+   "served_by_region": "WEUR",
+   "served_by_colo": "AMS",
+   "served_by_primary": true,
+   "timings": {
+    "sql_duration_ms": 0.8173
+   },
+   "duration": 0.8173,
+   "changes": 0,
+   "last_row_id": 0,
+   "changed_db": false,
+   "size_after": 86016,
+   "rows_read": 2,
+   "rows_written": 0,
+   "total_attempts": 1
+  }
+ }
+]
