@@ -1,14 +1,40 @@
-# 2026-12-29T13:20:42Z api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT id, status, created_at, decided_at, LENGTH(note) AS kommentar FROM profiles WHERE castle = 'vaxholms-kastell' ORDER BY created_at"}
->> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT id, status, created_at, decided_at, LENGTH(note) AS kommentar FROM profiles WHERE castle = 'vaxholms-kastell' ORDER BY created_at"}
+# 2026-12-29T13:27:54Z api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "UPDATE profiles SET data = json_set(json_remove(data, '$.offers[3]'), '$.links[3].label', 'Parkering i Vaxholm', '$.links[3].url', 'https://kastelletvaxholm.se/innan-ankomst/parkering-i-vaxholm/') WHERE id = 'b48372505b554acd9487584edf8f41ef' AND status = 'pending' AND json_extract(data, '$.offers[3]') = 'restaurang-och-kafe' AND json_extract(data, '$.links[3].url') = 'https://kastelletvaxholm.se/boende-bokning/att-bo-pa-kastellet/'"} ;; api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "SELECT status, json_extract(data,'$.offers') AS offers, json_extract(data,'$.links[3]') AS lank, json_array_length(data,'$.links') AS lankar, json_array_length(data,'$.images') AS bilder, LENGTH(json_extract(data,'$.text')) AS textlangd, (SELECT COUNT(*) FROM profiles WHERE castle='vaxholms-kastell') AS versioner FROM profiles WHERE id = 'b48372505b554acd9487584edf8f41ef'"}
+>> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "UPDATE profiles SET data = json_set(json_remove(data, '$.offers[3]'), '$.links[3].label', 'Parkering i Vaxholm', '$.links[3].url', 'https://kastelletvaxholm.se/innan-ankomst/parkering-i-vaxholm/') WHERE id = 'b48372505b554acd9487584edf8f41ef' AND status = 'pending' AND json_extract(data, '$.offers[3]') = 'restaurang-och-kafe' AND json_extract(data, '$.links[3].url') = 'https://kastelletvaxholm.se/boende-bokning/att-bo-pa-kastellet/'"}
+[
+ {
+  "results": [],
+  "success": true,
+  "meta": {
+   "served_by": "v3-prod",
+   "served_by_region": "WEUR",
+   "served_by_colo": "AMS",
+   "served_by_primary": true,
+   "timings": {
+    "sql_duration_ms": 0.3719
+   },
+   "duration": 0.3719,
+   "changes": 1,
+   "last_row_id": 0,
+   "changed_db": true,
+   "size_after": 81920,
+   "rows_read": 1,
+   "rows_written": 1,
+   "total_attempts": 1
+  }
+ }
+]
+>> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "SELECT status, json_extract(data,'$.offers') AS offers, json_extract(data,'$.links[3]') AS lank, json_array_length(data,'$.links') AS lankar, json_array_length(data,'$.images') AS bilder, LENGTH(json_extract(data,'$.text')) AS textlangd, (SELECT COUNT(*) FROM profiles WHERE castle='vaxholms-kastell') AS versioner FROM profiles WHERE id = 'b48372505b554acd9487584edf8f41ef'"}
 [
  {
   "results": [
    {
-    "id": "b48372505b554acd9487584edf8f41ef",
     "status": "pending",
-    "created_at": "2026-12-28T18:57:33.409Z",
-    "decided_at": null,
-    "kommentar": null
+    "offers": "[\"bo-pa-slott\",\"konferens\",\"brollop-och-fest\",\"besok\"]",
+    "lank": "{\"label\":\"Parkering i Vaxholm\",\"url\":\"https://kastelletvaxholm.se/innan-ankomst/parkering-i-vaxholm/\"}",
+    "lankar": 4,
+    "bilder": 12,
+    "textlangd": 1452,
+    "versioner": 1
    }
   ],
   "success": true,
@@ -18,13 +44,13 @@
    "served_by_colo": "AMS",
    "served_by_primary": true,
    "timings": {
-    "sql_duration_ms": 0.8173
+    "sql_duration_ms": 0.3436
    },
-   "duration": 0.8173,
+   "duration": 0.3436,
    "changes": 0,
    "last_row_id": 0,
    "changed_db": false,
-   "size_after": 86016,
+   "size_after": 81920,
    "rows_read": 2,
    "rows_written": 0,
    "total_attempts": 1
