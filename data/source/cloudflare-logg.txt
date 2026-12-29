@@ -1,5 +1,5 @@
-# 2026-12-29T14:17:19Z api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"INSERT INTO profiles (id, castle, data, user_id, status, created_at) SELECT 'prov20261229publicering00000000a', p.castle, p.data, u.id, 'pending', '2026-12-29T14:17:00.000Z' FROM profiles p, users u WHERE p.id = 'b48372505b554acd9487584edf8f41ef' AND p.status = 'approved' AND u.email = 'daniel@konstad.se' AND NOT EXISTS (SELECT 1 FROM profiles WHERE status = 'pending')"} ;; api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT p.id, p.status, p.data = (SELECT data FROM profiles WHERE id = 'b48372505b554acd9487584edf8f41ef') AS lika FROM profiles p ORDER BY created_at"}
->> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"INSERT INTO profiles (id, castle, data, user_id, status, created_at) SELECT 'prov20261229publicering00000000a', p.castle, p.data, u.id, 'pending', '2026-12-29T14:17:00.000Z' FROM profiles p, users u WHERE p.id = 'b48372505b554acd9487584edf8f41ef' AND p.status = 'approved' AND u.email = 'daniel@konstad.se' AND NOT EXISTS (SELECT 1 FROM profiles WHERE status = 'pending')"}
+# 2026-12-29T14:18:57Z api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"DELETE FROM profiles WHERE id = 'prov20261229publicering00000000a'"} ;; api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT id, status, (SELECT COUNT(*) FROM images WHERE status = 'approved') AS bilder FROM profiles"} ;; api GET /accounts/{account}/workers/scripts/slottsregistret/secrets
+>> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"DELETE FROM profiles WHERE id = 'prov20261229publicering00000000a'"}
 [
  {
   "results": [],
@@ -10,32 +10,27 @@
    "served_by_colo": "AMS",
    "served_by_primary": true,
    "timings": {
-    "sql_duration_ms": 1.3399
+    "sql_duration_ms": 0.2099
    },
-   "duration": 1.3399,
+   "duration": 0.2099,
    "changes": 1,
-   "last_row_id": 2,
+   "last_row_id": 0,
    "changed_db": true,
-   "size_after": 90112,
-   "rows_read": 5,
-   "rows_written": 3,
+   "size_after": 86016,
+   "rows_read": 1,
+   "rows_written": 1,
    "total_attempts": 1
   }
  }
 ]
->> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT p.id, p.status, p.data = (SELECT data FROM profiles WHERE id = 'b48372505b554acd9487584edf8f41ef') AS lika FROM profiles p ORDER BY created_at"}
+>> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT id, status, (SELECT COUNT(*) FROM images WHERE status = 'approved') AS bilder FROM profiles"}
 [
  {
   "results": [
    {
     "id": "b48372505b554acd9487584edf8f41ef",
-    "status": "approved",
-    "lika": 1
-   },
-   {
-    "id": "prov20261229publicering00000000a",
-    "status": "pending",
-    "lika": 1
+    "status": "replaced",
+    "bilder": 0
    }
   ],
   "success": true,
@@ -45,16 +40,23 @@
    "served_by_colo": "AMS",
    "served_by_primary": true,
    "timings": {
-    "sql_duration_ms": 0.3087
+    "sql_duration_ms": 0.2333
    },
-   "duration": 0.3087,
+   "duration": 0.2333,
    "changes": 0,
-   "last_row_id": 2,
+   "last_row_id": 0,
    "changed_db": false,
-   "size_after": 90112,
-   "rows_read": 5,
+   "size_after": 86016,
+   "rows_read": 13,
    "rows_written": 0,
    "total_attempts": 1
   }
+ }
+]
+>> api GET /accounts/{account}/workers/scripts/slottsregistret/secrets
+[
+ {
+  "name": "GITHUB_TOKEN",
+  "type": "secret_text"
  }
 ]
