@@ -1,5 +1,303 @@
-# 2026-12-29T13:37:18Z api POST /graphql {"query":"{viewer{zones(filter:{zoneTag:\"{zone}\"}){emailSendingAdaptive(limit:20,orderBy:[datetime_DESC],filter:{datetime_geq:\"2026-12-28T18:00:00Z\",datetime_leq:\"2026-12-29T23:59:00Z\"}){datetime status subject errorCause}}}}"} ;; api POST /graphql {"query":"{viewer{zones(filter:{zoneTag:\"{zone}\"}){emailSendingAdaptiveGroups(limit:20,filter:{datetime_geq:\"2026-12-28T18:00:00Z\",datetime_leq:\"2026-12-29T23:59:00Z\"}){count dimensions{status datetimeMinute}}}}}"}
->> api POST /graphql {"query":"{viewer{zones(filter:{zoneTag:\"{zone}\"}){emailSendingAdaptive(limit:20,orderBy:[datetime_DESC],filter:{datetime_geq:\"2026-12-28T18:00:00Z\",datetime_leq:\"2026-12-29T23:59:00Z\"}){datetime status subject errorCause}}}}"}
-{"data":{"viewer":{"zones":[{"emailSendingAdaptive":[{"datetime":"2026-12-28T18:57:33Z","errorCause":"","status":"delivered","subject":"=?UTF-8?B?TnlhIHVwcGdpZnRlciBhdHQgZ3JhbnNrYSDigJMgVmF4aG9sbXMga2FzdGVsbA==?="},{"datetime":"2026-12-28T18:33:55Z","errorCause":"","status":"delivered","subject":"Din =?utf-8?b?aW5sb2dnbmluZ3Nsw6Ruaw==?= till Slottsregistret.se"},{"datetime":"2026-12-28T18:08:39Z","errorCause":"","status":"delivered","subject":"Ni kan nu =?utf-8?b?c2vDtnRh?= Vaxholms kastell =?utf-8?b?cMOl?= Slottsregistret.se"},{"datetime":"2026-12-28T18:08:10Z","errorCause":"","status":"delivered","subject":"Din =?utf-8?b?aW5sb2dnbmluZ3Nsw6Ruaw==?= till Slottsregistret.se"},{"datetime":"2026-12-28T18:06:52Z","errorCause":"","status":"delivered","subject":"=?UTF-8?B?TnkgYW5zw7ZrYW4gb20ga29udG8g4oCTIFZheGhvbG1zIGthc3RlbGw=?="},{"datetime":"2026-12-28T18:06:28Z","errorCause":"","status":"delivered","subject":"=?UTF-8?B?TnkgYW5zw7ZrYW4gb20ga29udG8g4oCTIFZheGhvbG1zIGthc3RlbGw=?="}]}]}},"errors":null}
->> api POST /graphql {"query":"{viewer{zones(filter:{zoneTag:\"{zone}\"}){emailSendingAdaptiveGroups(limit:20,filter:{datetime_geq:\"2026-12-28T18:00:00Z\",datetime_leq:\"2026-12-29T23:59:00Z\"}){count dimensions{status datetimeMinute}}}}}"}
-{"data":{"viewer":{"zones":[{"emailSendingAdaptiveGroups":[{"count":1,"dimensions":{"datetimeMinute":"2026-12-28T18:57:00Z","status":"delivered"}},{"count":2,"dimensions":{"datetimeMinute":"2026-12-28T18:08:00Z","status":"delivered"}},{"count":2,"dimensions":{"datetimeMinute":"2026-12-28T18:06:00Z","status":"delivered"}},{"count":1,"dimensions":{"datetimeMinute":"2026-12-28T18:33:00Z","status":"delivered"}}]}]}},"errors":null}
+# 2026-12-29T13:38:05Z api POST /accounts/{account}/workers/observability/telemetry/query {"queryId":"mejl","view":"events","limit":50,"timeframe":{"from":1798551000000,"to":1798554600000},"parameters":{"datasets":["cloudflare-workers"],"filters":[{"key":"$metadata.service","operation":"eq","type":"string","value":"slottsregistret"},{"key":"$metadata.message","operation":"includes","type":"string","value":"Mejl"}]}} ;; api POST /graphql {"query":"{viewer{zones(filter:{zoneTag:\"{zone}\"}){emailSendingAdaptive(limit:20,orderBy:[datetime_DESC],filter:{datetime_geq:\"2026-12-29T00:00:00Z\",datetime_leq:\"2026-12-29T23:59:00Z\"}){datetime status subject errorCause}}}}"}
+>> api POST /accounts/{account}/workers/observability/telemetry/query {"queryId":"mejl","view":"events","limit":50,"timeframe":{"from":1798551000000,"to":1798554600000},"parameters":{"datasets":["cloudflare-workers"],"filters":[{"key":"$metadata.service","operation":"eq","type":"string","value":"slottsregistret"},{"key":"$metadata.message","operation":"includes","type":"string","value":"Mejl"}]}}
+{
+ "run": {
+  "id": "oe67x4wuaxgop3jnay52y7l5",
+  "query": {
+   "id": "mejl",
+   "description": "",
+   "name": "",
+   "generated": false,
+   "parameters": {
+    "datasets": [
+     "cloudflare-workers"
+    ],
+    "filters": [
+     {
+      "key": "$metadata.service",
+      "operation": "eq",
+      "value": "slottsregistret",
+      "type": "string"
+     },
+     {
+      "key": "$metadata.message",
+      "operation": "includes",
+      "value": "Mejl",
+      "type": "string"
+     }
+    ]
+   },
+   "workspaceId": "36f39bea33a1d0e03815a8b01039efea",
+   "environmentId": "cloudflare",
+   "userId": "d0e330335ec5973032529b9334264bca",
+   "created": "2026-12-29T13:38:06.295Z",
+   "updated": "2026-12-29T13:38:06.295Z"
+  },
+  "accountId": "36f39bea33a1d0e03815a8b01039efea",
+  "timeframe": {
+   "from": 1798551000000,
+   "to": 1798554600000
+  },
+  "userId": "d0e330335ec5973032529b9334264bca",
+  "status": "COMPLETED",
+  "granularity": 60000,
+  "dry": false,
+  "statistics": {
+   "elapsed": 0.09769987699999999,
+   "rows_read": 158813,
+   "bytes_read": 4049090,
+   "abr_level": 1
+  }
+ },
+ "events": {
+  "events": [],
+  "fields": [],
+  "count": 0,
+  "series": [
+   {
+    "time": "2026-12-29 13:31:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:32:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:33:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:34:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:35:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:36:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:37:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:38:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:39:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:40:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:41:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:42:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:43:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:44:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:45:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:46:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:47:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:48:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:49:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:50:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:51:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:52:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:53:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:54:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:55:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:56:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:57:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:58:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 13:59:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:00:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:01:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:02:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:03:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:04:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:05:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:06:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:07:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:08:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:09:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:10:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:11:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:12:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:13:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:14:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:15:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:16:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:17:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:18:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:19:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:20:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:21:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:22:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:23:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:24:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:25:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:26:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:27:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:28:00",
+    "data": []
+   },
+   {
+    "time": "2026-12-29 14:29:00",
+    "data": []
+   }
+  ]
+ },
+ "statistics": {
+  "elapsed": 0.09769987699999999,
+  "rows_read": 158813,
+  "bytes_read": 4049090,
+  "abr_level": 1
+ }
+}
+>> api POST /graphql {"query":"{viewer{zones(filter:{zoneTag:\"{zone}\"}){emailSendingAdaptive(limit:20,orderBy:[datetime_DESC],filter:{datetime_geq:\"2026-12-29T00:00:00Z\",datetime_leq:\"2026-12-29T23:59:00Z\"}){datetime status subject errorCause}}}}"}
+{"data":{"viewer":{"zones":[{"emailSendingAdaptive":[]}]}},"errors":null}
