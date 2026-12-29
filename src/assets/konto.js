@@ -194,7 +194,7 @@
     var status = c.membership !== 'approved' ? 'Ansökan väntar på att godkännas.'
       : c.latest && c.latest.status === 'pending' ? 'Era senaste ändringar väntar på granskning. Ni kan fortsätta ändra.'
       : c.latest && c.latest.status === 'rejected' ? 'De senaste ändringarna godkändes inte' + (c.latest.note ? ': ' + c.latest.note : '.')
-      : c.live ? 'Uppgifterna är godkända. Ändringar syns på sajten inom ett dygn efter granskningen.' + (c.latest && c.latest.status === 'approved' && c.latest.note ? ' Vår kommentar: ' + c.latest.note : '') : 'Fyll i och skicka, så granskar vi uppgifterna innan de syns.';
+      : c.live ? 'Uppgifterna är godkända. Ändringar syns på sajten strax efter att vi har godkänt dem.' + (c.latest && c.latest.status === 'approved' && c.latest.note ? ' Vår kommentar: ' + c.latest.note : '') : 'Fyll i och skicka, så granskar vi uppgifterna innan de syns.';
     var form = el('form', { class: 'form account-form account-castle' }, [
       el('h2', {}, [el('a', { href: '/slott/' + c.slug + '/', text: c.name })]),
       el('p', { class: 'note', text: status }),
@@ -298,7 +298,7 @@
             if (j.error === 'note') input.focus();
             return;
           }
-          box.textContent = b[0] === 'ja' ? 'Godkänd. Slottet får ett mejl.' : typ === 'konto' && !input.value.trim() ? 'Nekad. Inget mejl skickades.' : 'Nekad. Slottet får ett mejl.';
+          box.textContent = b[0] === 'ja' ? 'Godkänd. Slottet får ett mejl.' + (typ === 'konto' ? '' : j.live ? ' Sajten uppdateras nu och är klar om några minuter.' : ' Sajten uppdateras inom ett dygn.') : typ === 'konto' && !input.value.trim() ? 'Nekad. Inget mejl skickades.' : 'Nekad. Slottet får ett mejl.';
         });
       });
       box.appendChild(btn);

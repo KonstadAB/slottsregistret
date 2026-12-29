@@ -1,12 +1,12 @@
-# Bygger och publicerar sajten till Cloudflare (Workern slottsregistret) vid varje push till main och varje natt
-# (då kommer slottens godkända ändringar från kontona med, se worker/konto.js).
+# Bygger och publicerar sajten till Cloudflare (Workern slottsregistret) vid varje push till main, direkt när Daniel
+# godkänner ett slotts ändringar (worker/konto.js startar den) och en gång per dygn som reserv.
 # Kräver hemligheten CLOUDFLARE_API_TOKEN (behörighet att redigera Workers).
 name: Publicera
 on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 3 * * *' # varje natt, så att slottens godkända ändringar kommer ut på sajten
+    - cron: '17 3 * * *' # reserv för slottens godkända ändringar; GitHub startar den ofta flera timmar senare
   workflow_dispatch:
     inputs:
       token:

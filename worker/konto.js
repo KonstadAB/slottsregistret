@@ -4,7 +4,8 @@
 // - Ett slott söker om att få sköta sin sida (/konto/ansok/). Daniel godkänner i /konto/granska/ (administratörer i ADMIN_EMAILS).
 // - Slottet skickar in sina uppgifter; de syns på sajten först när Daniel har godkänt dem.
 // - /api/profiler.json visar de godkända uppgifterna (offentliga, de står ändå på sajten). Publiceringen hämtar dem
-//   till data/slottsprofiler.json och bygger om sajten (.github/workflows/publicera.yml).
+//   till data/slottsprofiler.json och bygger om sajten (.github/workflows/publicera.yml). Den startas härifrån direkt när
+//   Daniel godkänner (hemligheten GITHUB_TOKEN), och en gång per dygn som reserv.
 // - Bilder laddas upp en och en till R2 (bindningen IMAGES) och visas för andra först när Daniel har godkänt uppgifterna de
 //   hör till. Vem som intygade rätten till bilden, och när, sparas i tabellen images.
 // Databasen är D1 (bindningen DB, tabellerna i migrations/). Saknas bindningarna svarar allt "kommer snart".
@@ -76,6 +77,20 @@ async function tellCastle(env, to, name, subject, paras) {
   if (!env.EMAIL || admins(env).includes(to)) return;
   const text = [`Hej${name ? ' ' + name.split(' ')[0] : ''}!`, ...paras.filter(Boolean), 'Har ni frågor är det bara att svara på det här mejlet.', 'Vänliga hälsningar\nSlottsregistret.se'].join('\n\n') + '\n';
   await env.EMAIL.send({ from: { email: FROM, name: 'Slottsregistret.se' }, to, subject, text, replyTo: 'kontakt@slottsregistret.se' });
+}
+
+// Startar publiceringen, så att det som just godkändes syns på sajten om några minuter. Hemligheten GITHUB_TOKEN får bara
+// starta arbetsflöden i sajtens arkiv (Actions: write). Saknas den eller svarar GitHub fel kommer ändringen med i dygnets körning.
+async function publish(env) {
+  if (!env.GITHUB_TOKEN) return false;
+  try {
+    const r = await fetch('https://api.github.com/repos/KonstadAB/slottsregistret/actions/workflows/publicera.yml/dispatches', {
+      method: 'POST', body: JSON.stringify({ ref: 'main' }), signal: AbortSignal.timeout(8000),
+      headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'content-type': 'application/json', 'user-agent': 'slottsregistret.se', 'x-github-api-version': '2022-11-28' },
+    });
+    if (!r.ok) console.log('Publiceringen startade inte:', r.status);
+    return r.ok;
+  } catch (e) { console.log('Publiceringen startade inte:', e.message); return false; }
 }
 
 // Meddelande till Daniel (samma väg som formulären).
@@ -369,13 +384,14 @@ async function konto(request, env, ctx) {
         }
         await env.DB.batch(stmts);
         if (env.IMAGES) ctx.waitUntil(sweepImages(env).catch(e => console.log('Bildstädning:', e.message)));
+        const live = yes && await publish(env), when = live ? 'om några minuter' : 'inom ett dygn';
         const castle = (all.get(p.castle) || {}).name || p.castle, page = `${url.origin}/slott/${p.castle}/`;
         const mail = !yes ? [`Ändringarna om ${castle} behöver justeras`, [`Tack för uppgifterna om ${castle}! Vi har tittat igenom dem, men kunde inte godkänna dem som de är.`, `Vår kommentar: ${note}`,
           `Det ni skrev finns kvar i formuläret. Logga in, justera och skicka in igen: ${url.origin}/konto/`]]
-          : changed.length ? [`Uppgifterna om ${castle} är godkända, med en ändring`, [`Tack för uppgifterna om ${castle}! De är godkända och syns på sidan inom ett dygn: ${page}`, `Vi har gjort en ändring. Vår kommentar: ${note}`, ...changed]]
-          : [`Uppgifterna om ${castle} är godkända`, [`Tack för uppgifterna om ${castle}! De är godkända och syns på sidan inom ett dygn: ${page}`, note && `Vår kommentar: ${note}`]];
+          : changed.length ? [`Uppgifterna om ${castle} är godkända, med en ändring`, [`Tack för uppgifterna om ${castle}! De är godkända och syns på sidan ${when}: ${page}`, `Vi har gjort en ändring. Vår kommentar: ${note}`, ...changed]]
+          : [`Uppgifterna om ${castle} är godkända`, [`Tack för uppgifterna om ${castle}! De är godkända och syns på sidan ${when}: ${page}`, note && `Vår kommentar: ${note}`]];
         ctx.waitUntil(tellCastle(env, p.email, p.name, ...mail).catch(e => console.log('Mejlet till slottet gick inte iväg:', e.message)));
-        return json({ success: true });
+        return json({ success: true, live });
       }
       return fail(400, 'typ');
     }
