@@ -1,5 +1,5 @@
-# 2026-12-29T13:27:54Z api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "UPDATE profiles SET data = json_set(json_remove(data, '$.offers[3]'), '$.links[3].label', 'Parkering i Vaxholm', '$.links[3].url', 'https://kastelletvaxholm.se/innan-ankomst/parkering-i-vaxholm/') WHERE id = 'b48372505b554acd9487584edf8f41ef' AND status = 'pending' AND json_extract(data, '$.offers[3]') = 'restaurang-och-kafe' AND json_extract(data, '$.links[3].url') = 'https://kastelletvaxholm.se/boende-bokning/att-bo-pa-kastellet/'"} ;; api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "SELECT status, json_extract(data,'$.offers') AS offers, json_extract(data,'$.links[3]') AS lank, json_array_length(data,'$.links') AS lankar, json_array_length(data,'$.images') AS bilder, LENGTH(json_extract(data,'$.text')) AS textlangd, (SELECT COUNT(*) FROM profiles WHERE castle='vaxholms-kastell') AS versioner FROM profiles WHERE id = 'b48372505b554acd9487584edf8f41ef'"}
->> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "UPDATE profiles SET data = json_set(json_remove(data, '$.offers[3]'), '$.links[3].label', 'Parkering i Vaxholm', '$.links[3].url', 'https://kastelletvaxholm.se/innan-ankomst/parkering-i-vaxholm/') WHERE id = 'b48372505b554acd9487584edf8f41ef' AND status = 'pending' AND json_extract(data, '$.offers[3]') = 'restaurang-och-kafe' AND json_extract(data, '$.links[3].url') = 'https://kastelletvaxholm.se/boende-bokning/att-bo-pa-kastellet/'"}
+# 2026-12-29T13:31:42Z api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "UPDATE profiles SET data = json_set(data, '$.text', replace(json_extract(data,'$.text'), 'aktiviteter för förbokade sällskap.', 'aktiviteter för förbokade sällskap. Mat och fika på ön serveras bara till förbokade grupper, men i Vaxholm finns gott om restauranger och kaféer.')) WHERE id = 'b48372505b554acd9487584edf8f41ef' AND status = 'pending' AND instr(json_extract(data,'$.text'), 'aktiviteter för förbokade sällskap.') > 0 AND instr(json_extract(data,'$.text'), 'Mat och fika') = 0"} ;; api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "SELECT status, json_extract(data,'$.offers') AS offers, LENGTH(json_extract(data,'$.text')) AS textlangd, substr(json_extract(data,'$.text'), instr(json_extract(data,'$.text'),'Under sommaren'), 380) AS stycke FROM profiles WHERE id = 'b48372505b554acd9487584edf8f41ef'"}
+>> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "UPDATE profiles SET data = json_set(data, '$.text', replace(json_extract(data,'$.text'), 'aktiviteter för förbokade sällskap.', 'aktiviteter för förbokade sällskap. Mat och fika på ön serveras bara till förbokade grupper, men i Vaxholm finns gott om restauranger och kaféer.')) WHERE id = 'b48372505b554acd9487584edf8f41ef' AND status = 'pending' AND instr(json_extract(data,'$.text'), 'aktiviteter för förbokade sällskap.') > 0 AND instr(json_extract(data,'$.text'), 'Mat och fika') = 0"}
 [
  {
   "results": [],
@@ -10,31 +10,28 @@
    "served_by_colo": "AMS",
    "served_by_primary": true,
    "timings": {
-    "sql_duration_ms": 0.3719
+    "sql_duration_ms": 0.6441
    },
-   "duration": 0.3719,
+   "duration": 0.6441,
    "changes": 1,
    "last_row_id": 0,
    "changed_db": true,
-   "size_after": 81920,
+   "size_after": 86016,
    "rows_read": 1,
    "rows_written": 1,
    "total_attempts": 1
   }
  }
 ]
->> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "SELECT status, json_extract(data,'$.offers') AS offers, json_extract(data,'$.links[3]') AS lank, json_array_length(data,'$.links') AS lankar, json_array_length(data,'$.images') AS bilder, LENGTH(json_extract(data,'$.text')) AS textlangd, (SELECT COUNT(*) FROM profiles WHERE castle='vaxholms-kastell') AS versioner FROM profiles WHERE id = 'b48372505b554acd9487584edf8f41ef'"}
+>> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql": "SELECT status, json_extract(data,'$.offers') AS offers, LENGTH(json_extract(data,'$.text')) AS textlangd, substr(json_extract(data,'$.text'), instr(json_extract(data,'$.text'),'Under sommaren'), 380) AS stycke FROM profiles WHERE id = 'b48372505b554acd9487584edf8f41ef'"}
 [
  {
   "results": [
    {
     "status": "pending",
     "offers": "[\"bo-pa-slott\",\"konferens\",\"brollop-och-fest\",\"besok\"]",
-    "lank": "{\"label\":\"Parkering i Vaxholm\",\"url\":\"https://kastelletvaxholm.se/innan-ankomst/parkering-i-vaxholm/\"}",
-    "lankar": 4,
-    "bilder": 12,
-    "textlangd": 1452,
-    "versioner": 1
+    "textlangd": 1562,
+    "stycke": "Under sommaren finns även möjlighet att besöka Vaxholms Fästnings Museum, konstutställningar och gallerier. På ön arrangeras också konferenser, bröllop, fester och aktiviteter för förbokade sällskap. Mat och fika på ön serveras bara till förbokade grupper, men i Vaxholm finns gott om restauranger och kaféer.\n\nNär dagens utflyktsbesökare lämnat ön väntar en annan sida av Kastell"
    }
   ],
   "success": true,
@@ -44,14 +41,14 @@
    "served_by_colo": "AMS",
    "served_by_primary": true,
    "timings": {
-    "sql_duration_ms": 0.3436
+    "sql_duration_ms": 0.2052
    },
-   "duration": 0.3436,
+   "duration": 0.2052,
    "changes": 0,
    "last_row_id": 0,
    "changed_db": false,
-   "size_after": 81920,
-   "rows_read": 2,
+   "size_after": 86016,
+   "rows_read": 1,
    "rows_written": 0,
    "total_attempts": 1
   }
