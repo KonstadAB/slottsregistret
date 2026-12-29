@@ -1,166 +1,38 @@
-# 2026-12-29T14:19:36Z api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT id, castle, status, created_at, reviewed_at, length(data) AS langd FROM profiles"} ;; api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT * FROM images"} ;; api GET /accounts/{account}/r2/buckets/slottsregistret-bilder/objects
->> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT id, castle, status, created_at, reviewed_at, length(data) AS langd FROM profiles"}
-!! POST /accounts/36f39bea33a1d0e03815a8b01039efea/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query -> 400 [{"code":7500,"message":"no such column: reviewed_at at offset 39: SQLITE_ERROR"}]
-[]
->> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT * FROM images"}
+# 2026-12-29T14:20:16Z api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"UPDATE profiles SET status = 'approved' WHERE id = 'b48372505b554acd9487584edf8f41ef' AND status = 'replaced' AND NOT EXISTS (SELECT 1 FROM profiles WHERE castle = 'vaxholms-kastell' AND status IN ('approved','pending'))"} ;; api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT id, status, decided_at, json_array_length(data, '$.images') AS bilder, (SELECT COUNT(*) FROM images WHERE status = 'godkand') AS godkanda FROM profiles"}
+>> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"UPDATE profiles SET status = 'approved' WHERE id = 'b48372505b554acd9487584edf8f41ef' AND status = 'replaced' AND NOT EXISTS (SELECT 1 FROM profiles WHERE castle = 'vaxholms-kastell' AND status IN ('approved','pending'))"}
+[
+ {
+  "results": [],
+  "success": true,
+  "meta": {
+   "served_by": "v3-prod",
+   "served_by_region": "WEUR",
+   "served_by_colo": "AMS",
+   "served_by_primary": true,
+   "timings": {
+    "sql_duration_ms": 0.7587
+   },
+   "duration": 0.7587,
+   "changes": 1,
+   "last_row_id": 0,
+   "changed_db": true,
+   "size_after": 86016,
+   "rows_read": 4,
+   "rows_written": 2,
+   "total_attempts": 1
+  }
+ }
+]
+>> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT id, status, decided_at, json_array_length(data, '$.images') AS bilder, (SELECT COUNT(*) FROM images WHERE status = 'godkand') AS godkanda FROM profiles"}
 [
  {
   "results": [
    {
-    "id": "c50c709ff83d41b288cd1769c1b6fc46",
-    "castle": "vaxholms-kastell",
-    "user_id": "830a13502bbc486188deae9bc9ca5aa7",
-    "w": 2000,
-    "h": 1464,
-    "bytes": 683173,
-    "status": "godkand",
-    "rights_at": "2026-12-28T18:57:33.372Z",
-    "rights_by": "info@kastelletvaxholm.se",
-    "created_at": "2026-12-28T18:40:54.497Z",
-    "decided_at": "2026-12-29T14:18:00.137Z"
-   },
-   {
-    "id": "8b07792635e8474baf46ee621229dbba",
-    "castle": "vaxholms-kastell",
-    "user_id": "830a13502bbc486188deae9bc9ca5aa7",
-    "w": 2000,
-    "h": 1328,
-    "bytes": 589074,
-    "status": "godkand",
-    "rights_at": "2026-12-28T18:57:33.372Z",
-    "rights_by": "info@kastelletvaxholm.se",
-    "created_at": "2026-12-28T18:42:03.341Z",
-    "decided_at": "2026-12-29T14:18:00.137Z"
-   },
-   {
-    "id": "035529774aa94fcab5bc4d9344112ebf",
-    "castle": "vaxholms-kastell",
-    "user_id": "830a13502bbc486188deae9bc9ca5aa7",
-    "w": 1772,
-    "h": 1175,
-    "bytes": 254072,
-    "status": "godkand",
-    "rights_at": "2026-12-28T18:57:33.372Z",
-    "rights_by": "info@kastelletvaxholm.se",
-    "created_at": "2026-12-28T18:42:20.539Z",
-    "decided_at": "2026-12-29T14:18:00.137Z"
-   },
-   {
-    "id": "462810c4c08642b7872884a3c7a25347",
-    "castle": "vaxholms-kastell",
-    "user_id": "830a13502bbc486188deae9bc9ca5aa7",
-    "w": 2000,
-    "h": 1328,
-    "bytes": 214535,
-    "status": "godkand",
-    "rights_at": "2026-12-28T18:57:33.372Z",
-    "rights_by": "info@kastelletvaxholm.se",
-    "created_at": "2026-12-28T18:43:36.694Z",
-    "decided_at": "2026-12-29T14:18:00.137Z"
-   },
-   {
-    "id": "c32a570bfc464fcc9e513d442356d29b",
-    "castle": "vaxholms-kastell",
-    "user_id": "830a13502bbc486188deae9bc9ca5aa7",
-    "w": 2000,
-    "h": 1333,
-    "bytes": 538163,
-    "status": "godkand",
-    "rights_at": "2026-12-28T18:57:33.372Z",
-    "rights_by": "info@kastelletvaxholm.se",
-    "created_at": "2026-12-28T18:46:45.830Z",
-    "decided_at": "2026-12-29T14:18:00.137Z"
-   },
-   {
-    "id": "c60bea8122df4b8f8a39785d051ab215",
-    "castle": "vaxholms-kastell",
-    "user_id": "830a13502bbc486188deae9bc9ca5aa7",
-    "w": 2000,
-    "h": 1333,
-    "bytes": 362088,
-    "status": "godkand",
-    "rights_at": "2026-12-28T18:57:33.372Z",
-    "rights_by": "info@kastelletvaxholm.se",
-    "created_at": "2026-12-28T18:47:06.945Z",
-    "decided_at": "2026-12-29T14:18:00.137Z"
-   },
-   {
-    "id": "258d80044a464282808d70c95a58b2b6",
-    "castle": "vaxholms-kastell",
-    "user_id": "830a13502bbc486188deae9bc9ca5aa7",
-    "w": 1722,
-    "h": 1290,
-    "bytes": 348862,
-    "status": "godkand",
-    "rights_at": "2026-12-28T18:57:33.372Z",
-    "rights_by": "info@kastelletvaxholm.se",
-    "created_at": "2026-12-28T18:47:56.490Z",
-    "decided_at": "2026-12-29T14:18:00.137Z"
-   },
-   {
-    "id": "8553b91ea3674970b244b21834d1a377",
-    "castle": "vaxholms-kastell",
-    "user_id": "830a13502bbc486188deae9bc9ca5aa7",
-    "w": 1722,
-    "h": 1214,
-    "bytes": 425369,
-    "status": "godkand",
-    "rights_at": "2026-12-28T18:57:33.372Z",
-    "rights_by": "info@kastelletvaxholm.se",
-    "created_at": "2026-12-28T18:48:16.594Z",
-    "decided_at": "2026-12-29T14:18:00.137Z"
-   },
-   {
-    "id": "9dd309392a274db0ab52b4485ebb7810",
-    "castle": "vaxholms-kastell",
-    "user_id": "830a13502bbc486188deae9bc9ca5aa7",
-    "w": 1722,
-    "h": 1249,
-    "bytes": 471280,
-    "status": "godkand",
-    "rights_at": "2026-12-28T18:57:33.372Z",
-    "rights_by": "info@kastelletvaxholm.se",
-    "created_at": "2026-12-28T18:48:28.521Z",
-    "decided_at": "2026-12-29T14:18:00.137Z"
-   },
-   {
-    "id": "f0532339790d43318d90aeace2f038d0",
-    "castle": "vaxholms-kastell",
-    "user_id": "830a13502bbc486188deae9bc9ca5aa7",
-    "w": 1722,
-    "h": 1148,
-    "bytes": 308806,
-    "status": "godkand",
-    "rights_at": "2026-12-28T18:57:33.372Z",
-    "rights_by": "info@kastelletvaxholm.se",
-    "created_at": "2026-12-28T18:49:22.815Z",
-    "decided_at": "2026-12-29T14:18:00.137Z"
-   },
-   {
-    "id": "74ed7ba31213489f9d8b110c921d4178",
-    "castle": "vaxholms-kastell",
-    "user_id": "830a13502bbc486188deae9bc9ca5aa7",
-    "w": 1722,
-    "h": 1147,
-    "bytes": 341313,
-    "status": "godkand",
-    "rights_at": "2026-12-28T18:57:33.372Z",
-    "rights_by": "info@kastelletvaxholm.se",
-    "created_at": "2026-12-28T18:49:39.778Z",
-    "decided_at": "2026-12-29T14:18:00.137Z"
-   },
-   {
-    "id": "2e4c5826b2ea4ca380b75675e5d84ff7",
-    "castle": "vaxholms-kastell",
-    "user_id": "830a13502bbc486188deae9bc9ca5aa7",
-    "w": 1722,
-    "h": 1148,
-    "bytes": 265754,
-    "status": "godkand",
-    "rights_at": "2026-12-28T18:57:33.372Z",
-    "rights_by": "info@kastelletvaxholm.se",
-    "created_at": "2026-12-28T18:50:20.671Z",
-    "decided_at": "2026-12-29T14:18:00.137Z"
+    "id": "b48372505b554acd9487584edf8f41ef",
+    "status": "approved",
+    "decided_at": "2026-12-29T13:35:22.782Z",
+    "bilder": 12,
+    "godkanda": 12
    }
   ],
   "success": true,
@@ -170,239 +42,16 @@
    "served_by_colo": "AMS",
    "served_by_primary": true,
    "timings": {
-    "sql_duration_ms": 0.2542
+    "sql_duration_ms": 0.2892
    },
-   "duration": 0.2542,
+   "duration": 0.2892,
    "changes": 0,
    "last_row_id": 0,
    "changed_db": false,
    "size_after": 86016,
-   "rows_read": 12,
+   "rows_read": 13,
    "rows_written": 0,
    "total_attempts": 1
   }
- }
-]
->> api GET /accounts/{account}/r2/buckets/slottsregistret-bilder/objects
-[
- {
-  "key": "035529774aa94fcab5bc4d9344112ebf-l.jpg",
-  "etag": "b469e01ccac29a1aa0661914e547aae3",
-  "last_modified": "2026-12-28T18:42:20.482Z",
-  "size": 207397,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
- },
- {
-  "key": "035529774aa94fcab5bc4d9344112ebf-s.jpg",
-  "etag": "604326c9d5727e8823e46c48e2495591",
-  "last_modified": "2026-12-28T18:42:20.516Z",
-  "size": 46675,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
- },
- {
-  "key": "258d80044a464282808d70c95a58b2b6-l.jpg",
-  "etag": "75aa619b64578eb24d15d5857081942f",
-  "last_modified": "2026-12-28T18:47:56.454Z",
-  "size": 278351,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
- },
- {
-  "key": "258d80044a464282808d70c95a58b2b6-s.jpg",
-  "etag": "6caeb49bddd8b080bbf3dbf7c81d9db7",
-  "last_modified": "2026-12-28T18:47:56.463Z",
-  "size": 70511,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
- },
- {
-  "key": "2e4c5826b2ea4ca380b75675e5d84ff7-l.jpg",
-  "etag": "385aa74d5cf5707523c81bc4292d4d9c",
-  "last_modified": "2026-12-28T18:50:20.637Z",
-  "size": 210772,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
- },
- {
-  "key": "2e4c5826b2ea4ca380b75675e5d84ff7-s.jpg",
-  "etag": "94f924eb7d9012701c7e00413f7041cf",
-  "last_modified": "2026-12-28T18:50:20.591Z",
-  "size": 54982,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
- },
- {
-  "key": "462810c4c08642b7872884a3c7a25347-l.jpg",
-  "etag": "d0e64c47bd4bdae7636bd298f5fba2a6",
-  "last_modified": "2026-12-28T18:43:36.662Z",
-  "size": 174520,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
- },
- {
-  "key": "462810c4c08642b7872884a3c7a25347-s.jpg",
-  "etag": "5a951573826bd37cc174e2470c461b6d",
-  "last_modified": "2026-12-28T18:43:36.654Z",
-  "size": 40015,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
- },
- {
-  "key": "74ed7ba31213489f9d8b110c921d4178-l.jpg",
-  "etag": "a347b3a12febd51584b2a92d032a0cab",
-  "last_modified": "2026-12-28T18:49:39.745Z",
-  "size": 276539,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
- },
- {
-  "key": "74ed7ba31213489f9d8b110c921d4178-s.jpg",
-  "etag": "97787fa5a7739eda6a3372c7beb4a2db",
-  "last_modified": "2026-12-28T18:49:39.726Z",
-  "size": 64774,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
- },
- {
-  "key": "8553b91ea3674970b244b21834d1a377-l.jpg",
-  "etag": "ae7a2b42f66b3dc5ba6e908a20943886",
-  "last_modified": "2026-12-28T18:48:16.564Z",
-  "size": 336126,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
- },
- {
-  "key": "8553b91ea3674970b244b21834d1a377-s.jpg",
-  "etag": "973781be70e6d16a765f9c46c7845512",
-  "last_modified": "2026-12-28T18:48:16.516Z",
-  "size": 89243,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
- },
- {
-  "key": "8b07792635e8474baf46ee621229dbba-l.jpg",
-  "etag": "ef41a264cd4fdefceb4d51772ec50628",
-  "last_modified": "2026-12-28T18:42:03.302Z",
-  "size": 473950,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
- },
- {
-  "key": "8b07792635e8474baf46ee621229dbba-s.jpg",
-  "etag": "44996476c3045fa35d0706adf678dfb1",
-  "last_modified": "2026-12-28T18:42:03.320Z",
-  "size": 115124,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
- },
- {
-  "key": "9dd309392a274db0ab52b4485ebb7810-l.jpg",
-  "etag": "e44571cbf745e8a150bb1a2dceefae6c",
-  "last_modified": "2026-12-28T18:48:28.486Z",
-  "size": 374965,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
- },
- {
-  "key": "9dd309392a274db0ab52b4485ebb7810-s.jpg",
-  "etag": "984a4c1b8571a2e930ae4395f1627933",
-  "last_modified": "2026-12-28T18:48:28.492Z",
-  "size": 96315,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
- },
- {
-  "key": "c32a570bfc464fcc9e513d442356d29b-l.jpg",
-  "etag": "390879d8dd51c668e2178bf40d1d0616",
-  "last_modified": "2026-12-28T18:46:45.789Z",
-  "size": 435993,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
- },
- {
-  "key": "c32a570bfc464fcc9e513d442356d29b-s.jpg",
-  "etag": "0bfcdea28d3d637004087ede0458e7ba",
-  "last_modified": "2026-12-28T18:46:45.807Z",
-  "size": 102170,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
- },
- {
-  "key": "c50c709ff83d41b288cd1769c1b6fc46-l.jpg",
-  "etag": "7da60f660335a71f4a08bf47ba2e0aff",
-  "last_modified": "2026-12-28T18:40:54.464Z",
-  "size": 566875,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
- },
- {
-  "key": "c50c709ff83d41b288cd1769c1b6fc46-s.jpg",
-  "etag": "db08bd3ee4daa1678db9a0a62c0cbbd0",
-  "last_modified": "2026-12-28T18:40:54.005Z",
-  "size": 116298,
-  "http_metadata": {
-   "contentType": "image/jpeg"
-  },
-  "custom_metadata": {},
-  "storage_class": "Standard"
  }
 ]
