@@ -1,194 +1,41 @@
-# 2026-12-29T14:16:33Z api GET /accounts/{account}/workers/scripts/slottsregistret/secrets ;; api GET /accounts/{account}/workers/scripts/slottsregistret/deployments ;; api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT (SELECT COUNT(*) FROM users WHERE email = 'daniel@konstad.se') AS admin, (SELECT COUNT(*) FROM profiles WHERE status='pending') AS vantar, (SELECT COUNT(*) FROM profiles) AS alla"}
->> api GET /accounts/{account}/workers/scripts/slottsregistret/secrets
+# 2026-12-29T14:17:19Z api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"INSERT INTO profiles (id, castle, data, user_id, status, created_at) SELECT 'prov20261229publicering00000000a', p.castle, p.data, u.id, 'pending', '2026-12-29T14:17:00.000Z' FROM profiles p, users u WHERE p.id = 'b48372505b554acd9487584edf8f41ef' AND p.status = 'approved' AND u.email = 'daniel@konstad.se' AND NOT EXISTS (SELECT 1 FROM profiles WHERE status = 'pending')"} ;; api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT p.id, p.status, p.data = (SELECT data FROM profiles WHERE id = 'b48372505b554acd9487584edf8f41ef') AS lika FROM profiles p ORDER BY created_at"}
+>> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"INSERT INTO profiles (id, castle, data, user_id, status, created_at) SELECT 'prov20261229publicering00000000a', p.castle, p.data, u.id, 'pending', '2026-12-29T14:17:00.000Z' FROM profiles p, users u WHERE p.id = 'b48372505b554acd9487584edf8f41ef' AND p.status = 'approved' AND u.email = 'daniel@konstad.se' AND NOT EXISTS (SELECT 1 FROM profiles WHERE status = 'pending')"}
 [
  {
-  "name": "GITHUB_TOKEN",
-  "type": "secret_text"
+  "results": [],
+  "success": true,
+  "meta": {
+   "served_by": "v3-prod",
+   "served_by_region": "WEUR",
+   "served_by_colo": "AMS",
+   "served_by_primary": true,
+   "timings": {
+    "sql_duration_ms": 1.3399
+   },
+   "duration": 1.3399,
+   "changes": 1,
+   "last_row_id": 2,
+   "changed_db": true,
+   "size_after": 90112,
+   "rows_read": 5,
+   "rows_written": 3,
+   "total_attempts": 1
+  }
  }
 ]
->> api GET /accounts/{account}/workers/scripts/slottsregistret/deployments
-{
- "deployments": [
-  {
-   "id": "5bdf42ba-7955-4f57-a618-9a6037daac1f",
-   "source": "dash",
-   "strategy": "percentage",
-   "author_email": "konstadab@gmail.com",
-   "annotations": {
-    "workers/message": "Deployed version 2a81b041",
-    "workers/triggered_by": "deployment"
-   },
-   "versions": [
-    {
-     "version_id": "2a81b041-bded-40a5-b2e8-f7c40a9330a6",
-     "percentage": 100
-    }
-   ],
-   "created_on": "2026-12-29T14:15:45.460197Z"
-  },
-  {
-   "id": "2a14f6fb-f4a7-4157-bcaf-784850034512",
-   "source": "wrangler",
-   "strategy": "percentage",
-   "author_email": "konstadab@gmail.com",
-   "annotations": {
-    "workers/message": "Sajten uppdateras direkt när Daniel godkänner ett slotts uppgifter",
-    "workers/triggered_by": "deployment"
-   },
-   "versions": [
-    {
-     "version_id": "1a6bcd32-8411-447f-8bec-d85a8437e395",
-     "percentage": 100
-    }
-   ],
-   "created_on": "2026-12-29T13:43:42.939613Z"
-  },
-  {
-   "id": "76c2708b-dcb7-473e-a845-23a6ea08349c",
-   "source": "wrangler",
-   "strategy": "percentage",
-   "author_email": "konstadab@gmail.com",
-   "annotations": {
-    "workers/message": "Automatiska mejl till slottet vid godkännande, ändring och nekande",
-    "workers/triggered_by": "deployment"
-   },
-   "versions": [
-    {
-     "version_id": "11f82b06-8506-4334-b35a-938358343b43",
-     "percentage": 100
-    }
-   ],
-   "created_on": "2026-12-29T13:40:10.87993Z"
-  },
-  {
-   "id": "82d418df-4b3e-4bd9-a14a-4ea4946d8e3f",
-   "source": "wrangler",
-   "strategy": "percentage",
-   "author_email": "konstadab@gmail.com",
-   "annotations": {
-    "workers/message": "Automatiska mejl till slottet vid godkännande, ändring och nekande",
-    "workers/triggered_by": "deployment"
-   },
-   "versions": [
-    {
-     "version_id": "9bd583f4-6efd-4a7c-bd5a-b21672d6bd7f",
-     "percentage": 100
-    }
-   ],
-   "created_on": "2026-12-29T10:55:23.075469Z"
-  },
-  {
-   "id": "44a943ac-3e4f-4dec-8533-602e88d6ac7a",
-   "source": "wrangler",
-   "strategy": "percentage",
-   "author_email": "konstadab@gmail.com",
-   "annotations": {
-    "workers/message": "Automatiska mejl till slottet vid godkännande, ändring och nekande",
-    "workers/triggered_by": "deployment"
-   },
-   "versions": [
-    {
-     "version_id": "8d8a6cc7-4611-4adf-a44d-0e4a6c60dd0f",
-     "percentage": 100
-    }
-   ],
-   "created_on": "2026-12-28T15:18:16.513776Z"
-  },
-  {
-   "id": "3e58bc1e-ecb0-4592-b5b4-b8791646956a",
-   "source": "wrangler",
-   "strategy": "percentage",
-   "author_email": "konstadab@gmail.com",
-   "annotations": {
-    "workers/message": "HANDOFF: slottskontots bilder och fält publicerade",
-    "workers/triggered_by": "deployment"
-   },
-   "versions": [
-    {
-     "version_id": "508cb75f-a3e8-4e85-979a-014ae5a027b1",
-     "percentage": 100
-    }
-   ],
-   "created_on": "2026-12-28T14:12:50.950493Z"
-  },
-  {
-   "id": "546c82fe-e632-4f34-b333-f38e846b063c",
-   "source": "wrangler",
-   "strategy": "percentage",
-   "author_email": "konstadab@gmail.com",
-   "annotations": {
-    "workers/message": "HANDOFF: rubrikerna publicerade efter Daniels ja",
-    "workers/triggered_by": "deployment"
-   },
-   "versions": [
-    {
-     "version_id": "a956639d-b927-49c2-b9c3-d1c8bc31faed",
-     "percentage": 100
-    }
-   ],
-   "created_on": "2026-12-28T11:26:07.046835Z"
-  },
-  {
-   "id": "53c64e78-4317-4052-a1f8-b88553890e74",
-   "source": "wrangler",
-   "strategy": "percentage",
-   "author_email": "konstadab@gmail.com",
-   "annotations": {
-    "workers/message": "HANDOFF: rubrikerna publicerade efter Daniels ja",
-    "workers/triggered_by": "deployment"
-   },
-   "versions": [
-    {
-     "version_id": "42dccdf7-e001-44b9-b7e8-61a3648255b1",
-     "percentage": 100
-    }
-   ],
-   "created_on": "2026-12-27T10:14:13.5363Z"
-  },
-  {
-   "id": "254277dc-93c7-45f7-87a0-991c9480f041",
-   "source": "wrangler",
-   "strategy": "percentage",
-   "author_email": "konstadab@gmail.com",
-   "annotations": {
-    "workers/message": "HANDOFF: rubrikerna publicerade efter Daniels ja",
-    "workers/triggered_by": "deployment"
-   },
-   "versions": [
-    {
-     "version_id": "42dc8da3-54ee-4e20-a974-711887abc41c",
-     "percentage": 100
-    }
-   ],
-   "created_on": "2026-12-26T09:54:49.891008Z"
-  },
-  {
-   "id": "74eea10b-1925-44fc-86fd-140bc8dce762",
-   "source": "wrangler",
-   "strategy": "percentage",
-   "author_email": "konstadab@gmail.com",
-   "annotations": {
-    "workers/message": "HANDOFF: rubrikerna publicerade efter Daniels ja",
-    "workers/triggered_by": "deployment"
-   },
-   "versions": [
-    {
-     "version_id": "f1c1a2f6-0b11-4a35-a98c-649c3d05485c",
-     "percentage": 100
-    }
-   ],
-   "created_on": "2026-12-25T10:27:37.594791Z"
-  }
- ]
-}
->> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT (SELECT COUNT(*) FROM users WHERE email = 'daniel@konstad.se') AS admin, (SELECT COUNT(*) FROM profiles WHERE status='pending') AS vantar, (SELECT COUNT(*) FROM profiles) AS alla"}
+>> api POST /accounts/{account}/d1/database/9c9bc08f-b808-44e7-b8a9-975232cdef40/query {"sql":"SELECT p.id, p.status, p.data = (SELECT data FROM profiles WHERE id = 'b48372505b554acd9487584edf8f41ef') AS lika FROM profiles p ORDER BY created_at"}
 [
  {
   "results": [
    {
-    "admin": 1,
-    "vantar": 0,
-    "alla": 1
+    "id": "b48372505b554acd9487584edf8f41ef",
+    "status": "approved",
+    "lika": 1
+   },
+   {
+    "id": "prov20261229publicering00000000a",
+    "status": "pending",
+    "lika": 1
    }
   ],
   "success": true,
@@ -198,14 +45,14 @@
    "served_by_colo": "AMS",
    "served_by_primary": true,
    "timings": {
-    "sql_duration_ms": 1.2788
+    "sql_duration_ms": 0.3087
    },
-   "duration": 1.2788,
+   "duration": 0.3087,
    "changes": 0,
-   "last_row_id": 0,
+   "last_row_id": 2,
    "changed_db": false,
-   "size_after": 86016,
-   "rows_read": 3,
+   "size_after": 90112,
+   "rows_read": 5,
    "rows_written": 0,
    "total_attempts": 1
   }
