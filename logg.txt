@@ -1,0 +1,38 @@
+
+ ⛅️ wrangler 4.177.0
+────────────────────
+🌀 Building list of assets...
+✨ Read 968 files from the assets directory /home/runner/work/slottsregistret/slottsregistret/dist
+🌀 Starting asset upload...
+🌀 Found 1 new or modified static asset to upload. Proceeding with upload...
++ /.well-known/security.txt
+Uploaded 1 of 1 asset
+✨ Success! Uploaded 1 file (503 already uploaded) (0.59 sec)
+
+Total Upload: 34.50 KiB / gzip: 10.28 KiB
+Your Worker has access to the following bindings:
+Binding                                                  Resource                  
+env.FORMS (24b726539b4e40cda5dd28eeec38eac2)             KV Namespace              
+env.MAIL (daniel@konstad.se)                             Send Email                
+env.EMAIL (unrestricted)                                 Send Email                
+env.DB (slottsregistret)                                 D1 Database               
+env.IMAGES (slottsregistret-bilder)                      R2 Bucket                 
+env.FORM_LIMIT (5 requests/60s)                          Rate Limit                
+env.IMAGE_LIMIT (40 requests/60s)                        Rate Limit                
+env.ASSETS                                               Assets                    
+env.MAIL_TO ("daniel@konstad.se")                        Environment Variable      
+env.ADMIN_EMAILS ("daniel@konstad.se")                   Environment Variable      
+
+
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mA request to the Cloudflare API (/accounts/36f39bea33a1d0e03815a8b01039efea/workers/scripts/slottsregistret/versions) failed.[0m
+
+  binding DB of type d1 failed to generate. Please try again later or contact support. [code: 10021]
+  To learn more about this error, visit: [4mhttps://developers.cloudflare.com/workers/observability/errors/#validation-errors-10021[0m
+
+  
+  If you think this is a bug, please open an issue at: [4mhttps://github.com/cloudflare/workers-sdk/issues/new/choose[0m
+
+
+🪵  Logs were written to "/home/runner/.config/.wrangler/logs/wrangler-2026-12-29_13-40-40_401.log"
+ok dator https://slottsregistret.se/slott/vaxholms-kastell/
+ok mobil https://slottsregistret.se/slott/vaxholms-kastell/
