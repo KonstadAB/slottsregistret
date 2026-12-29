@@ -1,3 +1,18 @@
-# 2026-12-29T13:39:25Z api POST /graphql {"query":"{viewer{zones(filter:{zoneTag:\"{zone}\"}){emailSendingAdaptive(limit:20,orderBy:[datetime_DESC],filter:{datetime_geq:\"2026-12-29T00:00:00Z\",datetime_leq:\"2026-12-29T23:59:00Z\"}){datetime status subject errorCause}}}}"}
+# 2026-12-29T13:40:34Z api POST /graphql {"query":"{viewer{zones(filter:{zoneTag:\"{zone}\"}){emailSendingAdaptive(limit:20,orderBy:[datetime_DESC],filter:{datetime_geq:\"2026-12-29T00:00:00Z\",datetime_leq:\"2026-12-29T23:59:00Z\"}){datetime status subject errorCause}}}}"} ;; builds ;; api GET /accounts/{account}/email/sending
 >> api POST /graphql {"query":"{viewer{zones(filter:{zoneTag:\"{zone}\"}){emailSendingAdaptive(limit:20,orderBy:[datetime_DESC],filter:{datetime_geq:\"2026-12-29T00:00:00Z\",datetime_leq:\"2026-12-29T23:59:00Z\"}){datetime status subject errorCause}}}}"}
-{"data":{"viewer":{"zones":[{"emailSendingAdaptive":[]}]}},"errors":null}
+{"data":{"viewer":{"zones":[{"emailSendingAdaptive":[{"datetime":"2026-12-29T13:35:23Z","errorCause":"","status":"delivered","subject":"Uppgifterna om Vaxholms kastell =?utf-8?b?w6RyIGdvZGvDpG5kYQ==?="}]}]}},"errors":null}
+>> builds
+== Workers Builds (0)
+>> api GET /accounts/{account}/email/sending
+!! GET /accounts/36f39bea33a1d0e03815a8b01039efea/email/sending -> 404 [{"code":10001,"message":"Unable to authenticate request"}]
+{
+ "success": false,
+ "errors": [
+  {
+   "code": 10001,
+   "message": "Unable to authenticate request"
+  }
+ ],
+ "messages": [],
+ "result": null
+}
